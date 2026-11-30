@@ -17,3 +17,6 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+
+# Google AI Studio audit export (reference only)
+/auditcraft-ux-&-cro-modernizer/

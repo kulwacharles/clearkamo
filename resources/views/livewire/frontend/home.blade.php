@@ -342,9 +342,9 @@
 
                         <div class="about-hero-content">
                             <span class="sub-title text-primary">
-                                <img class="me-2" src="assets/img/theme-img/title_icon.svg" alt="shape">
+                                <img class="me-2" src="assets/img/theme-img/title_icon.svg" alt="" aria-hidden="true">
                                 WHO WE ARE
-                                <img class="ms-1" src="assets/img/theme-img/title_icon.svg" alt="img">
+                                <img class="ms-1" src="assets/img/theme-img/title_icon.svg" alt="" aria-hidden="true">
                             </span>
 
                             <div class="about-description-text about-typing-wrap mt-2">
@@ -459,12 +459,14 @@
                     @else
                         <div class="about-video-cinema h-100">
                             <div class="about-video-cinema-inner h-100">
-                                <div class="about-video-frame about-video-placeholder d-flex align-items-center justify-content-center">
-                                    <div class="text-center text-white">
-                                        <i class="fas fa-play-circle about-video-placeholder-icon"></i>
-                                        <p class="mt-3 mb-0 opacity-75">Add a YouTube URL in the admin <strong>Who We Are</strong> panel to display a video here.</p>
+                                @php
+                                    $ckMediaFallback = $whoWeAre?->image_path ?: ($about2 ?: $about1);
+                                @endphp
+                                @if($ckMediaFallback)
+                                    <div class="about-video-frame">
+                                        <img src="{{ asset('storage/'.$ckMediaFallback) }}" alt="ClearKamo team in the field" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
                                     </div>
-                                </div>
+                                @endif
                             </div>
                         </div>
                     @endif
@@ -1145,8 +1147,8 @@
                 <div class="col-lg-6">
                     <div class="title-area text-center sr-fade-up">
                         <span class="sub-title">
-                            <img class="me-2" src="assets/img/theme-img/title_icon.svg" alt="shape">OUR SERVICES
-                            <img class="ms-2" src="assets/img/theme-img/title_icon.svg" alt="shape">
+                            <img class="me-2" src="assets/img/theme-img/title_icon.svg" alt="" aria-hidden="true">OUR SERVICES
+                            <img class="ms-2" src="assets/img/theme-img/title_icon.svg" alt="" aria-hidden="true">
                         </span>
                     </div>
                 </div>
@@ -1295,8 +1297,8 @@
         <div class="container">
             <div class="title-area text-center mb-4 sr-fade-up">
                 <span class="sub-title">
-                    <img class="me-2" src="assets/img/theme-img/title_icon.svg" alt="shape">Our Projects
-                    <img class="ms-2" src="assets/img/theme-img/title_icon.svg" alt="shape">
+                    <img class="me-2" src="assets/img/theme-img/title_icon.svg" alt="" aria-hidden="true">Our Projects
+                    <img class="ms-2" src="assets/img/theme-img/title_icon.svg" alt="" aria-hidden="true">
                 </span>
             </div>
             <div class="row g-3">
@@ -1398,8 +1400,8 @@
         <div class="container">
             <div class="title-area text-center mb-4 sr-fade-up">
                 <span class="sub-title">
-                    <img class="me-2" src="assets/img/theme-img/title_icon.svg" alt="shape">Publications
-                    <img class="ms-2" src="assets/img/theme-img/title_icon.svg" alt="shape">
+                    <img class="me-2" src="assets/img/theme-img/title_icon.svg" alt="" aria-hidden="true">Publications
+                    <img class="ms-2" src="assets/img/theme-img/title_icon.svg" alt="" aria-hidden="true">
                 </span>
             </div>
             <div class="row g-4">
@@ -1495,8 +1497,8 @@
         <div class="container">
             <div class="title-area text-center mb-4 sr-fade-up">
                 <span class="sub-title">
-                    <img class="me-2" src="assets/img/theme-img/title_icon.svg" alt="shape">OUR GALLERY
-                    <img class="ms-2" src="assets/img/theme-img/title_icon.svg" alt="shape">
+                    <img class="me-2" src="assets/img/theme-img/title_icon.svg" alt="" aria-hidden="true">OUR GALLERY
+                    <img class="ms-2" src="assets/img/theme-img/title_icon.svg" alt="" aria-hidden="true">
                 </span>
             </div>
             @if($galleryItems->count())
@@ -1640,8 +1642,8 @@
         <div class="container">
             <div class="title-area text-center sr-fade-up">
                 <span class="sub-title">
-                    <img class="me-2" src="assets/img/theme-img/title_icon.svg" alt="shape">OUR TEAM
-                    <img class="ms-2" src="assets/img/theme-img/title_icon.svg" alt="shape">
+                    <img class="me-2" src="assets/img/theme-img/title_icon.svg" alt="" aria-hidden="true">OUR TEAM
+                    <img class="ms-2" src="assets/img/theme-img/title_icon.svg" alt="" aria-hidden="true">
                 </span>
             </div>
             <div class="row gy-30">
@@ -1758,8 +1760,8 @@
     <div class="container">
         <div class="title-area text-center">
             <span class="sub-title">
-                <img class="me-2" src="assets/img/theme-img/title_icon.svg" alt="shape">TESTIMONIAL
-                <img class="ms-2" src="assets/img/theme-img/title_icon.svg" alt="shape">
+                <img class="me-2" src="assets/img/theme-img/title_icon.svg" alt="" aria-hidden="true">TESTIMONIAL
+                <img class="ms-2" src="assets/img/theme-img/title_icon.svg" alt="" aria-hidden="true">
             </span>
             <h2 class="sec-title">What partners say about working with us</h2>
             <p class="sec-text ck-testi-intro">

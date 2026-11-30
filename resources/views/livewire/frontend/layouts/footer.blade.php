@@ -117,7 +117,7 @@
                     <div class="row gy-2 align-items-center">
                         <div class="col-lg-6">
                             <p class="copyright-text">
-                                <i class="fal fa-copyright"></i> 2025 All Rights Reserved By 
+                                <i class="fal fa-copyright"></i> {{ date('Y') }} All Rights Reserved By 
                                 <a wire:navigate href="/">ClearKamo</a>
                             </p>
                         </div>

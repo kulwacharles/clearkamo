@@ -2,10 +2,10 @@
 <div>
     <div class="breadcumb-wrapper" data-bg-src="{{asset('assets/img/bg/breadcumb-bg.jpg')}}">
         <div class="breadcumb-shape1">
-            <img src="{{asset('assets/img/shape/breadcrumb-shape1.svg')}}" alt="img">
+            <img src="{{asset('assets/img/shape/breadcrumb-shape1.svg')}}" alt="" aria-hidden="true">
         </div>
         <div class="breadcumb-shape2">
-            <img src="{{asset('assets/img/shape/breadcrumb-shape2.svg')}}" alt="img">
+            <img src="{{asset('assets/img/shape/breadcrumb-shape2.svg')}}" alt="" aria-hidden="true">
         </div>
         <div class="container">
             <div class="breadcumb-content">
@@ -22,7 +22,7 @@
             <div class="row">
                 <div class="col-xxl-8 col-lg-8">
                     <div class="page-single mb-0">
-                        <img src="{{ asset('storage/'.$project->image) }}" alt="img">
+                        <img src="{{ asset('storage/'.$project->image) }}" alt="{{ $project->title }}">
                     </div>
                 </div>
                 <div class="col-xxl-4 col-lg-4">

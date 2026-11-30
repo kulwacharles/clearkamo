@@ -1,7 +1,7 @@
 <div>
     <div class="breadcumb-wrapper" data-bg-src="assets/img/bg/breadcumb-bg.jpg">
-        <div class="breadcumb-shape1"><img src="assets/img/shape/breadcrumb-shape1.svg" alt="img"></div>
-        <div class="breadcumb-shape2"><img src="assets/img/shape/breadcrumb-shape2.svg" alt="img"></div>
+        <div class="breadcumb-shape1"><img src="assets/img/shape/breadcrumb-shape1.svg" alt="" aria-hidden="true"></div>
+        <div class="breadcumb-shape2"><img src="assets/img/shape/breadcrumb-shape2.svg" alt="" aria-hidden="true"></div>
         <div class="container">
             <div class="breadcumb-content">
                 <h1 class="breadcumb-title">Search</h1>

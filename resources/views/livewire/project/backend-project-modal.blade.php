@@ -33,7 +33,7 @@
                                     <option value="">Please Select Category</option>
                                     <option value="BCC Experience and Expertise">BCC Experience and Expertise</option>
                                     <option value="Information & Communication">Information & Communication</option>
-                                    <option value="Infrustructure Development">Infrustructure Development</option>
+                                    <option value="Infrastructure Development">Infrastructure Development</option>
                                     <option value="Institutional Development">Institutional Development</option>
                                 </select>
                                 @error('category') <span class="text-danger">{{ $message }}</span> @enderror
@@ -137,7 +137,7 @@
                                     <option value="">Please Select Category</option>
                                     <option value="BCC Experience and Expertise">BCC Experience and Expertise</option>
                                     <option value="Information & Communication">Information & Communication</option>
-                                    <option value="Infrustructure Development">Infrustructure Development</option>
+                                    <option value="Infrastructure Development">Infrastructure Development</option>
                                     <option value="Institutional Development">Institutional Development</option>
                                 </select>
                                 @error('category') <span class="text-danger">{{ $message }}</span> @enderror

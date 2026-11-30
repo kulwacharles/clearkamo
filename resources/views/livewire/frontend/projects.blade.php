@@ -2,17 +2,17 @@
 <div>
      <div class="breadcumb-wrapper" data-bg-src="{{asset('assets/img/bg/breadcumb-bg.jpg')}}">
         <div class="breadcumb-shape1">
-            <img src="{{asset('assets/img/shape/breadcrumb-shape1.svg')}}" alt="img">
+            <img src="{{asset('assets/img/shape/breadcrumb-shape1.svg')}}" alt="" aria-hidden="true">
         </div>
         <div class="breadcumb-shape2">
-            <img src="{{asset('assets/img/shape/breadcrumb-shape2.svg')}}" alt="img">
+            <img src="{{asset('assets/img/shape/breadcrumb-shape2.svg')}}" alt="" aria-hidden="true">
         </div>
         <div class="container">
             <div class="breadcumb-content">
-                <h1 class="breadcumb-title">Portfolio</h1>
+                <h1 class="breadcumb-title">Our Projects</h1>
                 <ul class="breadcumb-menu">
 <li><a wire:navigate href="/">Home</a></li>
-                    <li>Portfolio</li>
+                    <li>Our Projects</li>
                 </ul>
             </div>
         </div>
@@ -23,30 +23,43 @@
                 <div class="col-xl-5">
                     <div class="title-area text-center">
                         <span class="sub-title">
-                            <img class="me-2" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="shape">
-                            PORTFOLIO
-                            <img class="ms-2" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="shape">
+                            <img class="me-2" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="" aria-hidden="true">
+                            OUR PROJECTS
+                            <img class="ms-2" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="" aria-hidden="true">
                         </span>
                         {{-- <h2 class="sec-title">We're proud of our works</h2> --}}
                     </div>
                 </div>
                 <div class="col-12">
+                    @php
+                        // Audit 5.2: only show filter tabs that actually contain projects
+                        $ckProjectCats = collect($projects?->items() ?? $projects ?? [])->pluck('category')
+                            ->map(fn ($c) => $c === 'Infrustructure Development' ? 'Infrastructure Development' : $c)
+                            ->unique();
+                        $ckTabs = collect([
+                            'cat1' => 'BCC Experience and Expertise',
+                            'cat2' => 'Information & Communication',
+                            'cat3' => 'Infrastructure Development',
+                            'cat4' => 'Institutional Development',
+                        ])->filter(fn ($label) => $ckProjectCats->contains($label));
+                    @endphp
+                    @if($ckTabs->count() > 1)
                     <div class="project-filter-btn filter-menu indicator-active filter-menu-active">
-                        <button data-filter="*" class="tab-btn active" type="button">All Projects</button> 
-                        <button data-filter=".cat1" class="tab-btn" type="button">BCC Experience and Expertise</button> 
-                        <button data-filter=".cat2" class="tab-btn" type="button">Information & Communication</button> 
-                        <button data-filter=".cat3" class="tab-btn" type="button">Infrustructure Development</button> 
-                        <button data-filter=".cat4" class="tab-btn" type="button">Institutional Development</button>
+                        <button data-filter="*" class="tab-btn active" type="button">All Projects</button>
+                        @foreach($ckTabs as $ckClass => $ckLabel)
+                            <button data-filter=".{{ $ckClass }}" class="tab-btn" type="button">{{ $ckLabel }}</button>
+                        @endforeach
                     </div>
+                    @endif
                 </div>
             </div>
             <div class="row gy-30 gx-30 filter-active">
                 @if($projects)
                     @foreach ($projects as $project)
-                            <div class="col-xxl-auto col-xl-4 col-lg-6 filter-item @if($project->category=='BCC Experience and Expertise') cat1 @elseif($project->category=='Information & Communication') cat2 @elseif($project->categroy=='Infrustructure Development') cat3 @elseif($project->category='Institutional Development') cat4 @endif">
+                            <div class="col-xxl-auto col-xl-4 col-lg-6 filter-item @if($project->category=='BCC Experience and Expertise') cat1 @elseif($project->category=='Information & Communication') cat2 @elseif(in_array($project->category, ['Infrastructure Development', 'Infrustructure Development'])) cat3 @elseif($project->category=='Institutional Development') cat4 @endif">
                             <div class="project-card style3">
                                 <div class="project-img">
-                                    <img src="{{ asset('storage/'.$project->image) }}" alt="project image">
+                                    <img src="{{ asset('storage/'.$project->image) }}" alt="{{ $project->title }}" loading="lazy">
                                 </div>
                                 <div class="project-content">
                                     <div class="project-details">
@@ -58,6 +71,23 @@
                                         <p class="project-subtitle">{{$project->category}}</p>
                                     </div>
                                 </div>
+                            </div>
+                            {{-- Audit 1.4: always-visible project context (title, sector, period, summary) --}}
+                            <div class="ck-project-caption">
+                                <div class="ck-project-meta">
+                                    <span>{{ $project->category }}</span>
+                                    @if($project->start_date)
+                                        <span aria-hidden="true">·</span>
+                                        <span>{{ \Illuminate\Support\Carbon::parse($project->start_date)->format('Y') }}@if($project->end_date && \Illuminate\Support\Carbon::parse($project->end_date)->format('Y') !== \Illuminate\Support\Carbon::parse($project->start_date)->format('Y'))–{{ \Illuminate\Support\Carbon::parse($project->end_date)->format('Y') }}@endif</span>
+                                    @endif
+                                </div>
+                                <h3 class="ck-project-title">
+                                    <a wire:navigate href="/project-details/{{ $project->slug }}">{{ $project->title }}</a>
+                                </h3>
+                                @if(filled($project->description))
+                                    <p class="ck-project-summary">{{ \Illuminate\Support\Str::words(trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags(preg_replace('/<[^>]+>/', ' $0 ', (string) $project->description))))), 22, '…') }}</p>
+                                @endif
+                                <a wire:navigate href="/project-details/{{ $project->slug }}" class="ck-project-link">View Project Details <i class="fa-solid fa-arrow-right"></i></a>
                             </div>
                         </div>
                     @endforeach
@@ -154,4 +184,14 @@
             </div>
         </div>
     </section>
+    <style>
+        .ck-project-caption { padding: 18px 4px 6px; }
+        .ck-project-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; font-weight: 600; color: #03A4FC; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+        .ck-project-title { font-size: 20px; line-height: 1.35; margin: 0 0 8px; }
+        .ck-project-title a { color: var(--title-color, #1f2937); }
+        .ck-project-title a:hover { color: #03A4FC; }
+        .ck-project-summary { font-size: 15px; line-height: 1.6; color: #6b7280; margin: 0 0 10px; }
+        .ck-project-link { font-size: 14px; font-weight: 600; color: #03A4FC; display: inline-flex; align-items: center; gap: 6px; }
+        .ck-project-link:hover { text-decoration: underline; }
+    </style>
 </div>

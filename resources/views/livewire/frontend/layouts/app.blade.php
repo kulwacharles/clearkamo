@@ -77,13 +77,13 @@
     <div class="container z-index-common">
         <div class="cta-wrap bg-theme">
             <div class="cta-thumb">
-                <img src="{{asset('assets/img/bg/cta_bg_1.jpg')}}" alt="icon">
+                <img src="{{asset('assets/img/bg/cta_bg_1.jpg')}}" alt="" aria-hidden="true">
             </div>
             <div class="cta-content">
                 <h5 class="cta-subtitle">WE ARE HERE</h5>
-                <h4 class="cta-title">Tell us about your business we are ready to solve.</h4>
+                <h4 class="cta-title">Tell us about your programme. We are ready to help you deliver results.</h4>
             </div>
-            <a wire:navigate href="{{ route('business-inquiry') }}" class="th-btn style7">Read More
+            <a wire:navigate href="{{ route('business-inquiry') }}" class="th-btn style7">Start Your Inquiry
                 <div class="icon"><i class="fa-solid fa-arrow-up-right ms-3"></i>
                 </div>
             </a>

@@ -62,6 +62,17 @@
         .link-btn.style2 i {
             color: #03A4FC !important;
         }
+
+        /* Audit 4.2: retire the dated diagonal slash graphics in page headers */
+        .breadcumb-shape1,
+        .breadcumb-shape2 {
+            display: none !important;
+        }
+
+        /* Audit 4.3: remove the oversized floating "Since …" badge */
+        .about-since-wrap {
+            display: none !important;
+        }
     </style>
 
      @livewireStyles
@@ -83,14 +94,30 @@
   <div class="cta-area-1">
     <div class="container z-index-common">
         <div class="cta-wrap bg-theme">
+            @php
+                // Audit 3.2: prefer an authentic ClearKamo photo uploaded in Admin → Who We Are
+                // over the template stock image. Falls back only when no upload exists.
+                $ckCtaPhoto = asset('assets/img/bg/cta_bg_1.jpg');
+                try {
+                    $ckWho = \App\Models\WhoWeAre::query()->first(['image_path', 'secondary_image_path']);
+                    foreach ([$ckWho?->secondary_image_path, $ckWho?->image_path] as $ckPath) {
+                        if (filled($ckPath) && \Illuminate\Support\Facades\Storage::disk('public')->exists($ckPath)) {
+                            $ckCtaPhoto = asset('storage/'.$ckPath);
+                            break;
+                        }
+                    }
+                } catch (\Throwable $e) {
+                    // keep the fallback image
+                }
+            @endphp
             <div class="cta-thumb">
-                <img src="{{asset('assets/img/bg/cta_bg_1.jpg')}}" alt="icon">
+                <img src="{{ $ckCtaPhoto }}" alt="" aria-hidden="true" style="object-fit: cover;">
             </div>
             <div class="cta-content">
                 <h5 class="cta-subtitle">WE ARE HERE</h5>
-                <h4 class="cta-title">Tell us about your business we are ready to solve.</h4>
+                <h4 class="cta-title">Tell us about your programme. We are ready to help you deliver results.</h4>
             </div>
-            <a wire:navigate href="{{ route('business-inquiry') }}" class="th-btn style7">Read More
+            <a wire:navigate href="{{ route('business-inquiry') }}" class="th-btn style7">Start Your Inquiry
                 <div class="icon"><i class="fa-solid fa-arrow-up-right ms-3"></i>
                 </div>
             </a>

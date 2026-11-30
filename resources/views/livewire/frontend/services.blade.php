@@ -1,10 +1,10 @@
 <div>
     <div class="breadcumb-wrapper" data-bg-src="assets/img/bg/breadcumb-bg.jpg">
         <div class="breadcumb-shape1">
-            <img src="assets/img/shape/breadcrumb-shape1.svg" alt="img">
+            <img src="assets/img/shape/breadcrumb-shape1.svg" alt="" aria-hidden="true">
         </div>
         <div class="breadcumb-shape2">
-            <img src="assets/img/shape/breadcrumb-shape2.svg" alt="img">
+            <img src="assets/img/shape/breadcrumb-shape2.svg" alt="" aria-hidden="true">
         </div>
         <div class="container">
             <div class="breadcumb-content">
@@ -41,14 +41,14 @@
                                        onmouseout="this.style.color='inherit';">{{ $service->title }}</a>
                                 </h2>
                                 <p class="service-description mb-4" style="font-size: 1rem; color: #6b7280; line-height: 1.6;">
-                                    {{ \Illuminate\Support\Str::limit(html_entity_decode(strip_tags($service->description)), 200, '...') }}
+                                    {{ \Illuminate\Support\Str::words(trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags(preg_replace('/<[^>]+>/', ' $0 ', (string) $service->description))))), 32, '…') }}
                                 </p>
                             </div>
                             <div>
                                 <a wire:navigate href="/service/details/{{ $service->slug }}" class="th-btn style-primary" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; background: linear-gradient(135deg, #03A4FC, #03A4FC); color: white; border-radius: 8px; text-decoration: none; font-weight: 500; transition: all 0.3s ease;"
                                    onmouseover="this.style.background='linear-gradient(135deg, #03A4FC, #03A4FC)'; this.style.transform='translateX(4px)';"
                                    onmouseout="this.style.background='linear-gradient(135deg, #03A4FC, #03A4FC)'; this.style.transform='translateX(0)';">
-                                    Read More
+                                    Explore This Service
                                     <i class="fa-solid fa-arrow-up-right" style="font-size: 14px;"></i>
                                 </a>
                             </div>
@@ -61,7 +61,7 @@
                 </div>
                 @else
                 <div class="col-12 text-center">
-                    There is no Publications
+                    No services are listed yet.
                 </div>
                 @endif
 

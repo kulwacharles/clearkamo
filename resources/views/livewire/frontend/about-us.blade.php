@@ -2,17 +2,17 @@
 <div>
      <div class="breadcumb-wrapper" data-bg-src="{{asset('assets/img/bg/breadcumb-bg.jpg')}}">
     <div class="breadcumb-shape1">
-        <img src="{{asset('assets/img/shape/breadcrumb-shape1.svg')}}" alt="img">
+        <img src="{{asset('assets/img/shape/breadcrumb-shape1.svg')}}" alt="" aria-hidden="true">
     </div>
     <div class="breadcumb-shape2">
-        <img src="{{asset('assets/img/shape/breadcrumb-shape2.svg')}}" alt="img">
+        <img src="{{asset('assets/img/shape/breadcrumb-shape2.svg')}}" alt="" aria-hidden="true">
     </div>
     <div class="container">
         <div class="breadcumb-content">
-            <h1 class="breadcumb-title">Who we are</h1>
+            <h1 class="breadcumb-title">Who We Are</h1>
             <ul class="breadcumb-menu">
                 <li><a wire:navigate href="/">Home</a></li> 
-                <li>Who we are</li>
+                <li>Who We Are</li>
             </ul>
         </div>
     </div>
@@ -23,14 +23,14 @@
         <div class="row align-items-center">
             <div class="col-xl-5 mb-50 mb-xl-0">
                 <div class="img-box2">
-                    <div class="shape1"><img src="{{ url('/storage/'.$about1) }}" alt="About"></div>
-                    <div class="img1"><img src="{{ url('/storage/'.$about1) }}" alt="About">
+                    <div class="shape1"><img src="{{ url('/storage/'.$about1) }}" alt="" aria-hidden="true"></div>
+                    <div class="img1"><img src="{{ url('/storage/'.$about1) }}" alt="ClearKamo team at work">
                         <div class="year-counter bg-title" data-bg-src="{{asset('assets/img/normal/about_shape2_2.png')}}">
                             <div class="year-counter_number"><span class="counter-number">{{$years_of_experience}}</span></div>
-                            <p class="year-counter_text">Year Of Experience</p>
+                            <p class="year-counter_text">{{ \Illuminate\Support\Str::plural('Year', (int) $years_of_experience) }} of Experience</p>
                         </div>
                     </div>
-                    <div class="img2"><img src="{{ url('/storage/'.$about2) }}" alt="Image">
+                    <div class="img2"><img src="{{ url('/storage/'.$about2) }}" alt="ClearKamo field engagement">
                     </div>
                     <div class="about-since-wrap jump">
                         <div class="about-since">Since {{date('Y')-$years_of_experience}}</div>
@@ -40,8 +40,8 @@
     <div class="col-xl-7">
         <div class="title-area mb-0">
             <span class="sub-title">
-                <img class="me-2" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="shape">ABOUT OUR COMPANY
-                <img class="ms-1" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="img">
+                <img class="me-2" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="" aria-hidden="true">ABOUT OUR COMPANY
+                <img class="ms-1" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="" aria-hidden="true">
             </span>
             <h3 class="sec-title">{{$title}}</h3>
             <p>
@@ -51,7 +51,7 @@
         <!-- <div class="about-feature-wrap2">
             <div class="about-feature">
                 <div class="box-icon">
-                    <img src="{{asset('assets/img/icon/about_feature_2-1.svg')}}" alt="Icon">
+                    <img src="{{asset('assets/img/icon/about_feature_2-1.svg')}}" alt="" aria-hidden="true">
                 </div>
                 <div class="about-feature-content">
                     <h3 class="box-title">Market Research Analysis</h3>
@@ -61,7 +61,7 @@
             </div>
             <div class="about-feature">
                 <div class="box-icon">
-                    <img src="{{asset('assets/img/icon/about_feature_2-2.svg')}}" alt="Icon">
+                    <img src="{{asset('assets/img/icon/about_feature_2-2.svg')}}" alt="" aria-hidden="true">
                 </div>
                 <div class="about-feature-content">
                     <h3 class="box-title">Financial Advisory Services</h3>
@@ -84,18 +84,22 @@
         <div class="container">
             <div class="title-area text-center">
                 <span class="sub-title">
-                    <img class="me-2" src="{{ asset('assets/img/theme-img/title_icon.svg') }}" alt="shape">
+                    <img class="me-2" src="{{ asset('assets/img/theme-img/title_icon.svg') }}" alt="" aria-hidden="true">
                     OUR CORE VALUES
-                    <img class="ms-2" src="{{ asset('assets/img/theme-img/title_icon.svg') }}" alt="shape">
+                    <img class="ms-2" src="{{ asset('assets/img/theme-img/title_icon.svg') }}" alt="" aria-hidden="true">
                 </span>
             </div>
 
             @if($coreValues && $coreValues->count())
+            @php
+                // Audit 4.4: use one card style for all values so the grid stays even
+                $cvAllHaveImages = $coreValues->every(fn ($v) => filled($v->image));
+            @endphp
             <div class="row g-4">
                 @foreach($coreValues as $index => $value)
                     <div class="col-xl-4 col-md-6">
                         <article class="cv-card h-100">
-                            @if($value->image)
+                            @if($cvAllHaveImages)
                                 <div class="cv-card-img">
                                     <img src="{{ asset('storage/'.$value->image) }}" alt="{{ $value->title }}">
                                     <span class="cv-card-number-overlay">{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</span>
@@ -256,8 +260,8 @@
                 <div class="title-area mb-30">
                     
                     <span class="sub-title">
-                        <img class="me-2" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="shape">OUR APPROACH
-                        <img class="ms-2" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="shape">
+                        <img class="me-2" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="" aria-hidden="true">OUR APPROACH
+                        <img class="ms-2" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="" aria-hidden="true">
                     </span>
                     <h6 class="sec-title">A Disciplined, Results-Focused Approach</h6>
                     <p class="sec-text">Our delivery model is intentionally high-level in public communication. We focus on outcomes, accountability, and sustained value while tailoring execution to each client context.</p>
