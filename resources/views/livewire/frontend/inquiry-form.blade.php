@@ -11,7 +11,7 @@
         <div class="ckm-success" role="status">
             <x-ck-icon name="check" size="44" />
             <h3>{{ $call ? 'Call requested' : 'Inquiry received' }}</h3>
-            <p>Thank you. Our team in Dar es Salaam will review your request and reply by email.</p>
+            <p>{{ \App\Models\SiteContent::text('form_thanks') }}</p>
             <button type="button" class="ckm-textbtn" wire:click="$set('submitted', false)">Submit another</button>
         </div>
     @else
@@ -43,9 +43,9 @@
             <div class="ckm-hp" aria-hidden="true"><label>Website <input type="text" wire:model="website" tabindex="-1" autocomplete="off"></label></div>
             @if($call)
                 <p class="ckm-note" x-show="$wire.topic" x-cloak><x-ck-icon name="target" /> <span>About: <strong x-text="$wire.topic"></strong></span></p>
-                <p class="ckm-note"><x-ck-icon name="clock" /> <span>We accommodate East Africa Time (EAT), GMT, and EST timezones.</span></p>
+                <p class="ckm-note"><x-ck-icon name="clock" /> <span>{{ \App\Models\SiteContent::text('call_note') }}</span></p>
             @else
-                <p class="ckm-note"><x-ck-icon name="shield" /> <span>Confidentiality guaranteed. Direct oversight by Dar es Salaam leadership.</span></p>
+                <p class="ckm-note"><x-ck-icon name="shield" /> <span>{{ \App\Models\SiteContent::text('inquiry_note') }}</span></p>
             @endif
             @error('form')<p class="ckm-error" role="alert">{{ $message }}</p>@enderror
             <button type="submit" class="ckm-btn ckm-btn-block" wire:loading.attr="disabled">

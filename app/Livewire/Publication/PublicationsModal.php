@@ -16,6 +16,7 @@ class PublicationsModal extends Component
 
     public $title, $category, $image, $imagePath, $pubId,$published_date,$keywords;
     public $link, $link_label;
+    public $organization, $year, $type, $summary;
     public $status = 'draft';
     public $currentImage;
     
@@ -42,6 +43,10 @@ class PublicationsModal extends Component
             'link'   => 'required|url|max:2048',
             'image'  => $this->pubId ? 'nullable|image|max:20480' : 'required|image|max:20480',
             'status' => 'required|in:published,draft,archived',
+            'organization' => 'nullable|string|max:255',
+            'year' => 'nullable|string|max:20',
+            'type' => 'nullable|string|max:100',
+            'summary' => 'nullable|string|max:2000',
         ];
     }
 
@@ -96,6 +101,10 @@ class PublicationsModal extends Component
         $this->keywords = $pub->keywords;
         $this->link = $pub->link;
         $this->link_label = $pub->link_label;
+        $this->organization = $pub->organization;
+        $this->year = $pub->year;
+        $this->type = $pub->type;
+        $this->summary = $pub->summary;
         $this->dispatch('open-modal', 'editPubModal');
     }
 
@@ -183,6 +192,7 @@ class PublicationsModal extends Component
         $this->keywords    = null;
         $this->link        = null;
         $this->link_label  = null;
+        $this->organization = $this->year = $this->type = $this->summary = null;
     }
 
     public function render()
@@ -193,6 +203,10 @@ class PublicationsModal extends Component
     private function applyPublicationData(Publication $pub, ?string $imagePath): void
     {
         $pub->title = $this->title;
+        $pub->organization = $this->organization;
+        $pub->year = $this->year;
+        $pub->type = $this->type;
+        $pub->summary = $this->summary;
         $pub->image = $imagePath;
 
         if (Schema::hasColumn('publications', 'publication_category')) {

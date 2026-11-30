@@ -3,7 +3,7 @@
      x-trap.noscroll="open" role="dialog" aria-modal="true" aria-labelledby="ckm-call-title">
     <div class="ckm-modal-box">
         <button type="button" class="ckm-close" aria-label="Close" x-on:click="open = false"><x-ck-icon name="x" size="20" /></button>
-        <div class="ckm-modal-head"><span class="ckm-iconbox"><x-ck-icon name="calendar" size="20" /></span><div><h2 id="ckm-call-title">Book a Strategic Scoping Call</h2><p class="ckm-sub">Direct 30-min conversation with ClearKamo partners</p></div></div>
+        <div class="ckm-modal-head"><span class="ckm-iconbox"><x-ck-icon name="calendar" size="20" /></span><div><h2 id="ckm-call-title">{{ \App\Models\SiteContent::text('call_title') }}</h2><p class="ckm-sub">{{ \App\Models\SiteContent::text('call_text') }}</p></div></div>
         @livewire('frontend.inquiry-form', ['mode' => 'call'], key('call-form'))
     </div>
 </div>

@@ -35,6 +35,8 @@ use App\Livewire\Vacancy\VacancyBackend;
 use App\Livewire\AdminChat;
 use App\Livewire\Admin\Dashboard as AdminDashboard;
 use App\Livewire\Admin\MaintenanceMode as AdminMaintenanceMode;
+use App\Livewire\Admin\HomeContent;
+use App\Livewire\Admin\HomeItems;
 use App\Livewire\Admin\ChangePassword as AdminChangePassword;
 use App\Livewire\FocusArea\BackendFocusArea;
 use App\Livewire\CoreValue\BackendCoreValue;
@@ -74,6 +76,8 @@ Route::middleware(['auth'])->prefix('/admin')->group(function () {
     Route::get('change-password', AdminChangePassword::class)->name('admin.change-password');
     Route::get('focus-areas', BackendFocusArea::class)->name('admin.focus-areas');
     Route::get('core-values', BackendCoreValue::class)->name('admin.core-values');
+    Route::get('home-content', HomeContent::class)->name('admin.home-content');
+    Route::get('home-items/{type}', HomeItems::class)->whereIn('type', ['project', 'offering', 'principle'])->name('admin.home-items');
     Route::get('gallery', BackendGallery::class)->name('admin.gallery');
     Route::get('ceo-message', BackendCeoMessage::class)->name('admin.ceo-message');
     Route::get('chat/realtime', function () {

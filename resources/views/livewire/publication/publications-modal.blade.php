@@ -34,6 +34,21 @@
                             @error('link') <span class="text-danger">{{ $message }}</span> @enderror
                         </div>
 
+                        <div class="row">
+                            @foreach(['organization' => 'Organisation / authors', 'year' => 'Year', 'type' => 'Type (e.g. Policy Brief)'] as $pubField => $pubLabel)
+                                <div class="col-md-4 mb-3">
+                                    <label>{{ $pubLabel }}</label>
+                                    <input type="text" class="form-control" wire:model="{{ $pubField }}">
+                                    @error($pubField) <span class="text-danger">{{ $message }}</span> @enderror
+                                </div>
+                            @endforeach
+                            <div class="col-12 mb-3">
+                                <label>Short summary</label>
+                                <textarea class="form-control" rows="3" wire:model="summary"></textarea>
+                                @error('summary') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div>
+                        </div>
+
                         <div class="mb-3">
                             <label>Status</label>
                             <select class="form-control" wire:model="status">
@@ -108,6 +123,21 @@
                             <input type="url" class="form-control" wire:model="link" placeholder="https://example.com/publication.pdf">
                             <small class="text-muted">Users will be directed to this link when they click on the publication.</small>
                             @error('link') <span class="text-danger">{{ $message }}</span> @enderror
+                        </div>
+
+                        <div class="row">
+                            @foreach(['organization' => 'Organisation / authors', 'year' => 'Year', 'type' => 'Type (e.g. Policy Brief)'] as $pubField => $pubLabel)
+                                <div class="col-md-4 mb-3">
+                                    <label>{{ $pubLabel }}</label>
+                                    <input type="text" class="form-control" wire:model="{{ $pubField }}">
+                                    @error($pubField) <span class="text-danger">{{ $message }}</span> @enderror
+                                </div>
+                            @endforeach
+                            <div class="col-12 mb-3">
+                                <label>Short summary</label>
+                                <textarea class="form-control" rows="3" wire:model="summary"></textarea>
+                                @error('summary') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div>
                         </div>
 
                         <div class="mb-3">

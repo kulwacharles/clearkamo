@@ -207,6 +207,59 @@ body.ckm-body { background: var(--ck-950); color: var(--ck-300); font-family: va
     .ckm-actions .ckm-btn { width: 100%; }
 }
 
+/* Photos */
+.ckm-logo { display: block; height: 26px; width: auto; max-width: 190px; filter: brightness(1.35); }
+.ckm-hero { isolation: isolate; min-height: 680px; }
+.ckm-hero-photos { position: absolute; inset: 0; z-index: -1; }
+.ckm-hero-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s; }
+.ckm-hero-photos img.is-on { opacity: 1; }
+.ckm-hero-photos::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(2, 6, 24, .93) 0%, rgba(2, 6, 24, .82) 45%, rgba(2, 6, 24, .25) 100%), linear-gradient(to top, rgba(2, 6, 24, .95) 0%, rgba(2, 6, 24, 0) 50%); }
+.ckm-hero:has(.ckm-hero-photos) :is(.ckm-meta, .ckm-partners p) { color: var(--ck-200) !important; }
+.ckm .ckm-pause { position: absolute; right: 24px; bottom: 20px; padding: 8px 14px; border: 1px solid var(--ck-700); border-radius: 8px; background: rgba(2, 6, 24, .85); color: var(--ck-200); font: 600 12px var(--ck-sans); cursor: pointer; }
+.ckm-logos { padding: 32px 0; background: var(--ck-900); border-bottom: 1px solid var(--ck-800); }
+.ckm .ckm-logos h2 { text-align: center; margin-bottom: 18px; }
+.ckm-logos ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.ckm-logos li { display: grid; place-items: center; height: 76px; padding: 10px 16px; background: #fff; border-radius: 12px; }
+.ckm-logos li a { display: grid; place-items: center; width: 100%; height: 100%; }
+.ckm-logos img { max-width: 100%; max-height: 54px; object-fit: contain; }
+.ckm-who { margin-bottom: 48px; }
+.ckm-who.has-photo { display: grid; grid-template-columns: 7fr 5fr; gap: 24px; }
+.ckm-who .ckm-statement { font-size: 17px; }
+.ckm-who-photos { position: relative; min-height: 320px; border-radius: 16px; overflow: hidden; border: 1px solid var(--ck-800); }
+.ckm-who-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ckm .ckm-years { position: absolute; left: 16px; bottom: 16px; padding: 10px 16px; border-radius: 12px; background: rgba(2, 6, 24, .9); color: #fff; font-weight: 600; }
+.ckm .ckm-years strong { color: var(--ck-cyan); font-size: 22px; margin-right: 4px; }
+.ckm-story { position: relative; margin-top: 48px; aspect-ratio: 21 / 9; border-radius: 16px; overflow: hidden; border: 1px solid var(--ck-800); background: var(--ck-900); }
+.ckm-story :is(img, iframe) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.ckm-story img { object-position: center 25%; }
+.ckm-story button { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 16px; width: 100%; border: 0; background: rgba(2, 6, 24, .6); color: #fff; font: 700 20px var(--ck-sans); cursor: pointer; }
+.ckm-story button:hover { background: rgba(2, 6, 24, .45); }
+.ckm-play { display: grid; place-items: center; width: 60px; height: 60px; padding-left: 4px; border-radius: 50%; background: var(--ck-cyan); color: var(--ck-950); font-size: 20px; }
+.ckm .ckm-photo { position: relative; margin: -24px -24px 20px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 15px 15px 0 0; background: var(--ck-800); }
+.ckm-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.ckm-card:hover .ckm-photo img { transform: scale(1.03); }
+.ckm-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(15, 23, 43, .75), transparent 45%); }
+.ckm-photo figcaption { position: absolute; z-index: 1; right: 12px; bottom: 10px; padding: 2px 8px; border-radius: 4px; background: rgba(2, 6, 24, .8); color: var(--ck-200); font-size: 11px; }
+.ckm .ckm-cover { display: grid; place-items: center; height: 210px; margin: -24px -24px 18px; padding: 18px; border-radius: 15px 15px 0 0; background: linear-gradient(135deg, var(--ck-800), var(--ck-900)); }
+.ckm-cover img { max-height: 174px; max-width: 100%; border-radius: 4px; box-shadow: 0 10px 24px rgba(0, 0, 0, .45); }
+.ckm-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.ckm-gallery figure { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 12px; }
+.ckm-gallery img { width: 100%; height: 100%; object-fit: cover; }
+.ckm-gallery figcaption { position: absolute; inset: auto 0 0; padding: 20px 12px 10px; background: linear-gradient(transparent, rgba(2, 6, 24, .92)); color: #fff; font-size: 12px; }
+.ckm .ckm-voice { padding: 32px; }
+.ckm-voice { display: flex; gap: 24px; align-items: flex-start; }
+.ckm-voice > img { flex: none; width: 88px; height: 88px; border-radius: 16px; object-fit: cover; }
+.ckm-voice blockquote { color: var(--ck-200); font-size: 16px; background: none; border: 0; }
+.ckm-voice blockquote::before, .ckm-voice blockquote::after { content: none !important; }
+.ckm-voice figcaption { margin-top: 14px; font-size: 13px; }
+.ckm-gap { margin-top: 72px; }
+.ckm.ckm .ckm-news h3 a { color: #fff; }
+.ckm.ckm .ckm-news h3 a:hover { color: var(--ck-cyan); }
+.ckm .ckm-socials { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 14px; }
+@media (max-width: 991px) { .ckm-who.has-photo { grid-template-columns: minmax(0, 1fr); } .ckm-logos ul { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 767px) { .ckm-gallery { grid-template-columns: 1fr 1fr; } .ckm-story { aspect-ratio: 16 / 9; } .ckm-hero-photos::after { background: rgba(2, 6, 24, .86); } .ckm-hero { padding-bottom: 88px; } }
+@media (max-width: 575px) { .ckm-logos ul { grid-template-columns: 1fr 1fr; } .ckm-voice { flex-direction: column; } }
+
 /* Older inner-page templates in the same palette */
 .ckm-body .breadcumb-wrapper { background: linear-gradient(to bottom, rgba(15, 23, 43, .8), var(--ck-950)) !important; padding: 72px 0; border-bottom: 1px solid var(--ck-800); }
 .ckm-body .breadcumb-wrapper::before, .ckm-body .breadcumb-wrapper::after, .ckm-body .breadcumb-shape1, .ckm-body .breadcumb-shape2, .ckm-body .about-since-wrap, .ckm-body .sub-title img { display: none !important; }

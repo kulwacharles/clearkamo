@@ -3,6 +3,7 @@
 namespace App\Livewire\Frontend;
 
 use App\Models\BusinessInquiry;
+use App\Models\SiteContent;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Locked;
@@ -11,19 +12,6 @@ use Livewire\Component;
 /** Saves program inquiries and call requests to Admin → Business Inquiries. */
 class InquiryForm extends Component
 {
-    public const FOCUS_AREAS = [
-        'inquiry' => [
-            'Water, Sanitation & Hygiene (WASH)',
-            'Public Health & Pandemic Risk Communication',
-            'Climate Adaptation & Agriculture',
-            'Financial Inclusion & Governance',
-            'Embedded Secretariat & Staff Augmentation',
-        ],
-        'call' => ['WASH System Delivery', 'Public Health Adoption', 'Strategy Redesign', 'Request Quotation / ToR'],
-    ];
-
-    public const TIMEFRAMES = ['This Week (Urgent)', 'Next Week', 'Within 2–3 Weeks'];
-
     #[Locked]
     public string $mode = 'inquiry';
 
@@ -31,7 +19,7 @@ class InquiryForm extends Component
     public string $email = '';
     public string $company_name = '';
     public string $focus = '';
-    public string $timeframe = self::TIMEFRAMES[1];
+    public string $timeframe = '';
     public string $details = '';
     public string $topic = '';
     public string $website = ''; // Honeypot: real visitors never see or fill this.
@@ -40,7 +28,9 @@ class InquiryForm extends Component
     public function mount(string $mode = 'inquiry'): void
     {
         $this->mode = $mode === 'call' ? 'call' : 'inquiry';
-        $this->focus = self::FOCUS_AREAS[$this->mode][0];
+        $this->focus = $this->focusAreas()[0] ?? '';
+        $timeframes = SiteContent::lines('call_timeframes');
+        $this->timeframe = $timeframes[1] ?? $timeframes[0] ?? '';
     }
 
     protected function rules(): array
@@ -49,8 +39,8 @@ class InquiryForm extends Component
             'full_name' => ['required', 'string', 'min:3', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
             'company_name' => ['required', 'string', 'min:2', 'max:255'],
-            'focus' => ['required', Rule::in(self::FOCUS_AREAS[$this->mode])],
-            'timeframe' => ['required', Rule::in(self::TIMEFRAMES)],
+            'focus' => ['required', Rule::in($this->focusAreas())],
+            'timeframe' => [Rule::requiredIf($this->mode === 'call'), Rule::in(SiteContent::lines('call_timeframes'))],
             'details' => ['nullable', 'string', 'max:5000'],
             'topic' => ['nullable', 'string', 'max:255'],
         ];
@@ -59,6 +49,11 @@ class InquiryForm extends Component
     protected function validationAttributes(): array
     {
         return ['full_name' => 'name', 'company_name' => 'organisation', 'focus' => 'focus area'];
+    }
+
+    private function focusAreas(): array
+    {
+        return SiteContent::lines($this->mode === 'call' ? 'call_focus' : 'inquiry_focus');
     }
 
     public function submit(): void
@@ -102,8 +97,8 @@ class InquiryForm extends Component
     public function render()
     {
         return view('livewire.frontend.inquiry-form', [
-            'focusAreas' => self::FOCUS_AREAS[$this->mode],
-            'timeframes' => self::TIMEFRAMES,
+            'focusAreas' => $this->focusAreas(),
+            'timeframes' => SiteContent::lines('call_timeframes'),
         ]);
     }
 }

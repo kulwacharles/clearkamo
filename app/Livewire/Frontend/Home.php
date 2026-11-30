@@ -3,8 +3,17 @@
 namespace App\Livewire\Frontend;
 
 use App\Models\About;
+use App\Models\Blog;
+use App\Models\Client;
 use App\Models\Contact;
+use App\Models\GalleryPhoto;
+use App\Models\HomeItem;
 use App\Models\Publication;
+use App\Models\SiteContent;
+use App\Models\Slider;
+use App\Models\Testimony;
+use App\Models\WhoWeAre;
+use App\Support\Photo;
 use Livewire\Component;
 
 class Home extends Component
@@ -12,19 +21,34 @@ class Home extends Component
     public function render()
     {
         $about = About::first();
+        $who = WhoWeAre::first();
+        $projects = HomeItem::ofType('project')->published()->get();
+        $hasPhoto = fn ($record) => Photo::url($record->image) !== null;
 
         return view('livewire.frontend.home', [
-            'partners' => config('clearkamo.partners'),
-            'projects' => config('clearkamo.projects'),
-            'filters' => config('clearkamo.project_filters'),
+            'heroPhotos' => Slider::where('status', 'published')->orderBy('id')->get()->map(fn ($slide) => Photo::url($slide->image, 1600))->filter()->take(5)->values(),
+            'who' => $who,
+            'videoId' => SiteContent::enabled('show_story') ? $this->youTubeId($who?->youtube_url) : null,
+            'principles' => HomeItem::ofType('principle')->published()->get(),
+            'offerings' => HomeItem::ofType('offering')->published()->get(),
+            'projects' => $projects,
+            'filters' => array_values(array_intersect(SiteContent::lines('project_filters'), $projects->pluck('category')->all())),
             'publications' => Publication::where('status', 'published')->orderBy('id')->get(),
-            'publicationMeta' => config('clearkamo.publications'),
+            'logos' => SiteContent::enabled('show_logos') ? Client::whereIn('status', ['published', 'active'])->orderBy('id')->get()->filter($hasPhoto) : collect(),
+            'testimonials' => SiteContent::enabled('show_testimonials') ? Testimony::where('status', 'published')->latest()->get() : collect(),
+            'gallery' => SiteContent::enabled('show_gallery') ? GalleryPhoto::where('status', 'published')->orderBy('sort_order')->orderBy('id')->take(8)->get()->filter($hasPhoto) : collect(),
+            'news' => SiteContent::enabled('show_news') ? Blog::where('status', 'published')->whereNotNull('slug')->where('slug', '!=', '')->latest()->take(3)->get() : collect(),
             'contact' => Contact::first(),
         ])->layout('components.layouts.frontend', [
-            'title' => 'CLEARKAMO | Bridging strategy and execution for measurable results',
-            'description' => 'CLEARKAMO is a strategy performance firm that partners with governments, development banks, corporates and NGOs to close the gap between strategic intent and execution.',
+            'title' => SiteContent::text('seo_title'),
+            'description' => SiteContent::text('seo_description'),
             'keywords' => $about?->keywords,
             'image' => $about?->logo,
         ]);
+    }
+
+    private function youTubeId(?string $url): ?string
+    {
+        return preg_match('~(?:youtu\.be/|[?&]v=|/embed/|/shorts/|/live/|^)([A-Za-z0-9_-]{11})(?:[?&#/]|$)~', trim((string) $url), $match) ? $match[1] : null;
     }
 }

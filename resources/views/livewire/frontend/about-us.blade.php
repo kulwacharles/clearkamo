@@ -254,34 +254,16 @@
                         <img class="me-2" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="" aria-hidden="true">OUR APPROACH
                         <img class="ms-2" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="" aria-hidden="true">
                     </span>
-                    <h6 class="sec-title">A Disciplined, Results-Focused Approach</h6>
-                    <p class="sec-text">Our delivery model is intentionally high-level in public communication. We focus on outcomes, accountability, and sustained value while tailoring execution to each client context.</p>
+                    <h6 class="sec-title">{{ \App\Models\SiteContent::text('approach_title') }}</h6>
+                    <p class="sec-text">{{ \App\Models\SiteContent::text('approach_text') }}</p>
                 </div>
                 <ul class="why-feature-list">
-                    <li class="why-feature-list-wrap">
-                        <div class="icon">
-                            <i class="fas fa-square-check approach-check-icon"></i>
-                        </div>
-                        <div class="why-feature-list-details">
-                            <h4 class="feature-title">1. Context-Aligned Execution</h4>
-                            <p>Every engagement is adapted to client priorities, operating environment, and implementation realities.</p>
-                        </div>
-                    </li>
+                    @foreach(\App\Models\SiteContent::pairs('approach_items') as [$heading, $detail])
                     <li class="why-feature-list-wrap">
                         <div class="icon"><i class="fas fa-square-check approach-check-icon"></i></div>
-                        <div class="why-feature-list-details">
-                            <h4 class="feature-title">2. Outcome and Accountability Focus</h4>
-                            <p>We prioritize clear targets, measurable progress, and responsible stewardship of resources.</p>
-                        </div>
+                        <div class="why-feature-list-details"><h4 class="feature-title">{{ $loop->iteration }}. {{ $heading }}</h4><p>{{ $detail }}</p></div>
                     </li>
-                    <li class="why-feature-list-wrap">
-                        <div class="icon"><i class="fas fa-square-check approach-check-icon"></i></div>
-                        <div class="why-feature-list-details">
-                            <h4 class="feature-title">3. Continuous Improvement</h4>
-                            <p>We refine delivery as programs evolve to maintain quality, reduce risk, and protect long-term impact.</p>
-                        </div>
-                    </li>
-           
+                    @endforeach
                 </ul>
             </div>
         </div>
