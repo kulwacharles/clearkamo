@@ -227,7 +227,7 @@ body.ckm-body { background: var(--ck-950); color: var(--ck-300); font-family: va
 .ckm-body .bg-title { background-color: var(--ck-900) !important; }
 .ckm-body .year-counter_text { color: #fff; }
 .ckm-body .cv-card-number { background: var(--ck-cyan) !important; color: var(--ck-950) !important; }
-.ckm-body .img-box2 .year-counter { border-color: var(--ck-950) !important; }
 .ckm-body .team-card { background: var(--ck-900) !important; border-color: var(--ck-800) !important; }
 .ckm-body .team-card a { color: #fff !important; }
 .ckm-body .th-social a { background: var(--ck-800); color: var(--ck-cyan); }
+.ckm-body .img-box2 .img1::after { background: var(--ck-950); }
