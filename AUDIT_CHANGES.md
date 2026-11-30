@@ -13,6 +13,18 @@ For each audit point, this document shows **what the audit suggested** next to *
 | ☑️ **Already in place** | The site already met this point. No change needed |
 | ⛔ **Not adopted** | Deliberately not done. The reason is given |
 
+> **Update, 30 November 2026.** The rest of this document describes the earlier fixes on `copilot/add-maintenance-mode-ui`. The branch `feature/modernized-website` replaces that public design with the audit's "After (Modernized)" version, so the "not adopted" entries for the dark redesign and "Book a Call" no longer apply there.
+>
+> **Corrections to the earlier notes**
+>
+> - Not every audit suggestion was covered: the Information Architecture and Copywriting & SEO tabs had not been read.
+> - Project figures and quotes were called "invented". That was not checked. Treat them as unverified and confirm them against ClearKamo records.
+> - Accessibility (5.4) covered image descriptions only, not contrast or heading order.
+> - The project captions (1.4) broke the wide-screen grid, showed reversed dates and displayed "null". Fixed on `feature/modernized-website`.
+> - The video fallback (4.1) could still leave an empty frame, and the banner photo swap (3.2) was not tested with a real photo. Both are removed on `feature/modernized-website`.
+>
+> **Confirm before release:** the 12 projects' figures, client credits and quotes; partner names; publication years and authors; "Registered in Tanzania"; the 24-hour reply and confidentiality statements.
+
 ---
 
 ## At a glance

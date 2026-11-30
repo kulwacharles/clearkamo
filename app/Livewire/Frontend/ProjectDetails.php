@@ -9,7 +9,7 @@ class ProjectDetails extends Component
 {
      public $project,$teams;
     public function mount($slug){
-        $this->project=Project::whereSlug($slug)->first();
+        $this->project=Project::whereSlug($slug)->firstOrFail();
         //dd($id);
     }
     public function render()

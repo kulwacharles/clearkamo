@@ -56,7 +56,7 @@
             <div class="row gy-30 gx-30 filter-active">
                 @if($projects)
                     @foreach ($projects as $project)
-                            <div class="col-xxl-auto col-xl-4 col-lg-6 filter-item @if($project->category=='BCC Experience and Expertise') cat1 @elseif($project->category=='Information & Communication') cat2 @elseif(in_array($project->category, ['Infrastructure Development', 'Infrustructure Development'])) cat3 @elseif($project->category=='Institutional Development') cat4 @endif">
+                            <div class="col-xl-4 col-lg-6 filter-item @if($project->category=='BCC Experience and Expertise') cat1 @elseif($project->category=='Information & Communication') cat2 @elseif(in_array($project->category, ['Infrastructure Development', 'Infrustructure Development'])) cat3 @elseif($project->category=='Institutional Development') cat4 @endif">
                             <div class="project-card style3">
                                 <div class="project-img">
                                     <img src="{{ asset('storage/'.$project->image) }}" alt="{{ $project->title }}" loading="lazy">
@@ -78,13 +78,13 @@
                                     <span>{{ $project->category }}</span>
                                     @if($project->start_date)
                                         <span aria-hidden="true">·</span>
-                                        <span>{{ \Illuminate\Support\Carbon::parse($project->start_date)->format('Y') }}@if($project->end_date && \Illuminate\Support\Carbon::parse($project->end_date)->format('Y') !== \Illuminate\Support\Carbon::parse($project->start_date)->format('Y'))–{{ \Illuminate\Support\Carbon::parse($project->end_date)->format('Y') }}@endif</span>
+                                        <span>{{ \Illuminate\Support\Carbon::parse($project->start_date)->format('Y') }}@if($project->end_date && \Illuminate\Support\Carbon::parse($project->end_date)->year > \Illuminate\Support\Carbon::parse($project->start_date)->year)–{{ \Illuminate\Support\Carbon::parse($project->end_date)->format('Y') }}@endif</span>
                                     @endif
                                 </div>
                                 <h3 class="ck-project-title">
                                     <a wire:navigate href="/project-details/{{ $project->slug }}">{{ $project->title }}</a>
                                 </h3>
-                                @if(filled($project->description))
+                                @if(filled($project->description) && trim(strip_tags($project->description)) !== 'null')
                                     <p class="ck-project-summary">{{ \Illuminate\Support\Str::words(trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags(preg_replace('/<[^>]+>/', ' $0 ', (string) $project->description))))), 22, '…') }}</p>
                                 @endif
                                 <a wire:navigate href="/project-details/{{ $project->slug }}" class="ck-project-link">View Project Details <i class="fa-solid fa-arrow-right"></i></a>

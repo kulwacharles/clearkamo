@@ -1,4 +1,4 @@
-<!doctype html><html class="no-js" lang="zxx">
+<!doctype html><html class="no-js" lang="en">
 
 <head>
     <meta charset="utf-8">
@@ -40,44 +40,15 @@
     <meta name="msapplication-TileImage" content="{{asset('assets/img/favicons/ms-icon-144x144.png')}}"><meta name="theme-color" content="#ffffff">
     <link rel="preconnect" href="https://fonts.googleapis.com/">
     <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{asset('assets/css/app.min.css')}}">
     <link rel="stylesheet" href="{{asset('assets/css/fontawesome.min.css')}}">
     <link rel="stylesheet" href="{{asset('assets/css/style.css')}}">
-    <style>
-        :root {
-            --ck-brand-blue: #03A4FC;
-            --theme-color: #03A4FC;
-        }
-
-        .text-primary {
-            color: #03A4FC !important;
-        }
-
-        .bg-primary {
-            background-color: #03A4FC !important;
-        }
-
-        .fa-plus-circle,
-        .link-btn.style2 i {
-            color: #03A4FC !important;
-        }
-
-        /* Audit 4.2: retire the dated diagonal slash graphics in page headers */
-        .breadcumb-shape1,
-        .breadcumb-shape2 {
-            display: none !important;
-        }
-
-        /* Audit 4.3: remove the oversized floating "Since …" badge */
-        .about-since-wrap {
-            display: none !important;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('assets/css/modern.css') }}?v={{ @filemtime(public_path('assets/css/modern.css')) }}">
 
      @livewireStyles
 </head>
-<body>
+<body class="ckm-body">
     {{-- <div class="preloader">
         <button class="th-btn preloaderCls">Cancel Preloader</button>
         <div class="preloader-inner">
@@ -91,40 +62,8 @@
 {{ $slot }}
 
 
-  <div class="cta-area-1">
-    <div class="container z-index-common">
-        <div class="cta-wrap bg-theme">
-            @php
-                // Audit 3.2: prefer an authentic ClearKamo photo uploaded in Admin → Who We Are
-                // over the template stock image. Falls back only when no upload exists.
-                $ckCtaPhoto = asset('assets/img/bg/cta_bg_1.jpg');
-                try {
-                    $ckWho = \App\Models\WhoWeAre::query()->first(['image_path', 'secondary_image_path']);
-                    foreach ([$ckWho?->secondary_image_path, $ckWho?->image_path] as $ckPath) {
-                        if (filled($ckPath) && \Illuminate\Support\Facades\Storage::disk('public')->exists($ckPath)) {
-                            $ckCtaPhoto = asset('storage/'.$ckPath);
-                            break;
-                        }
-                    }
-                } catch (\Throwable $e) {
-                    // keep the fallback image
-                }
-            @endphp
-            <div class="cta-thumb">
-                <img src="{{ $ckCtaPhoto }}" alt="" aria-hidden="true" style="object-fit: cover;">
-            </div>
-            <div class="cta-content">
-                <h5 class="cta-subtitle">WE ARE HERE</h5>
-                <h4 class="cta-title">Tell us about your programme. We are ready to help you deliver results.</h4>
-            </div>
-            <a wire:navigate href="{{ route('business-inquiry') }}" class="th-btn style7">Start Your Inquiry
-                <div class="icon"><i class="fa-solid fa-arrow-up-right ms-3"></i>
-                </div>
-            </a>
-        </div>
-    </div>
-</div>
     @livewire('frontend.layouts.footer')
+    @include('livewire.frontend.partials.call-modal')
     @php
         $tawkReady = (bool) config('services.tawk.enabled')
             && trim((string) config('services.tawk.property_id')) !== ''
