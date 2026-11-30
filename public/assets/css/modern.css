@@ -284,3 +284,77 @@ body.ckm-body { background: var(--ck-950); color: var(--ck-300); font-family: va
 .ckm-body .team-card a { color: #fff !important; }
 .ckm-body .th-social a { background: var(--ck-800); color: var(--ck-cyan); }
 .ckm-body .img-box2 .img1::after { background: var(--ck-950); }
+
+/* Phones and tablets */
+.ckm-header .ckm-brand { flex: 0 1 auto; min-width: 0; }
+.ckm-logos img { max-width: min(100%, 130px); }
+.ckm-body :is(.search-form input, .widget_search input) { background: var(--ck-950) !important; border: 1px solid var(--ck-700) !important; color: #fff !important; }
+.ckm-body .text-muted { color: var(--ck-400) !important; }
+.ckm-body .pub-card-img img { object-position: top; }
+.ckm-body :is(p, h1, h2, h3, h4, li, td, dd, a) { overflow-wrap: break-word; }
+.ckm-body :is(.blog-content, .project-details, .team-about, .service-content) :is(img, iframe, video) { max-width: 100%; }
+.ckm-body :is(.blog-content, .page-content) table { display: block; max-width: 100%; overflow-x: auto; }
+@media (max-width: 1023px) {
+    /* 16px stops iOS zooming into fields */
+    .ckm .ckm-field :is(input, select, textarea), .ckm-body :is(.form-control, .form-select, .search-form input) { font-size: 16px !important; }
+    .ckm .ckm-field :is(input, select) { height: 46px; }
+    .ckm .ckm-btn-sm, .ckm .ckm-btn-quiet { min-height: 44px; }
+    .ckm-menu { width: 44px; height: 44px; }
+    .ckm .ckm-brand { min-height: 44px; }
+    .ckm-close { width: 44px; height: 44px; }
+    .ckm-filters button { min-height: 40px; padding: 8px 14px; font-size: 13px; }
+    .ckm-footer li { margin: 0; }
+    .ckm-footer li a, .ckm-footer .ckm-socials a { display: inline-block; padding: 9px 0; }
+    .ckm .ckm-footer-contact a, .ckm-office a { display: inline-block; padding: 7px 0; }
+    .ckm-project-foot a, .ckm-split > a, .ckm-body .ck-project-link { min-height: 40px; align-items: center; }
+    .ckm-split > a { display: inline-flex; gap: 4px; }
+    .ckm .ckm-news h3 a { display: inline-block; padding: 4px 0; }
+    .ckm-body .breadcumb-menu a { display: inline-block; padding: 6px 0; }
+    .ckm-body :is(.link-btn, .box-title a, .blog-title a, .recent-post-meta a, .post-title a, .blog-meta a) { display: inline-block; min-height: 32px; padding: 4px 0; }
+    .ckm .ckm-pause { min-height: 40px; }
+}
+@media (min-width: 768px) and (max-width: 991px) { .ckm-logos ul { grid-template-columns: repeat(5, 1fr); } .ckm-logos li { padding: 8px 10px; } }
+@media (max-width: 991px) { .ckm-header nav { max-height: calc(100dvh - 65px); overflow-y: auto; } }
+@media (max-width: 767px) {
+    .ckm-logos ul { grid-template-columns: 1fr 1fr; }
+    .ckm-section header { margin-bottom: 32px; }
+    .ckm-who .ckm-statement { font-size: 16px; }
+    .ckm .ckm-pause { right: auto; left: 16px; }
+    .chat-float-btn { width: 50px !important; height: 50px !important; right: 14px !important; bottom: 14px !important; }
+    .chat-container { right: 12px !important; left: 12px; bottom: 76px !important; width: auto !important; height: min(520px, calc(100dvh - 150px)) !important; }
+    .chat-container :is(input, textarea) { font-size: 16px !important; }
+    .ckm-legal { padding-bottom: 56px; }
+    .ckm-legal p { max-width: 100%; }
+    .ckm-body .breadcumb-wrapper { padding: 44px 0; }
+    .ckm-body .breadcumb-title { font-size: clamp(26px, 7.5vw, 34px) !important; line-height: 1.2; }
+    .ckm-body .service-card-horizontal { flex-direction: column; }
+    .ckm-body .service-card-horizontal .service-image-wrapper { width: 100% !important; height: 200px; }
+    .ckm-body :is(.contact-form-v1, .blog-content) { padding: 24px 18px; }
+    .ckm-body .img-box2 { max-width: 100%; }
+}
+@media (max-width: 479px) {
+    .ckm-header { gap: 8px; }
+    .ckm-header-actions { gap: 8px; }
+    .ckm-header .ckm-btn .ckm-icon { display: none; }
+    .ckm-header .ckm-btn { padding-inline: 12px; }
+    .ckm-logo { height: auto; width: 150px; }
+    .ckm-project-top { flex-direction: column; gap: 2px; }
+    .ckm-project-top > :last-child { text-align: left; }
+    .ckm-pub .ckm-project-top { flex-direction: row; }
+    .ckm-card-lg { padding: 20px; }
+    .ckm .ckm-voice { padding: 20px; }
+    .ckm-modal { padding: 8px; }
+    .ckm-modal-box { padding: 18px; }
+}
+@media (max-width: 359px) { .ckm-logo { width: 116px; } .ckm .ckm-hero h1 { font-size: 30px; } }
+@media (max-height: 500px) and (orientation: landscape) { .ckm-header { position: relative; } html { scroll-padding-top: 12px; } .ckm-hero { min-height: 0; padding: 48px 0 72px; } .ckm-modal-box { max-width: 680px; } }
+
+/* Floating chat and back-to-top */
+.ckm-body .scroll-top { right: auto; left: 20px; }
+.ckm-modal-open :is(.chat-float-btn, .chat-container, .scroll-top) { display: none !important; }
+.ckm-body .chat-container { color: #1d293d; color-scheme: light; }
+.ckm-body .chat-container :is(h1, h2, h3, h4, h5, h6, strong, label) { color: #0f172b !important; }
+.ckm-body .chat-container .text-muted { color: #45556c !important; }
+.ckm-body .chat-container :is(input, textarea) { background: #f1f5f9 !important; border-color: #cad5e2 !important; color: #0f172b !important; }
+.ckm-body .chat-container ::placeholder { color: #62748e !important; opacity: 1; }
+@media (max-width: 767px) { .ckm-body .scroll-top { display: none; } .ckm .ckm-pause { left: 16px; bottom: 24px; } }

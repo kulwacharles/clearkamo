@@ -1,4 +1,4 @@
-<div class="ckm ckm-modal" x-data="{ open: false }" x-show="open" x-cloak style="display:none"
+<div class="ckm ckm-modal" x-data="{ open: false }" x-effect="document.documentElement.classList.toggle('ckm-modal-open', open)" x-show="open" x-cloak style="display:none"
      x-on:open-call.window="open = true" x-on:keydown.escape.window="open = false" x-on:click.self="open = false"
      x-trap.noscroll="open" role="dialog" aria-modal="true" aria-labelledby="ckm-call-title">
     <div class="ckm-modal-box">
