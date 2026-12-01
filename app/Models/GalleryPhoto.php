@@ -9,6 +9,7 @@ class GalleryPhoto extends Model
 {
     protected $fillable = [
         'project_id',
+        'home_item_id',
         'caption',
         'image',
         'sort_order',

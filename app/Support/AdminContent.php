@@ -38,6 +38,8 @@ class AdminContent
                 'category' => ['Category', 'select', true, 100], 'metric' => ['Key figure', 'text', false, 50], 'metric_label' => ['What the figure means', 'text', false, 255],
                 'summary' => ['Summary', 'textarea', true, 3000], 'impact' => ['Strategic impact', 'textarea', false, 3000], 'quote' => ['Quote (optional, replaces impact)', 'textarea', false, 3000],
                 'quote_author' => ['Quote author', 'text', false, 255], 'cta_label' => ['Link text (empty: the text used for all projects)', 'text', false, 255], 'note' => ['Small note (empty: the note used for all projects)', 'text', false, 255],
+                'location' => ['Location', 'text', false, 255], 'period' => ['Period (e.g. 2017–2022)', 'text', false, 255], 'challenge' => ['Project page: the challenge', 'textarea', false, 5000], 'approach' => ['Project page: our approach', 'textarea', false, 5000], 'results' => ['Project page: results, one per line (Figure | What it means, or just a sentence)', 'textarea', false, 5000],
+                'details' => ['Project page: full description', 'rich', false, 200000],
             ] + $caption, false],
             'publication' => ['Publications', Publication::class, [
                 'title' => ['Title', 'text', true, 255], 'organization' => ['Organisation', 'text', false, 255], 'year' => ['Year', 'text', false, 20], 'type' => ['Type', 'text', false, 100],
@@ -46,7 +48,8 @@ class AdminContent
             'testimony' => ['Testimony', Testimony::class, ['name' => ['Name', 'text', true, 255], 'position' => ['Position and organisation', 'text', true, 255], 'description' => ['What they said', 'textarea', true, 3000], 'context' => ['Occasion (only for you)', 'text', false, 255]], true],
             'projects' => ['Projects', Project::class, [
                 'title' => ['Project name', 'text', true, 255], 'category' => ['Category', 'select', true, 255], 'start_date' => ['Start date', 'date', true, 10], 'end_date' => ['End date', 'date', true, 10],
-                'amount_funded' => ['Amount funded', 'text', true, 255], 'keywords' => ['Search keywords', 'text', false, 2000], 'description' => ['Description', 'rich', true, 200000],
+                'amount_funded' => ['Amount funded', 'text', true, 255], 'client' => ['Client and funder', 'text', false, 255],
+                'location' => ['Location', 'text', false, 255], 'challenge' => ['Project page: the challenge', 'textarea', false, 5000], 'approach' => ['Project page: our approach', 'textarea', false, 5000], 'results' => ['Project page: results, one per line (Figure | What it means, or just a sentence)', 'textarea', false, 5000], 'keywords' => ['Search keywords', 'text', false, 2000], 'description' => ['Description', 'rich', true, 200000],
             ], true],
             'services' => ['Services', Service::class, ['title' => ['Service name', 'text', true, 255], 'category' => ['Category', 'select', true, 255], 'keywords' => ['Search keywords', 'text', false, 2000], 'description' => ['Description', 'rich', true, 200000]], true],
             'blogs' => ['News & Updates', Blog::class, ['title' => ['Title', 'text', true, 255], 'category' => ['Category', 'select', true, 255], 'published_on' => ['Date shown on the website', 'date', true, 10], 'keywords' => ['Search keywords', 'text', false, 2000], 'description' => ['Text', 'rich', true, 200000]], true],
@@ -61,7 +64,7 @@ class AdminContent
             ], true],
             'core-values' => ['Core Values', CoreValue::class, ['title' => ['Title', 'text', true, 255], 'icon' => ['Icon (Font Awesome name, e.g. fa-users)', 'text', false, 60], 'summary' => ['Summary', 'textarea', true, 3000], 'details' => ['Details', 'textarea', false, 3000]], false],
             'focus-areas' => ['Focus Areas', FocusArea::class, ['title' => ['Title', 'text', true, 255], 'icon' => ['Icon (Font Awesome name, e.g. fa-brain)', 'text', false, 60], 'summary' => ['Summary', 'textarea', true, 3000], 'details' => ['Details', 'textarea', false, 3000]], false],
-            'gallery' => ['Gallery', GalleryPhoto::class, ['caption' => ['Caption', 'text', false, 255], 'project_id' => ['Project', 'select', true, 20]], true],
+            'gallery' => ['Gallery', GalleryPhoto::class, ['caption' => ['Caption', 'text', false, 255], 'project_id' => ['Project (optional; also shown on its page)', 'select', false, 20], 'home_item_id' => ['Highlighted project (optional; also shown on its page)', 'select', false, 20]], true],
             'ceo-message' => ['CEO Message', CeoMessage::class, ['team_id' => ['Team member', 'select', true, 20], 'message' => ['Message', 'textarea', true, 1000], 'is_active' => ['Show on the website (only one message is shown)', 'check', false, 1]], null],
         ];
     }
@@ -92,6 +95,7 @@ class AdminContent
             'vacancies.department' => $list('vacancy_departments'),
             'team.salute' => $list('team_titles'),
             'gallery.project_id' => Project::orderBy('sort_order')->pluck('title', 'id')->all(),
+            'gallery.home_item_id' => HomeItem::ofType('project')->pluck('title', 'id')->all(),
             'ceo-message.team_id' => Team::orderBy('sort_order')->pluck('name', 'id')->all(),
         };
 

@@ -2,18 +2,23 @@
 
 namespace App\Livewire\Frontend;
 
-use Livewire\Component;
 use App\Models\Project;
-use Illuminate\Support\Str;
+use App\Support\ProjectPage;
+use Livewire\Attributes\Locked;
+use Livewire\Component;
+
 class ProjectDetails extends Component
 {
-     public $project,$teams;
-    public function mount($slug){
-        $this->project=Project::whereSlug($slug)->firstOrFail();
-        //dd($id);
-    }
+    #[Locked]
+    public string $slug;
+
     public function render()
     {
-        return view('livewire.frontend.project-details')->layout("components.layouts.frontend", ["title"=>$this->project->title,"description"=>Str::limit(html_entity_decode(strip_tags($this->project->description)), 350, '...'),"keywords"=>$this->project->keywords,"image"=>$this->project->image]);
+        // Signed-in admins can preview drafts.
+        $project = Project::whereSlug($this->slug)->when(! auth()->check(), fn ($query) => $query->whereIn('status', ['published', 'active']))->firstOrFail();
+        $page = ProjectPage::fromArchive($project);
+
+        return view('livewire.frontend.project-page', ['page' => $page, 'edit' => route('admin.content', ['type' => 'projects', 'edit' => $project->id])])
+            ->layout('components.layouts.frontend', ['title' => $project->title, 'description' => $page['summary'], 'keywords' => $project->keywords]);
     }
 }

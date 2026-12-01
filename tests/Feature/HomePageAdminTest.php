@@ -53,13 +53,19 @@ class HomePageAdminTest extends TestCase
 
             $page = $this->get('/')->assertOk()->assertSee(pathinfo($item->image, PATHINFO_FILENAME));
             $hidden = ['slider' => ['title'], 'publication' => ['keywords'], 'testimony' => ['context']][$type] ?? [];
-            foreach (array_diff_key($expected, array_flip([...$hidden, 'icon', 'impact', 'description_html'])) as $key => $value) {
+            foreach (array_diff_key($expected, array_flip([...$hidden, 'icon', 'impact', 'location', 'period', 'challenge', 'approach', 'results', 'details'])) as $key => $value) {
                 if ($type === 'project' && $key === 'category') {
                     $value = 'data-category="'.e($value).'"';
                     $page->assertSee($value, false);
                     continue;
                 }
                 $page->assertSee($value);
+            }
+            if ($type === 'project') {
+                $detail = $this->get(route('project.highlight', $item->slug))->assertOk();
+                foreach (array_diff_key($expected, array_flip(['tag', 'cta_label', 'note', 'icon'])) as $value) {
+                    $detail->assertSee($value);
+                }
             }
         }
     }
@@ -70,7 +76,7 @@ class HomePageAdminTest extends TestCase
         foreach (['principle', 'offering', 'project'] as $type) {
             $fields = [...$fields, ...array_keys(AdminContent::types()[$type][2])];
         }
-        $rest = ['id', 'type', 'image', 'sort_order', 'status', 'created_at', 'updated_at'];
+        $rest = ['id', 'type', 'slug', 'image', 'sort_order', 'status', 'created_at', 'updated_at'];
         $this->assertSame([], array_values(array_diff(Schema::getColumnListing('home_items'), $fields, $rest)));
     }
 

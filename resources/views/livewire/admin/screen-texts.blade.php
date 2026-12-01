@@ -34,6 +34,8 @@
                             <label class="form-label" for="f-{{ $key }}">{{ $label }}@if($type === 'lines') <small class="text-muted">(one per line)</small>@endif</label>
                             @if($type === 'number')
                                 <input class="form-control" type="number" min="1" max="500" step="any" id="f-{{ $key }}" wire:model="values.{{ $key }}">
+                            @elseif($type === 'select')
+                                <select class="form-select" id="f-{{ $key }}" wire:model="values.{{ $key }}">@foreach($field[4] as $value => $option)<option value="{{ $value }}">{{ $option }}</option>@endforeach</select>
                             @elseif($type === 'text')
                                 <input class="form-control" type="text" id="f-{{ $key }}" wire:model="values.{{ $key }}">
                             @else

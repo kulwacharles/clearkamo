@@ -4,53 +4,45 @@ namespace App\Livewire\Frontend;
 
 use App\Models\SearchQuery;
 use App\Support\SiteSearch;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 
+/** Predictive search in the header. */
 class SearchBox extends Component
 {
     public string $query = '';
+
+    #[Locked]
     public array $suggestions = [];
-    public bool $showSuggestions = false;
 
     public function updatedQuery(): void
     {
-        $q = trim($this->query);
-
-        if (strlen($q) < 2) {
-            $this->suggestions = [];
-            $this->showSuggestions = false;
+        $this->query = Str::limit($this->query, 100, '');
+        $key = 'search-box:'.request()->ip();
+        if (RateLimiter::tooManyAttempts($key, 120)) {
             return;
         }
-
-        $this->suggestions = array_slice(SiteSearch::search($q, 8), 0, 8);
-        $this->showSuggestions = count($this->suggestions) > 0;
+        RateLimiter::hit($key, 60);
+        $this->suggestions = SiteSearch::search(trim($this->query), 8);
     }
 
     public function search(): void
     {
-        $q = trim($this->query);
+        if (($q = trim($this->query)) !== '') {
+            $this->redirectRoute('search.results', ['q' => $q]);
+        }
+    }
 
-        if ($q === '') {
+    /** Opens a suggestion by its place in the list, so only our own pages can be opened. */
+    public function open(int $index): void
+    {
+        if (! $hit = $this->suggestions[$index] ?? null) {
             return;
         }
-
-        $this->redirect('/search?q=' . urlencode($q), navigate: true);
-    }
-
-    public function openResult(string $url): void
-    {
-        $q = trim($this->query);
-        if ($q !== '') {
-            $this->logSearch($q, 'search-box-suggestion', $url);
-        }
-
-        $this->redirect($url, navigate: true);
-    }
-
-    public function hideSuggestions(): void
-    {
-        $this->showSuggestions = false;
+        $this->log(trim($this->query), $hit['url']);
+        $this->redirect($hit['url']);
     }
 
     public function render()
@@ -58,23 +50,20 @@ class SearchBox extends Component
         return view('livewire.frontend.search-box');
     }
 
-    private function logSearch(string $term, string $source, ?string $path = null): void
+    private function log(string $term, string $url): void
     {
-        $cleanTerm = trim($term);
-        if (Str::length($cleanTerm) < 2) {
+        if (Str::length($term) < 2) {
             return;
         }
 
-        $request = request();
-
         SearchQuery::create([
-            'term' => $cleanTerm,
-            'normalized_term' => Str::lower($cleanTerm),
-            'path' => $path ?: '/' . ltrim($request->path(), '/'),
-            'source' => $source,
-            'session_id' => $request->session()->getId(),
-            'ip_address' => $request->ip(),
-            'user_agent' => $request->userAgent(),
+            'term' => $term,
+            'normalized_term' => Str::lower($term),
+            'path' => Str::limit($url, 250, ''),
+            'source' => 'search-box-suggestion',
+            'session_id' => session()->getId(),
+            'ip_address' => request()->ip(),
+            'user_agent' => request()->userAgent(),
             'searched_at' => now(),
             'day' => now()->toDateString(),
             'month_key' => now()->format('Y-m'),

@@ -39,11 +39,18 @@
             <div class="ckm-wrap">
                 @include('livewire.frontend.partials.edit-section', ['section' => 'logos'])
             <h2 id="logos-title" class="ckm-label">{{ $text('logos_title') }}</h2>
-                <ul>
-                    @foreach($logos as $logo)
-                        <li>@if(preg_match('~^https?://~', (string) $logo->url))<a href="{{ $logo->url }}" target="_blank" rel="noopener noreferrer"><img src="{{ $photo($logo->image) }}" alt="{{ $logo->name }}" loading="lazy"></a>@else<img src="{{ $photo($logo->image) }}" alt="{{ $logo->name }}" loading="lazy">@endif</li>
-                    @endforeach
-                </ul>
+                @if($text('logos_layout') === 'slide')
+                    <div class="ckm-marquee" x-data="{ moving: true }" x-bind:class="moving || 'is-paused'" style="--marquee-time: {{ \App\Models\SiteContent::number('logos_speed') }}s">
+                        <div class="ckm-marquee-track">
+                            @foreach([false, true] as $copy)
+                                <ul @if($copy) aria-hidden="true" @endif>@include('livewire.frontend.partials.logos', ['copy' => $copy])</ul>
+                            @endforeach
+                        </div>
+                        <button type="button" class="ckm-marquee-pause" x-on:click="moving = ! moving" x-text="moving ? $el.dataset.pause : $el.dataset.play" data-pause="@txt('logos_pause')" data-play="@txt('logos_play')">@txt('logos_pause')</button>
+                    </div>
+                @else
+                    <ul>@include('livewire.frontend.partials.logos', ['copy' => false])</ul>
+                @endif
             </div>
         </section>
     @endif
@@ -119,7 +126,7 @@
                     <article class="ckm-card ckm-project" data-category="{{ $project->category }}" x-show="filter === 'all' || filter === $el.dataset.category">
                         @include('livewire.frontend.partials.card-photo', ['item' => $project])
                         <div class="ckm-project-top"><span class="ckm-mono">{{ $project->tag }}</span><span>{{ $project->client }}</span></div>
-                        <h3>{{ $project->title }}</h3>@include('livewire.frontend.partials.edit-link', ['url' => route('admin.content', ['type' => 'project', 'edit' => $project->id])])
+                        <h3><a class="ckm-stretch" href="{{ route('project.highlight', $project->slug) }}">{{ $project->title }}</a></h3>@include('livewire.frontend.partials.edit-link', ['url' => route('admin.content', ['type' => 'project', 'edit' => $project->id])])
                         @if($project->metric)<div class="ckm-metric"><strong>{{ $project->metric }}</strong><span>{{ $project->metric_label }}</span></div>@endif
                         <p>{{ $project->summary }}</p>
                         @if($project->quote)
@@ -128,6 +135,7 @@
                             <p class="ckm-impact ckm-rule"><strong>@txt('impact_label')</strong> {{ $project->impact }}</p>
                         @endif
                         <div class="ckm-project-foot">
+                            <a href="{{ route('project.highlight', $project->slug) }}" aria-hidden="true" tabindex="-1"><strong>{{ $text('project_open') }}</strong> <x-ck-icon name="arrow" size="14" /></a>
                             <a href="{{ route('business-inquiry') }}" data-topic="{{ $project->title }}" x-on:click.prevent="$dispatch('open-call', { topic: $el.dataset.topic })">{{ $project->cta_label ?: $text('project_cta') }} <x-ck-icon name="arrow" size="14" /></a>
                             <span>{{ $project->note ?: $text('project_note') }}</span>
                         </div>
@@ -171,7 +179,7 @@
     </section>
 
     @if($testimonials->isNotEmpty() || $news->isNotEmpty())
-        <section class="ckm-section">
+        <section class="ckm-section" id="testimonials">
             <div class="ckm-wrap">
                 @if($testimonials->isNotEmpty())
                     @include('livewire.frontend.partials.edit-section', ['section' => 'testimonials'])

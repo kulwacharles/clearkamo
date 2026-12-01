@@ -165,7 +165,7 @@ class HomeContentTest extends TestCase
         Livewire::test(ContentItems::class, ['type' => 'projects'])->call('edit', $project->id)
             ->set('form.title', 'Renamed Archive Project')->set('form.amount_funded', 'USD 123,456')->set('form.start_date', '2019-01-01')->set('form.end_date', '2021-01-01')
             ->set('form.description', '<p>A new long description</p>')->call('save')->assertHasNoErrors();
-        $this->get('/project-details/renamed-archive-project')->assertOk()->assertSee('USD 123,456')->assertSee('2019 - 2021')->assertSee('A new long description');
+        $this->get('/project-details/renamed-archive-project')->assertOk()->assertSee('USD 123,456')->assertSee('2019–2021')->assertSee('A new long description');
     }
 
     public function test_project_note_and_link_can_be_set_per_project(): void
@@ -178,7 +178,7 @@ class HomeContentTest extends TestCase
     {
         SiteContent::put(['projects_number' => 'No. 77', 'archive_per_page' => '1', 'msg_required' => 'Fill :attribute!', 'name_full_name' => 'jina', 'notfound_title' => 'Lost page', 'aria_menu' => 'Menyu']);
         $this->get('/')->assertSee('No. 77')->assertSee('aria-label="Menyu"', false);
-        $this->assertSame(1, substr_count($this->get('/projects')->getContent(), 'class="project-card'));
+        $this->assertSame(1, substr_count($this->get('/projects')->getContent(), 'class="ckm-card ckm-project"'));
         $this->get('/nothing-here')->assertNotFound()->assertSee('Lost page');
         Livewire::test(\App\Livewire\Frontend\InquiryForm::class)->call('submit')->assertSee('Fill jina!');
 

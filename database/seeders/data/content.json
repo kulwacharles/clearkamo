@@ -130,6 +130,10 @@
         "inquiry_note": "Confidentiality guaranteed. Direct oversight by Dar es Salaam leadership.",
         "inquiry_text": "Our partners review and respond to institutional inquiries within 24 business hours.",
         "inquiry_title": "Submit a Program Inquiry or RFP",
+        "logos_layout": "grid",
+        "logos_pause": "Pause logos",
+        "logos_play": "Play logos",
+        "logos_speed": "40",
         "logos_title": "Our Clients & Partners",
         "maint_admin_ask": "Are you an admin?",
         "maint_admin_back": "Back to Admin Panel",
@@ -185,16 +189,31 @@
         "phone_label": "Direct Telephone & WhatsApp:",
         "posted_by": "Post By Admin",
         "project_amount_label": "Amount Funded :",
+        "project_approach": "Our approach",
+        "project_back": "All projects",
         "project_box": "Project Details",
         "project_categories": "BCC Experience and Expertise\nInformation & Communication\nInfrastructure Development\nInstitutional Development",
         "project_category_label": "Category :",
-        "project_crumb": "Project Details",
+        "project_challenge": "The challenge",
+        "project_client_label": "Client and funder",
+        "project_copied": "Link copied",
+        "project_copy": "Copy link",
         "project_cta": "Inquire about this model",
         "project_dates_label": "Start Date & End Date :",
         "project_filters": "WASH\nHealth\nEconomic\nEmbedded",
-        "project_name_label": "Project Name :",
+        "project_gallery": "Project photos",
+        "project_impact": "Strategic impact",
+        "project_inquire": "Inquire about this project",
+        "project_inquire_text": "Interested in similar work?",
+        "project_location_label": "Location",
         "project_note": "Tanzania Delivery",
+        "project_open": "View project",
         "project_overview": "Project Overview",
+        "project_period_label": "Period",
+        "project_related": "More projects",
+        "project_related_count": "3",
+        "project_results": "Results",
+        "project_share": "Share",
         "projects_eyebrow": "Proven Track Record",
         "projects_number": "03 //",
         "projects_text": "Verified national campaigns, behavioral initiatives, and embedded advisory across health, WASH, and governance.",
@@ -219,6 +238,9 @@
         "resources_number": "04 //",
         "resources_text": "Downloadable national sanitation handbooks, emergency pandemic blueprints, and peer-reviewed behavioral research notes.",
         "resources_title": "Resources",
+        "search_all": "View all results for “:query”",
+        "search_busy": "Searching…",
+        "search_button": "Search",
         "search_count": ":count result(s) found",
         "search_crumb": "Search Results",
         "search_empty": "No matching content found. Try another keyword.",
@@ -228,6 +250,7 @@
         "search_limit": "80",
         "search_open": "Open",
         "search_title": "Search",
+        "search_type_more": "Go to",
         "search_type_news": "News & Updates",
         "search_type_page": "Page",
         "search_type_project": "Project",
@@ -322,13 +345,13 @@
     "abouts": [
         {
             "title": "ClearKamo",
-            "description": "<p>We are strategy and execution support firm dedicated to helping organizations — governments, multilateral agencies, NGOs, and private partners &nbsp;turn long-term strategies into reliable, measurable results. We close the critical gap between strategic intent and real-world execution by strengthening the decisions, systems, and human agency that drive consistent performance under everyday constraints.</p><p>Rather than short-term projects, we offer a long-term commitment as a trusted execution partner. Through our integrated <strong>Think–Do</strong> model, we combine execution-ready strategy design <strong>(THINK)</strong> with hands-on implementation support <strong>(DO)</strong>, focusing on the often-overlooked \"agency\" multiplier: motivation, perseverance, self-regulation, and management routines that convert skills and resources into sustained outcomes.</p><p>Headquartered in Dar es Salaam, Tanzania, CLEARKAMO builds on years of proven impact in public health, WASH (Water, Sanitation, and Hygiene), emergency response, and behavior change across complex delivery environments.</p>",
+            "description": "<p>are strategy and execution support firm dedicated to helping organizations — governments, multilateral agencies, NGOs, and private partners &nbsp;turn long-term strategies into reliable, measurable results. We close the critical gap between strategic intent and real-world execution by strengthening the decisions, systems, and human agency that drive consistent performance under everyday constraints.</p><p>Rather than short-term projects, we offer a long-term commitment as a trusted execution partner. Through our integrated <strong>Think–Do</strong> model, we combine execution-ready strategy design <strong>(THINK)</strong> with hands-on implementation support <strong>(DO)</strong>, focusing on the often-overlooked \"agency\" multiplier: motivation, perseverance, self-regulation, and management routines that convert skills and resources into sustained outcomes.</p><p>Headquartered in Dar es Salaam, Tanzania, CLEARKAMO builds on years of proven impact in public health, WASH (Water, Sanitation, and Hygiene), emergency response, and behavior change across complex delivery environments.</p>",
             "description_2": null,
             "image": "about/about.jpg",
             "image2": "about/about_us.jpg",
             "ex_years": 15,
             "created_at": "2025-09-01 15:55:16",
-            "updated_at": "2026-03-17 06:04:26",
+            "updated_at": "2026-12-01 08:58:50",
             "image3": "about/about_us_home.jpg",
             "logo": "about/about_us_logo.png",
             "keywords": "clearkamo home page,maji masafi",
@@ -461,7 +484,12 @@
             "title": "Strengthening Monitoring Rural Water and Sanitation Outcomes through ICT approaches – A proof of concept",
             "slug": "strengthening_monitoring_rural_water_and_sanitation_outcomes_through_ICT_approaches_ A_proof_of_concept",
             "keywords": null,
-            "sort_order": 1
+            "sort_order": 1,
+            "client": null,
+            "location": null,
+            "challenge": null,
+            "approach": null,
+            "results": null
         },
         {
             "category": "BCC Experience and Expertise",
@@ -476,7 +504,12 @@
             "title": "Public-Private Partnership for Handwashing with Soap",
             "slug": "public_private_partnership_for_handwashing_with_soap",
             "keywords": "Handwashing",
-            "sort_order": 2
+            "sort_order": 2,
+            "client": null,
+            "location": null,
+            "challenge": null,
+            "approach": null,
+            "results": null
         },
         {
             "category": "BCC Experience and Expertise",
@@ -491,7 +524,12 @@
             "title": "Total Sanitation and Sanitation Marketing Project",
             "slug": "total_sanitation_and_sanitation_marketing_project",
             "keywords": "Sanitation ",
-            "sort_order": 3
+            "sort_order": 3,
+            "client": null,
+            "location": null,
+            "challenge": null,
+            "approach": null,
+            "results": null
         },
         {
             "category": "BCC Experience and Expertise",
@@ -506,7 +544,12 @@
             "title": "Global Scaling Up Handwashing",
             "slug": "global_scaling_up_handwashing",
             "keywords": "Global Scaling Up Handwashing",
-            "sort_order": 4
+            "sort_order": 4,
+            "client": null,
+            "location": null,
+            "challenge": null,
+            "approach": null,
+            "results": null
         },
         {
             "category": "BCC Experience and Expertise",
@@ -521,7 +564,12 @@
             "title": "Scaling Up Rural Sanitation",
             "slug": "scaling_up_rural_sanitation",
             "keywords": null,
-            "sort_order": 5
+            "sort_order": 5,
+            "client": null,
+            "location": null,
+            "challenge": null,
+            "approach": null,
+            "results": null
         },
         {
             "category": "BCC Experience and Expertise",
@@ -536,7 +584,12 @@
             "title": "Creating Sustainable Services through Domestic Private Sector Participation",
             "slug": "creating_sustainable_services_through_domestic_private_sector_participation",
             "keywords": "Sustainable Services",
-            "sort_order": 6
+            "sort_order": 6,
+            "client": null,
+            "location": null,
+            "challenge": null,
+            "approach": null,
+            "results": null
         },
         {
             "category": "BCC Experience and Expertise",
@@ -551,7 +604,12 @@
             "title": "kuwa mbele  ya wakati jipange",
             "slug": "kuwa-mbele-ya-wakati-jipange",
             "keywords": "null",
-            "sort_order": 7
+            "sort_order": 7,
+            "client": null,
+            "location": null,
+            "challenge": null,
+            "approach": null,
+            "results": null
         }
     ],
     "publications": [
@@ -1052,9 +1110,16 @@
             "sort_order": 1,
             "status": "published",
             "created_at": "2026-11-30 05:58:00",
-            "updated_at": "2026-11-30 05:58:00",
+            "updated_at": "2026-12-01 08:38:02",
             "note": null,
-            "cta_label": null
+            "cta_label": null,
+            "slug": null,
+            "location": null,
+            "period": null,
+            "challenge": null,
+            "approach": null,
+            "results": null,
+            "details": null
         },
         {
             "type": "principle",
@@ -1075,9 +1140,16 @@
             "sort_order": 2,
             "status": "published",
             "created_at": "2026-11-30 05:58:00",
-            "updated_at": "2026-11-30 05:58:00",
+            "updated_at": "2026-12-01 08:38:02",
             "note": null,
-            "cta_label": null
+            "cta_label": null,
+            "slug": null,
+            "location": null,
+            "period": null,
+            "challenge": null,
+            "approach": null,
+            "results": null,
+            "details": null
         },
         {
             "type": "principle",
@@ -1095,12 +1167,19 @@
             "quote_author": null,
             "image": null,
             "image_caption": null,
-            "sort_order": 3,
+            "sort_order": 4,
             "status": "published",
             "created_at": "2026-11-30 05:58:00",
-            "updated_at": "2026-11-30 05:58:00",
+            "updated_at": "2026-12-01 08:38:02",
             "note": null,
-            "cta_label": null
+            "cta_label": null,
+            "slug": null,
+            "location": null,
+            "period": null,
+            "challenge": null,
+            "approach": null,
+            "results": null,
+            "details": null
         },
         {
             "type": "offering",
@@ -1123,7 +1202,14 @@
             "created_at": "2026-11-30 05:58:03",
             "updated_at": "2026-11-30 05:58:03",
             "note": null,
-            "cta_label": null
+            "cta_label": null,
+            "slug": null,
+            "location": null,
+            "period": null,
+            "challenge": null,
+            "approach": null,
+            "results": null,
+            "details": null
         },
         {
             "type": "offering",
@@ -1146,7 +1232,14 @@
             "created_at": "2026-11-30 05:58:05",
             "updated_at": "2026-11-30 05:58:05",
             "note": null,
-            "cta_label": null
+            "cta_label": null,
+            "slug": null,
+            "location": null,
+            "period": null,
+            "challenge": null,
+            "approach": null,
+            "results": null,
+            "details": null
         },
         {
             "type": "offering",
@@ -1169,7 +1262,14 @@
             "created_at": "2026-11-30 05:58:05",
             "updated_at": "2026-11-30 05:58:05",
             "note": null,
-            "cta_label": null
+            "cta_label": null,
+            "slug": null,
+            "location": null,
+            "period": null,
+            "challenge": null,
+            "approach": null,
+            "results": null,
+            "details": null
         },
         {
             "type": "project",
@@ -1192,7 +1292,14 @@
             "created_at": "2026-11-30 05:58:05",
             "updated_at": "2026-11-30 05:58:05",
             "note": null,
-            "cta_label": null
+            "cta_label": null,
+            "slug": "nyumba-ni-choo",
+            "location": null,
+            "period": null,
+            "challenge": null,
+            "approach": null,
+            "results": null,
+            "details": null
         },
         {
             "type": "project",
@@ -1215,7 +1322,14 @@
             "created_at": "2026-11-30 05:58:07",
             "updated_at": "2026-11-30 05:58:07",
             "note": null,
-            "cta_label": null
+            "cta_label": null,
+            "slug": "national-sanitation-strategy-reset",
+            "location": null,
+            "period": null,
+            "challenge": null,
+            "approach": null,
+            "results": null,
+            "details": null
         },
         {
             "type": "project",
@@ -1238,7 +1352,14 @@
             "created_at": "2026-11-30 05:58:07",
             "updated_at": "2026-11-30 05:58:07",
             "note": null,
-            "cta_label": null
+            "cta_label": null,
+            "slug": "mpampanaji-the-hustlers-wash-choice",
+            "location": null,
+            "period": null,
+            "challenge": null,
+            "approach": null,
+            "results": null,
+            "details": null
         },
         {
             "type": "project",
@@ -1261,7 +1382,14 @@
             "created_at": "2026-11-30 05:58:07",
             "updated_at": "2026-11-30 05:58:07",
             "note": null,
-            "cta_label": null
+            "cta_label": null,
+            "slug": "mikono-safi-tanzania-salama",
+            "location": null,
+            "period": null,
+            "challenge": null,
+            "approach": null,
+            "results": null,
+            "details": null
         },
         {
             "type": "project",
@@ -1284,7 +1412,14 @@
             "created_at": "2026-11-30 05:58:09",
             "updated_at": "2026-11-30 05:58:09",
             "note": null,
-            "cta_label": null
+            "cta_label": null,
+            "slug": "mtu-ni-afya-ii",
+            "location": null,
+            "period": null,
+            "challenge": null,
+            "approach": null,
+            "results": null,
+            "details": null
         },
         {
             "type": "project",
@@ -1307,7 +1442,14 @@
             "created_at": "2026-11-30 05:58:11",
             "updated_at": "2026-11-30 05:58:11",
             "note": null,
-            "cta_label": null
+            "cta_label": null,
+            "slug": "umeeleweka",
+            "location": null,
+            "period": null,
+            "challenge": null,
+            "approach": null,
+            "results": null,
+            "details": null
         },
         {
             "type": "project",
@@ -1330,7 +1472,14 @@
             "created_at": "2026-11-30 05:58:13",
             "updated_at": "2026-11-30 05:58:13",
             "note": null,
-            "cta_label": null
+            "cta_label": null,
+            "slug": "sasa-ni-zamu-yetu",
+            "location": null,
+            "period": null,
+            "challenge": null,
+            "approach": null,
+            "results": null,
+            "details": null
         },
         {
             "type": "project",
@@ -1353,7 +1502,14 @@
             "created_at": "2026-11-30 05:58:13",
             "updated_at": "2026-11-30 05:58:13",
             "note": null,
-            "cta_label": null
+            "cta_label": null,
+            "slug": "covid-19-response-unategemewa-siri-ya-ushindi",
+            "location": null,
+            "period": null,
+            "challenge": null,
+            "approach": null,
+            "results": null,
+            "details": null
         },
         {
             "type": "project",
@@ -1376,7 +1532,14 @@
             "created_at": "2026-11-30 05:58:13",
             "updated_at": "2026-11-30 05:58:13",
             "note": null,
-            "cta_label": null
+            "cta_label": null,
+            "slug": "jivunie-uzuri-wako",
+            "location": null,
+            "period": null,
+            "challenge": null,
+            "approach": null,
+            "results": null,
+            "details": null
         },
         {
             "type": "project",
@@ -1399,7 +1562,14 @@
             "created_at": "2026-11-30 05:58:14",
             "updated_at": "2026-11-30 05:58:14",
             "note": null,
-            "cta_label": null
+            "cta_label": null,
+            "slug": "women-mean-business",
+            "location": null,
+            "period": null,
+            "challenge": null,
+            "approach": null,
+            "results": null,
+            "details": null
         },
         {
             "type": "project",
@@ -1422,7 +1592,14 @@
             "created_at": "2026-11-30 05:58:14",
             "updated_at": "2026-11-30 05:58:14",
             "note": null,
-            "cta_label": null
+            "cta_label": null,
+            "slug": "kubalance-in-schools",
+            "location": null,
+            "period": null,
+            "challenge": null,
+            "approach": null,
+            "results": null,
+            "details": null
         },
         {
             "type": "project",
@@ -1445,7 +1622,14 @@
             "created_at": "2026-11-30 05:58:15",
             "updated_at": "2026-11-30 05:58:15",
             "note": null,
-            "cta_label": null
+            "cta_label": null,
+            "slug": "dpg-water-secretariat",
+            "location": null,
+            "period": null,
+            "challenge": null,
+            "approach": null,
+            "results": null,
+            "details": null
         }
     ],
     "ceo_messages": [

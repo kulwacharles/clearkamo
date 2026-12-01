@@ -1,88 +1,37 @@
-
+@php
+    $categories = array_values(array_intersect(\App\Models\SiteContent::lines('project_categories'), $projects->pluck('category')->all()));
+    $years = fn ($project) => collect([$project->start_date, $project->end_date])->filter()->map(fn ($date) => \Illuminate\Support\Carbon::parse($date)->year)->unique()->sort()->implode('–');
+    $short = fn ($html) => \Illuminate\Support\Str::words(trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(str_replace('<', ' <', (string) $html))))), \App\Models\SiteContent::number('archive_words'), '…');
+@endphp
 <div>
     <x-page-banner :title="\App\Models\SiteContent::text('archive_title')" :crumb="\App\Models\SiteContent::text('archive_title')" />
-    <section class="space">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-xl-5">
-                    <div class="title-area text-center">
-                        <span class="sub-title">
-                            <img class="me-2" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="" aria-hidden="true">
-                            @txt('archive_eyebrow')
-                            <img class="ms-2" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="" aria-hidden="true">
-                        </span>
-                        {{-- <h2 class="sec-title">We're proud of our works</h2> --}}
-                    </div>
-                </div>
-                <div class="col-12">
-                    @php
-                        // Only show filter tabs that contain projects.
-                        $categories = \App\Models\SiteContent::lines('project_categories');
-                        $ckTabs = array_intersect($categories, $projects->pluck('category')->all());
-                    @endphp
-                    @if(count($ckTabs) > 1)
-                    <div class="project-filter-btn filter-menu indicator-active filter-menu-active">
-                        <button data-filter="*" class="tab-btn active" type="button">@txt('archive_all')</button>
-                        @foreach($ckTabs as $ckClass => $ckLabel)
-                            <button data-filter=".cat{{ $ckClass }}" class="tab-btn" type="button">{{ $ckLabel }}</button>
-                        @endforeach
-                    </div>
+    <div class="ckm">
+        <section class="ckm-section" x-data="{ filter: 'all' }">
+            <div class="ckm-wrap">
+                <div class="ckm-split">
+                    <p class="ckm-eyebrow">@txt('archive_eyebrow')</p>
+                    @if(count($categories) > 1)
+                        <div class="ckm-filters" role="group" aria-label="@txt('aria_filter')">
+                            <button type="button" x-on:click="filter = 'all'" x-bind:aria-pressed="filter === 'all'" aria-pressed="true">@txt('archive_all')</button>
+                            @foreach($categories as $category)<button type="button" data-name="{{ $category }}" x-on:click="filter = $el.dataset.name" x-bind:aria-pressed="filter === $el.dataset.name" aria-pressed="false">{{ $category }}</button>@endforeach
+                        </div>
                     @endif
                 </div>
-            </div>
-            <div class="row gy-30 gx-30 filter-active">
-                @if($projects->isNotEmpty())
-                    @foreach ($projects as $project)
-                            <div class="col-xl-4 col-lg-6 filter-item @if(($category = array_search($project->category, $categories, true)) !== false) cat{{ $category }} @endif">
-                            <div class="project-card style3">
-                                <div class="project-img">
-                                    <img src="{{ asset('storage/'.$project->image) }}" alt="{{ $project->title }}" loading="lazy">
-                                </div>
-                                <div class="project-content">
-                                    <div class="project-details">
-                                        <span class="left-angle-shape"></span> 
-                                        <span class="right-angle-shape"></span>
-                                        <h3 class="project-title">
-                                            <a wire:navigate href="/project-details/{{ $project->slug }}">{{ $project->title }}</a>
-                                        </h3>
-                                        <p class="project-subtitle">{{$project->category}}</p>
-                                    </div>
-                                </div>
-                            </div>
-                            {{-- Audit 1.4: always-visible project context (title, sector, period, summary) --}}
-                            <div class="ck-project-caption">
-                                <div class="ck-project-meta">
-                                    <span>{{ $project->category }}</span>
-                                    @if($project->start_date)
-                                        <span aria-hidden="true">·</span>
-                                        <span>{{ \Illuminate\Support\Carbon::parse($project->start_date)->format('Y') }}@if($project->end_date && \Illuminate\Support\Carbon::parse($project->end_date)->year > \Illuminate\Support\Carbon::parse($project->start_date)->year)–{{ \Illuminate\Support\Carbon::parse($project->end_date)->format('Y') }}@endif</span>
-                                    @endif
-                                </div>
-                                <h3 class="ck-project-title">
-                                    <a wire:navigate href="/project-details/{{ $project->slug }}">{{ $project->title }}</a>
-                                </h3>
-                                @if(filled($project->description) && trim(strip_tags($project->description)) !== 'null')
-                                    <p class="ck-project-summary">{{ \Illuminate\Support\Str::words(trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags(preg_replace('/<[^>]+>/', ' $0 ', (string) $project->description))))), \App\Models\SiteContent::number('archive_words'), '…') }}</p>
-                                @endif
-                                <a wire:navigate href="/project-details/{{ $project->slug }}" class="ck-project-link">@txt('archive_button') <i class="fa-solid fa-arrow-right"></i></a>
-                            </div>
-                        </div>
+                @if($projects->isEmpty())<p>@txt('archive_empty')</p>@endif
+                <div class="ckm-grid ckm-grid-3">
+                    @foreach($projects as $project)
+                        <article class="ckm-card ckm-project" wire:key="project-{{ $project->id }}" data-category="{{ $project->category }}" x-show="filter === 'all' || filter === $el.dataset.category">
+                            @if($image = \App\Support\Photo::url($project->image))<figure class="ckm-photo"><img src="{{ $image }}" alt="" loading="lazy"></figure>@endif
+                            <div class="ckm-project-top"><span class="ckm-mono">{{ $project->category }}</span><span>{{ $years($project) }}</span></div>
+                            <h3><a class="ckm-stretch" href="{{ $project->slug ? route('project', $project->slug) : '#' }}">{{ $project->title }}</a></h3>
+                            @if(! in_array(strtolower(trim(strip_tags((string) $project->description))), ['', 'null']))<p>{{ $short($project->description) }}</p>@endif
+                            <div class="ckm-project-foot"><a href="{{ $project->slug ? route('project', $project->slug) : '#' }}" aria-hidden="true" tabindex="-1">@txt('archive_button') <x-ck-icon name="arrow" size="14" /></a><span>{{ $project->location }}</span></div>
+                            @include('livewire.frontend.partials.edit-link', ['url' => route('admin.content', ['type' => 'projects', 'edit' => $project->id])])
+                        </article>
                     @endforeach
-                    
-                @else
-                <p class="text-center">@txt('archive_empty')</p>
-                @endif
+                </div>
+                <div class="th-pagination">{{ $projects->links() }}</div>
             </div>
-        </div>
-    </section>
-    <style>
-        .ck-project-caption { padding: 18px 4px 6px; }
-        .ck-project-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; font-weight: 600; color: #03A4FC; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
-        .ck-project-title { font-size: 20px; line-height: 1.35; margin: 0 0 8px; }
-        .ck-project-title a { color: var(--title-color, #1f2937); }
-        .ck-project-title a:hover { color: #03A4FC; }
-        .ck-project-summary { font-size: 15px; line-height: 1.6; color: #6b7280; margin: 0 0 10px; }
-        .ck-project-link { font-size: 14px; font-weight: 600; color: #03A4FC; display: inline-flex; align-items: center; gap: 6px; }
-        .ck-project-link:hover { text-decoration: underline; }
-    </style>
+        </section>
+    </div>
 </div>

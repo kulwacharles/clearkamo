@@ -73,6 +73,7 @@
 
     @livewire('frontend.layouts.footer')
     @include('livewire.frontend.partials.call-modal')
+    @livewire('frontend.search-box')
     @php
         $tawkReady = (bool) config('services.tawk.enabled')
             && trim((string) config('services.tawk.property_id')) !== ''

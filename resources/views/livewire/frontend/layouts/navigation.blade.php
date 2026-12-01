@@ -5,7 +5,7 @@
     $current = match (true) {
         request()->is('about-us', 'team-details/*') => 'who-we-are',
         request()->is('services', 'service/*') => 'services',
-        request()->is('projects', 'project-details/*') => 'projects',
+        request()->is('projects', 'projects/*', 'project-details/*') => 'projects',
         request()->is('publications', 'publication/*', 'news-and-updates*') => 'resources',
         request()->is('contact-us', 'business-inquiry') => 'contacts',
         request()->routeIs('home') => 'who-we-are',
@@ -27,6 +27,7 @@
         @endforeach
     </nav>
     <div class="ckm-header-actions">
+        <button type="button" class="ckm-searchbtn" aria-haspopup="dialog" aria-label="@txt('search_button')" x-on:click="open = false; $dispatch('open-search')"><x-ck-icon name="search" size="17" /><span>@txt('search_button')</span><kbd aria-hidden="true">Ctrl K</kbd></button>
         <a href="{{ route('business-inquiry') }}" class="ckm-btn ckm-btn-sm" x-on:click.prevent="$dispatch('open-call')"><x-ck-icon name="calendar" size="14" /> {{ $text('cta_label') }}</a>
         <button type="button" class="ckm-menu" aria-label="@txt('aria_menu')" aria-controls="ckm-nav" x-bind:aria-expanded="open" x-on:click="open = ! open"><x-ck-icon name="menu" size="22" /></button>
     </div>

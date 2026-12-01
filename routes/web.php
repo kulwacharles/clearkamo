@@ -12,6 +12,7 @@ use App\Livewire\Frontend\BlogList;
 use App\Livewire\Frontend\Publications;
 use App\Livewire\Contact\BackendContacts;
 use App\Livewire\Frontend\BlogDetails;
+use App\Livewire\Frontend\HighlightDetails;
 use App\Livewire\Frontend\ProjectDetails;
 use App\Livewire\Frontend\Projects;
 use App\Livewire\Frontend\PublicationDetails;
@@ -104,6 +105,7 @@ Route::middleware('maintenance')->group(function () {
     Route::get('service/details/{slug}',ServiceDetails::class)->name('service.details');
     Route::get('/projects',Projects::class)->name('projects');
     Route::get('/project-details/{slug}',ProjectDetails::class)->name('project');
+    Route::get('/projects/{slug}', HighlightDetails::class)->name('project.highlight');
     Route::get('vacancies',Vacancies::class)->name('vacancies');
     Route::get('vacancy/details/{slug}',VacancyDetails::class)->name('vacancy.details');
     Route::get('/search', SearchResults::class)->name('search.results');

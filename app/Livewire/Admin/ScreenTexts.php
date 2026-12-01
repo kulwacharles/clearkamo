@@ -5,6 +5,7 @@ namespace App\Livewire\Admin;
 use App\Models\SiteContent;
 use App\Support\Photo;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -73,6 +74,7 @@ class ScreenTexts extends Component
             }
             $rules["values.$key"] = match (true) {
                 $type === 'bool' => ['boolean'],
+                $type === 'select' => ['required', Rule::in(array_keys($field[4]))],
                 $type === 'number' => ['required', 'numeric', 'min:1', 'max:500'],
                 $field[3] ?? false => ['required', 'string', 'max:5000'],
                 default => ['nullable', 'string', 'max:5000'],

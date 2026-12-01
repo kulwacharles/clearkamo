@@ -3,7 +3,7 @@
 /*
  * Texts, numbers and pictures shown in each admin menu screen:
  * screen => [group => [key => [label, type, default, required]]].
- * Types: text, textarea, lines (one entry per line), bool, number, image (path of an upload).
+ * Types: text, textarea, lines (one entry per line), bool, number, select (choices in the fifth place), image (path of an upload).
  * Words starting with a colon, such as :count, are filled in by the website.
  * Defaults only apply until an admin saves a value.
  */
@@ -56,6 +56,10 @@ return [
             'Search page' => [
                 'search_title' => ['Page title', 'text', 'Search', true],
                 'search_crumb' => ['Page name', 'text', 'Search Results', true],
+                'search_button' => ['Header search button', 'text', 'Search', true],
+                'search_type_more' => ['Before typing', 'text', 'Go to'],
+                'search_all' => ['Link to all results (:query is the search)', 'text', 'View all results for “:query”'],
+                'search_busy' => ['While searching', 'text', 'Searching…'],
                 'search_hint' => ['Search box text', 'text', 'Search across all site content...', true],
                 'search_heading' => ['Results heading (:query is the search)', 'text', 'Results for ":query"'],
                 'search_count' => ['Results count (:count is the number)', 'text', ':count result(s) found'],
@@ -110,6 +114,10 @@ return [
             'Partner logos on the home page' => [
                 'show_logos' => ['Show partner logos (from Clients)', 'bool', '1'],
                 'logos_title' => ['Logos heading', 'text', 'Our Clients & Partners'],
+                'logos_layout' => ['How the logos appear', 'select', 'grid', true, ['grid' => 'All together, in rows', 'slide' => 'One line, moving like a slide']],
+                'logos_speed' => ['Moving line: seconds for one full round', 'number', '40', true],
+                'logos_pause' => ['Moving line: pause button', 'text', 'Pause logos', true],
+                'logos_play' => ['Moving line: play button', 'text', 'Play logos', true],
             ],
             'Partner names under the home page headline' => [
                 'partners_title' => ['Partner line heading', 'text', 'Trusted Delivery Partner for Governments, Development Banks & Multilateral Programs'],
@@ -191,6 +199,7 @@ return [
                 'filter_all' => ['“All” filter button', 'text', 'All', true],
                 'project_filters' => ['Filter categories', 'lines', "WASH\nHealth\nEconomic\nEmbedded", true],
                 'impact_label' => ['Project impact label', 'text', 'Strategic Impact:'],
+                'project_open' => ['Link to the project page', 'text', 'View project', true],
                 'project_cta' => ['Card link', 'text', 'Inquire about this model'],
                 'project_note' => ['Small note on each card', 'text', 'Tanzania Delivery'],
             ],
@@ -207,13 +216,27 @@ return [
                 'project_categories' => ['Project categories', 'lines', "BCC Experience and Expertise\nInformation & Communication\nInfrastructure Development\nInstitutional Development", true],
             ],
             'Project details page' => [
-                'project_crumb' => ['Details page name', 'text', 'Project Details', true],
                 'project_box' => ['Details box heading', 'text', 'Project Details'],
-                'project_name_label' => ['Name label', 'text', 'Project Name :'],
                 'project_amount_label' => ['Amount label', 'text', 'Amount Funded :'],
                 'project_dates_label' => ['Dates label', 'text', 'Start Date & End Date :'],
                 'project_category_label' => ['Category label', 'text', 'Category :'],
                 'project_overview' => ['Description heading', 'text', 'Project Overview'],
+                'project_client_label' => ['Client label', 'text', 'Client and funder'],
+                'project_location_label' => ['Location label', 'text', 'Location'],
+                'project_period_label' => ['Period label', 'text', 'Period'],
+                'project_challenge' => ['Challenge heading', 'text', 'The challenge'],
+                'project_approach' => ['Approach heading', 'text', 'Our approach'],
+                'project_results' => ['Results heading', 'text', 'Results'],
+                'project_impact' => ['Impact heading', 'text', 'Strategic impact'],
+                'project_gallery' => ['Photos heading', 'text', 'Project photos'],
+                'project_related' => ['Other projects heading', 'text', 'More projects'],
+                'project_related_count' => ['Other projects shown', 'number', '3', true],
+                'project_back' => ['Back link', 'text', 'All projects', true],
+                'project_inquire' => ['Inquiry button', 'text', 'Inquire about this project', true],
+                'project_inquire_text' => ['Line above the inquiry button', 'text', 'Interested in similar work?'],
+                'project_share' => ['Share heading', 'text', 'Share'],
+                'project_copy' => ['Copy link button', 'text', 'Copy link', true],
+                'project_copied' => ['After copying', 'text', 'Link copied', true],
             ],
             'Search engines' => [
                 'archive_seo_title' => ['Search engine title', 'text', 'Projects', true],

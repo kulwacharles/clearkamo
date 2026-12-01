@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Models\About;
 use App\Models\Blog;
 use App\Models\Contact;
+use App\Models\HomeItem;
 use App\Models\Project;
 use App\Models\Publication;
 use App\Models\Service;
@@ -120,6 +121,29 @@ class SiteSearch
             ));
         }
 
+        $highlights = HomeItem::query()
+            ->whereIn('type', ['project', 'offering'])
+            ->where('status', 'published')
+            ->where(function ($query) use ($q) {
+                foreach (['title', 'client', 'category', 'summary', 'impact', 'location', 'challenge', 'approach', 'details'] as $column) {
+                    $query->orWhere($column, 'like', "%{$q}%");
+                }
+            })
+            ->orderBy('sort_order')
+            ->limit(12)
+            ->get();
+
+        foreach ($highlights as $highlight) {
+            $isProject = $highlight->type === 'project';
+            $items->push(self::item(
+                SiteContent::text($isProject ? 'search_type_project' : 'search_type_service'),
+                $highlight->title,
+                (string) $highlight->summary,
+                $isProject ? route('project.highlight', $highlight->slug) : url('/#services'),
+                optional($highlight->updated_at)?->toDateString()
+            ));
+        }
+
         $vacancies = Vacancy::query()
             ->whereIn('status', $publishedOrActive)
             ->where(function ($query) use ($q) {
@@ -176,7 +200,7 @@ class SiteSearch
                 SiteContent::text('search_type_testimonial'),
                 (string) $testimony->name,
                 (string) $testimony->description,
-                url('/?testimonial=' . $testimony->id . '#testimonials'),
+                url('/#testimonials'),
                 optional($testimony->updated_at)?->toDateString()
             ));
         }
@@ -218,7 +242,7 @@ class SiteSearch
         return [
             'type' => $type,
             'title' => $title,
-            'snippet' => Str::limit(trim(strip_tags(html_entity_decode($body))), 150, '...'),
+            'snippet' => Str::limit(trim(preg_replace('/\s+/u', ' ', strip_tags(html_entity_decode(str_replace('<', ' <', $body))))), 150, '...'),
             'url' => $url,
             'updated_at' => $updatedAt ?? '',
         ];
