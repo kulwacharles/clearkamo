@@ -74,14 +74,9 @@
     @livewire('frontend.layouts.footer')
     @include('livewire.frontend.partials.call-modal')
     @livewire('frontend.search-box')
-    @php
-        $tawkReady = (bool) config('services.tawk.enabled')
-            && trim((string) config('services.tawk.property_id')) !== ''
-            && trim((string) config('services.tawk.widget_id')) !== '';
-    @endphp
-    @if($tawkReady)
-        @include('components.tawk-widget', ['title' => $title ?? null])
-    @else
+    @if(\App\Support\Tawk::mode() === 'tawk')
+        <x-tawk-widget />
+    @elseif(\App\Support\Tawk::mode() === 'own')
         @livewire('chat')
     @endif
 <div class="scroll-top">

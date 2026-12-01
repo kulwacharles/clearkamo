@@ -15,6 +15,9 @@
                     @if($phone)<div><x-ck-icon name="phone" /><div><dt>@txt('phone_label')</dt><dd><a href="tel:{{ $phone }}">{{ $phone }}</a></dd></div></div>@endif
                 </dl>
                 <a href="{{ route('business-inquiry') }}" class="ckm-btn ckm-btn-block" x-data x-on:click.prevent="$dispatch('open-call')"><x-ck-icon name="calendar" /> {{ \App\Models\SiteContent::text('office_button') }}</a>
+                @if(\App\Support\Tawk::mode() !== 'off' && \App\Models\SiteContent::text('chat_button'))
+                    <button type="button" class="ckm-btn ckm-btn-block ckm-btn-dark ckm-chatbtn" x-data x-on:click="$dispatch('open-chat')"><x-ck-icon name="chat" /> @txt('chat_button')</button>
+                @endif
             </div>
             <div class="ckm-card ckm-card-lg">
                 <h3>{{ \App\Models\SiteContent::text('inquiry_title') }}</h3>

@@ -487,7 +487,12 @@ return [
             ],
         ],
         'chat' => [
-            'Chat window' => [
+            'Which chat visitors use' => [
+                'chat_mode' => ['Chat on the website', 'select', 'tawk', true, ['tawk' => 'Tawk.to', 'own' => 'ClearKamo chat (replies on this page)', 'off' => 'No chat']],
+                'tawk_code' => ['Tawk.to Direct Chat Link (or the widget code)', 'textarea', ''],
+                'chat_button' => ['Chat button in the contact section (empty hides it)', 'text', 'Chat with us'],
+            ],
+            'ClearKamo chat window' => [
                 'chat_title' => ['Title', 'text', 'Live Support', true],
                 'chat_sub' => ['Line under the title', 'text', 'Typically replies in a few minutes'],
                 'chat_welcome' => ['Welcome', 'text', 'Welcome 👋'],

@@ -419,3 +419,4 @@ body.ckm-body { background: var(--ck-950); color: var(--ck-300); font-family: va
 .ckm .ckm-search-keys { padding: 9px 16px; }
 .ckm .ckm-pp-photo { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--ck-800); border-radius: 16px; } .ckm .ckm-pp-photo img { display: block; width: 100%; max-height: 460px; object-fit: cover; } .ckm-pp-photo figcaption { position: absolute; right: 12px; bottom: 10px; padding: 2px 8px; border-radius: 4px; background: rgba(2, 6, 24, .8); color: var(--ck-200); font-size: 11px; }
 .ckm-body .ckm-project .ckm-project-top:has(.ckm-mono) .ckm-mono { white-space: normal; }
+.ckm .ckm-chatbtn { margin-top: 10px; }

@@ -1,5 +1,4 @@
 <div class="col-12">
-    @livewire('admin.screen-texts', ['screen' => 'chat'], key('texts'))
     <style>
         .admin-chat-ui {
             --ac-border: #e8edf3;
@@ -534,67 +533,37 @@
         }
     </style>
 
+    @php
+        $mode = \App\Support\Tawk::mode();
+        $ids = \App\Support\Tawk::ids();
+    @endphp
+    <div class="adm-card adm-list-card mb-4">
+        <div class="adm-card-head">
+            <div>
+                <h3>Tawk.to @if($mode === 'tawk')<x-admin-badge tone="success">Visitors use Tawk.to</x-admin-badge>@elseif($ids)<x-admin-badge>Connected, not in use</x-admin-badge>@else<x-admin-badge tone="warning">Not connected</x-admin-badge>@endif</h3>
+                <p class="text-muted m-0">{{ ['tawk' => 'Reply to visitors in the Tawk.to dashboard or its mobile app.', 'own' => 'Visitors use the ClearKamo chat. Reply in the inbox below.', 'off' => 'There is no chat on the website.'][$mode] ?? '' }}</p>
+            </div>
+            <div class="adm-buttons">
+                @if($ids)<a class="btn btn-secondary" href="https://tawk.to/chat/{{ implode('/', $ids) }}" target="_blank" rel="noopener noreferrer"><x-admin-icon name="messages-square" size="14" /> Test chat</a>@endif
+                <a class="btn btn-primary" href="{{ config('services.tawk.dashboard_url') ?: 'https://dashboard.tawk.to/' }}" target="_blank" rel="noopener noreferrer"><x-admin-icon name="external-link" size="14" /> Open Tawk.to</a>
+            </div>
+        </div>
+        @unless($ids)
+            <ol class="adm-points">
+                <li>Sign in or create a free account at tawk.to and add clearkamo.com as a property.</li>
+                <li>In Tawk.to open Administration → Channels → Chat Widget and copy the Direct Chat Link.</li>
+                <li>Below, edit “Which chat visitors use”, paste the link and save.</li>
+            </ol>
+        @endunless
+    </div>
+
+    @livewire('admin.screen-texts', ['screen' => 'chat'], key('texts'))
+
+    @if($mode !== 'tawk' || $sessions)
     <div class="admin-chat-ui">
-        @if($usesTawk)
             <div class="ac-header">
                 <div>
-                    <h1 class="ac-title">Tawk Inbox</h1>
-                    <p class="ac-subtitle">Customer chat is now handled through Tawk for both visitors and admins.</p>
-                </div>
-                <div class="ac-badge">
-                    <span class="ac-badge-dot"></span>
-                    {{ $tawkConfigured ? 'Connected' : 'Setup needed' }}
-                </div>
-            </div>
-
-            <div class="ac-launch-wrap">
-                <div class="ac-launch-card">
-                    <span class="ac-status-pill {{ $tawkConfigured ? 'is-ready' : 'is-warning' }}">
-                        <i class="ti-comments-smiley"></i>
-                        {{ $tawkConfigured ? 'Website widget is ready' : 'Tawk keys are not configured yet' }}
-                    </span>
-                    <h2 class="ac-launch-title">Open the Tawk dashboard for live conversations</h2>
-                    <p class="ac-launch-text">
-                        Visitors will chat through the Tawk widget on the website, and admins should reply from the Tawk dashboard or mobile app.
-                        This replaces the old local inbox so conversations stay in one place.
-                    </p>
-                    <div class="ac-launch-actions">
-                        <a href="{{ $tawkDashboardUrl }}" target="_blank" rel="noopener noreferrer" class="ac-link-btn">
-                            <i class="ti-new-window"></i>
-                            Open Tawk Dashboard
-                        </a>
-                        <a href="https://dashboard.tawk.to/" target="_blank" rel="noopener noreferrer" class="ac-link-btn-alt">
-                            <i class="ti-external-link"></i>
-                            Tawk Login
-                        </a>
-                    </div>
-                </div>
-
-                <div class="ac-setup-card">
-                    <h3 class="ac-setup-title">Integration status</h3>
-                    <p class="ac-setup-text">
-                        Add your Tawk property and widget IDs to the environment, then clear config cache on the server.
-                    </p>
-                    <ul class="ac-config-list">
-                        <li class="ac-config-item">
-                            <span class="ac-config-label">TAWK_ENABLED</span>
-                            <span class="ac-config-value">{{ config('services.tawk.enabled') ? 'true' : 'false' }}</span>
-                        </li>
-                        <li class="ac-config-item">
-                            <span class="ac-config-label">TAWK_PROPERTY_ID</span>
-                            <span class="ac-config-value">{{ $tawkPropertyId !== '' ? $tawkPropertyId : 'Not set' }}</span>
-                        </li>
-                        <li class="ac-config-item">
-                            <span class="ac-config-label">TAWK_WIDGET_ID</span>
-                            <span class="ac-config-value">{{ $tawkWidgetId !== '' ? $tawkWidgetId : 'Not set' }}</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        @else
-            <div class="ac-header">
-                <div>
-                    <h1 class="ac-title">Support Inbox</h1>
+                    <h2 class="ac-title">{{ $mode === 'tawk' ? 'Earlier ClearKamo chats' : 'Support inbox' }}</h2>
                     <p class="ac-subtitle">Manage customer conversations in one place.</p>
                 </div>
                 <div class="ac-badge">
@@ -694,10 +663,10 @@
                     </div>
                 </div>
             @endif
-        @endif
     </div>
+    @endif
 
-    @if(!$usesTawk && config('broadcasting.connections.pusher.key'))
+    @if(config('broadcasting.connections.pusher.key'))
         <script src="https://js.pusher.com/8.4.0/pusher.min.js"></script>
         <script>
             document.addEventListener('livewire:initialized', () => {

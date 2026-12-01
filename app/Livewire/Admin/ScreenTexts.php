@@ -4,6 +4,7 @@ namespace App\Livewire\Admin;
 
 use App\Models\SiteContent;
 use App\Support\Photo;
+use App\Support\Tawk;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Locked;
@@ -74,6 +75,7 @@ class ScreenTexts extends Component
             }
             $rules["values.$key"] = match (true) {
                 $type === 'bool' => ['boolean'],
+                $key === 'tawk_code' => ['nullable', 'string', 'max:5000', fn ($name, $value, $fail) => Tawk::parse($value) ? null : $fail('Paste the Direct Chat Link from Tawk.to, such as https://tawk.to/chat/…/….')],
                 $type === 'select' => ['required', Rule::in(array_keys($field[4]))],
                 $type === 'number' => ['required', 'numeric', 'min:1', 'max:500'],
                 $field[3] ?? false => ['required', 'string', 'max:5000'],
@@ -82,6 +84,10 @@ class ScreenTexts extends Component
             $names["values.$key"] = $label;
         }
         $this->validate($rules, [], $names);
+
+        if (filled($this->values['tawk_code'] ?? null)) {
+            $this->values['tawk_code'] = Tawk::link($this->values['tawk_code']);
+        }
 
         // Photo paths only ever come from an upload here, never from the browser.
         $images = array_keys(array_filter($this->fields(), fn (array $field) => $field[1] === 'image'));

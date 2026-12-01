@@ -1,4 +1,4 @@
-<div>
+<div x-data x-on:open-chat.window="$wire.set('isOpen', true)">
 
     <!-- Floating Button -->
     <div wire:click="toggleChat" class="chat-float-btn">

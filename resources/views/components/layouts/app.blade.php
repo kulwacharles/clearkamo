@@ -4,9 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @php
-        $usesTawkChat = (bool) config('services.tawk.enabled')
-            && trim((string) config('services.tawk.property_id')) !== ''
-            && trim((string) config('services.tawk.widget_id')) !== '';
+        $usesTawkChat = \App\Support\Tawk::mode() === 'tawk';
         $initialUnreadChats = $usesTawkChat
             ? 0
             : \App\Models\ChatMessage::where('sender_type', 'user')

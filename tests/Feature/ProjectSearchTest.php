@@ -29,6 +29,7 @@ class ProjectSearchTest extends TestCase
     public function test_the_admin_chooses_how_partner_logos_appear(): void
     {
         $this->actingAs((new User)->forceFill(['id' => 999999, 'name' => 'Admin', 'email' => 'admin@example.org']));
+        SiteContent::put(['logos_layout' => 'grid']);
         $this->get('/')->assertDontSee('class="ckm-marquee"', false);
         $screen = Livewire::test(ScreenTexts::class, ['screen' => 'client'])->call('edit', 'Partner logos on the home page')->assertSee('One line, moving like a slide');
         $screen->set('values.logos_layout', 'circle')->call('save')->assertHasErrors('values.logos_layout');
