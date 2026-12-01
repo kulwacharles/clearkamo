@@ -26,18 +26,18 @@ class Home extends Component
         $hasPhoto = fn ($record) => Photo::url($record->image) !== null;
 
         return view('livewire.frontend.home', [
-            'heroPhotos' => Slider::where('status', 'published')->orderBy('id')->get()->map(fn ($slide) => Photo::url($slide->image, 1600))->filter()->take(5)->values(),
+            'heroPhotos' => Slider::where('status', 'published')->orderBy('sort_order')->orderBy('id')->get()->map(fn ($slide) => Photo::url($slide->image, 1600))->filter()->take(SiteContent::number('hero_count'))->values(),
             'who' => $who,
             'videoId' => SiteContent::enabled('show_story') ? $this->youTubeId($who?->youtube_url) : null,
             'principles' => HomeItem::ofType('principle')->published()->get(),
             'offerings' => HomeItem::ofType('offering')->published()->get(),
             'projects' => $projects,
             'filters' => array_values(array_intersect(SiteContent::lines('project_filters'), $projects->pluck('category')->all())),
-            'publications' => Publication::where('status', 'published')->orderBy('id')->get(),
-            'logos' => SiteContent::enabled('show_logos') ? Client::whereIn('status', ['published', 'active'])->orderBy('id')->get()->filter($hasPhoto) : collect(),
-            'testimonials' => SiteContent::enabled('show_testimonials') ? Testimony::where('status', 'published')->latest()->get() : collect(),
-            'gallery' => SiteContent::enabled('show_gallery') ? GalleryPhoto::where('status', 'published')->orderBy('sort_order')->orderBy('id')->take(8)->get()->filter($hasPhoto) : collect(),
-            'news' => SiteContent::enabled('show_news') ? Blog::where('status', 'published')->whereNotNull('slug')->where('slug', '!=', '')->latest()->take(3)->get() : collect(),
+            'publications' => Publication::where('status', 'published')->orderBy('sort_order')->orderBy('id')->get(),
+            'logos' => SiteContent::enabled('show_logos') ? Client::whereIn('status', ['published', 'active'])->orderBy('sort_order')->orderBy('id')->get()->filter($hasPhoto) : collect(),
+            'testimonials' => SiteContent::enabled('show_testimonials') ? Testimony::where('status', 'published')->orderBy('sort_order')->orderBy('id')->get() : collect(),
+            'gallery' => SiteContent::enabled('show_gallery') ? GalleryPhoto::where('status', 'published')->orderBy('sort_order')->orderBy('id')->take(SiteContent::number('gallery_count'))->get()->filter($hasPhoto) : collect(),
+            'news' => SiteContent::enabled('show_news') ? Blog::where('status', 'published')->whereNotNull('slug')->where('slug', '!=', '')->orderByDesc('published_on')->latest()->take(SiteContent::number('news_count'))->get() : collect(),
             'contact' => Contact::first(),
         ])->layout('components.layouts.frontend', [
             'title' => SiteContent::text('seo_title'),

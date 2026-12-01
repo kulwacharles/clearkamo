@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Frontend;
 
+use App\Models\SiteContent;
 use Livewire\Component;
 use App\Models\Vacancy;
 use Livewire\WithPagination;
@@ -50,7 +51,7 @@ class Vacancies extends Component
             $baseQuery->where('contract', $this->selectedContract);
         }
 
-        $vacancies = $baseQuery->orderBy('created_at', 'desc')->paginate(8);
+        $vacancies = $baseQuery->orderBy('created_at', 'desc')->paginate(SiteContent::number('vacancy_per_page'));
 
         $contractTypes = Vacancy::where('status', 'published')
             ->selectRaw('contract, COUNT(*) as total')
@@ -61,7 +62,7 @@ class Vacancies extends Component
         return view('livewire.frontend.vacancies', [
             'vacancies' => $vacancies,
             'contractTypes' => $contractTypes,
-        ])->layout("components.layouts.frontend", ["title"=>"Vacancies","description"=>"ClearKamo Vacancies","keywords"=>"Vacancies, clearkamo vacancies,projects, mtu ni afya","image"=>$this->logo]);
+        ])->layout("components.layouts.frontend", ["title"=>SiteContent::text('vacancy_seo_title'),"description"=>SiteContent::text('vacancy_seo_text'),"keywords"=>SiteContent::text('vacancy_keywords'),"image"=>$this->logo]);
     }
 
     public function paginationView()

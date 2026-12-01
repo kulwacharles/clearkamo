@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Frontend;
 
+use App\Models\SiteContent;
 use App\Models\About;
 use App\Models\SearchQuery;
 use App\Support\SiteSearch;
@@ -31,7 +32,7 @@ class SearchResults extends Component
 
     public function runSearch(): void
     {
-        $this->results = SiteSearch::search($this->q, 80);
+        $this->results = SiteSearch::search($this->q, SiteContent::number('search_limit'));
     }
 
     public function render()
@@ -42,9 +43,9 @@ class SearchResults extends Component
             'results' => $this->results,
             'q' => $this->q,
         ])->layout('components.layouts.frontend', [
-            'title' => 'Search - ' . ($this->q ?: 'Website'),
-            'description' => 'Search results for ' . ($this->q ?: 'website content'),
-            'keywords' => 'search, website search, project clear',
+            'title' => SiteContent::text('search_title') . ($this->q !== '' ? ' - ' . $this->q : ''),
+            'description' => SiteContent::text('search_crumb') . ($this->q !== '' ? ': ' . $this->q : ''),
+            'keywords' => SiteContent::text('search_keywords'),
             'image' => $about?->logo,
         ]);
     }

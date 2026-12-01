@@ -1,68 +1,38 @@
 <div class="col-12">
-    <div class="white_card card_height_100 mb_30">
-        <div class="white_card_header">
-            <div class="box_header m-0">
-                <div class="main-title">
-                    <h3 class="m-0">Business Inquiries</h3>
-                </div>
-            </div>
-        </div>
-        <div class="white_card_body">
-            <div class="table-responsive">
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>Company</th>
-                            <th>Email</th>
-                            <th>Status</th>
-                            <th>Submitted</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($inquiries as $inquiry)
-                            <tr>
-                                <td>{{ $inquiry->full_name }}</td>
-                                <td>{{ $inquiry->company_name }}</td>
-                                <td>{{ $inquiry->email }}</td>
-                                <td>
-                                    <span class="badge {{ $inquiry->status === 'reviewed' ? 'bg-success' : 'bg-warning' }}">
-                                        {{ ucfirst($inquiry->status) }}
-                                    </span>
-                                </td>
-                                <td>{{ optional($inquiry->created_at)->format('Y-m-d H:i') }}</td>
-                                <td class="d-flex gap-2">
-                                    <button class="btn btn-sm btn-primary" wire:click="viewInquiry({{ $inquiry->id }})">View</button>
-                                    @if($inquiry->status !== 'reviewed')
-                                        <button class="btn btn-sm btn-outline-success" wire:click="markReviewed({{ $inquiry->id }})">Mark Reviewed</button>
-                                    @endif
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="6">No business inquiries yet.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
+    <x-admin-table label="Business inquiries" empty="No business inquiries yet." class="mb-4">
+        <x-slot:head><th>Name</th><th>Organisation</th><th>Email</th><th>Status</th><th>Submitted</th><th class="text-end">Actions</th></x-slot:head>
+        @foreach($inquiries as $inquiry)
+            <tr data-row wire:key="inquiry-{{ $inquiry->id }}">
+                <td class="adm-cell-main"><span>{{ $inquiry->full_name }}</span><button type="button" class="adm-expand" aria-expanded="false">Details</button></td>
+                <td data-label="Organisation">{{ $inquiry->company_name }}</td>
+                <td data-label="Email">{{ $inquiry->email }}</td>
+                <td data-label="Status"><x-admin-badge :tone="$inquiry->status === 'reviewed' ? 'success' : 'warning'">{{ ucfirst($inquiry->status) }}</x-admin-badge></td>
+                <td data-label="Submitted" class="text-nowrap">{{ optional($inquiry->created_at)->format('d M Y H:i') }}</td>
+                <td data-label="Actions" class="text-end">
+                    <x-admin-actions :name="$inquiry->full_name">
+                        <button type="button" role="menuitem" wire:click="viewInquiry({{ $inquiry->id }})"><x-admin-icon name="eye" size="15" /> View</button>
+                        @if($inquiry->status !== 'reviewed')<button type="button" role="menuitem" wire:click="markReviewed({{ $inquiry->id }})"><x-admin-icon name="check" size="15" /> Mark reviewed</button>@endif
+                    </x-admin-actions>
+                </td>
+            </tr>
+        @endforeach
+    </x-admin-table>
 
-            @if($selectedInquiry)
-                <div class="mt-4 p-3" style="border:1px solid var(--admin-border); border-radius:12px; background:var(--admin-surface-soft);">
-                    <h4 class="mb-3">Inquiry Details</h4>
-                    <div class="row">
-                        <div class="col-md-6 mb-2"><strong>Name:</strong> {{ $selectedInquiry->full_name }}</div>
-                        <div class="col-md-6 mb-2"><strong>Email:</strong> {{ $selectedInquiry->email }}</div>
-                        <div class="col-md-6 mb-2"><strong>Phone:</strong> {{ $selectedInquiry->phone ?: '-' }}</div>
-                        <div class="col-md-6 mb-2"><strong>Company:</strong> {{ $selectedInquiry->company_name }}</div>
-                    </div>
-                    <div class="mt-3">
-                        <strong>Business Summary:</strong>
-                        <p class="mb-2">{{ $selectedInquiry->business_summary }}</p>
-                    </div>
-                </div>
-            @endif
-        </div>
-    </div>
+    @livewire('admin.screen-texts', ['screen' => 'business-inquiries'], key('texts'))
+
+    @if($selectedInquiry)
+        <x-admin-dialog title="Inquiry details" :description="optional($selectedInquiry->created_at)->format('d M Y H:i')" wire:key="inquiry-dialog-{{ $selectedId }}">
+            <dl class="adm-dl">
+                <div><dt>Name</dt><dd>{{ $selectedInquiry->full_name }}</dd></div>
+                <div><dt>Organisation</dt><dd>{{ $selectedInquiry->company_name }}</dd></div>
+                <div><dt>Email</dt><dd><a href="mailto:{{ $selectedInquiry->email }}">{{ $selectedInquiry->email }}</a></dd></div>
+                <div><dt>Phone</dt><dd>{{ $selectedInquiry->phone ?: '—' }}</dd></div>
+                <div class="is-wide"><dt>Message</dt><dd class="adm-pre">{{ $selectedInquiry->business_summary }}</dd></div>
+            </dl>
+            <x-slot:footer>
+                <button type="button" class="btn btn-secondary" x-on:click="leave()">Close</button>
+                @if($selectedInquiry->status !== 'reviewed')<button type="button" class="btn btn-primary" wire:click="markReviewed({{ $selectedId }})"><x-admin-icon name="check" /> Mark reviewed</button>@endif
+            </x-slot:footer>
+        </x-admin-dialog>
+    @endif
 </div>

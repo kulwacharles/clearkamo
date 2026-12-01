@@ -8,6 +8,7 @@ use App\Models\Contact;
 use App\Models\Project;
 use App\Models\Publication;
 use App\Models\Service;
+use App\Models\SiteContent;
 use App\Models\Team;
 use App\Models\Testimony;
 use App\Models\Vacancy;
@@ -46,7 +47,7 @@ class SiteSearch
             ->get();
 
         foreach ($blogs as $blog) {
-            $items->push(self::item('News & Updates', $blog->title, (string) $blog->description, url('/news-and-updates/details/' . $blog->slug), optional($blog->updated_at)?->toDateString()));
+            $items->push(self::item(SiteContent::text('search_type_news'), $blog->title, (string) $blog->description, url('/news-and-updates/details/' . $blog->slug), optional($blog->updated_at)?->toDateString()));
         }
 
         $publications = Publication::query()
@@ -69,7 +70,7 @@ class SiteSearch
 
         foreach ($publications as $publication) {
             $items->push(self::item(
-                'Publication',
+                SiteContent::text('search_type_publication'),
                 $publication->title,
                 (string) ($publication->publication_category ?? $publication->keywords ?? $publication->link_label ?? ''),
                 url('/publication/details/' . $publication->slug),
@@ -88,7 +89,7 @@ class SiteSearch
             ->get();
 
         foreach ($services as $service) {
-            $items->push(self::item('Service', $service->title, (string) $service->description, url('/service/details/' . $service->slug), optional($service->updated_at)?->toDateString()));
+            $items->push(self::item(SiteContent::text('search_type_service'), $service->title, (string) $service->description, url('/service/details/' . $service->slug), optional($service->updated_at)?->toDateString()));
         }
 
         $projectTitleColumn = self::projectTitleColumn();
@@ -111,7 +112,7 @@ class SiteSearch
 
         foreach ($projects as $project) {
             $items->push(self::item(
-                'Project',
+                SiteContent::text('search_type_project'),
                 (string) data_get($project, $projectTitleColumn, ''),
                 (string) data_get($project, 'description', ''),
                 url('/project-details/' . $project->slug),
@@ -131,7 +132,7 @@ class SiteSearch
             ->get();
 
         foreach ($vacancies as $vacancy) {
-            $items->push(self::item('Vacancy', $vacancy->title, (string) $vacancy->description, url('/vacancy/details/' . $vacancy->slug), optional($vacancy->updated_at)?->toDateString()));
+            $items->push(self::item(SiteContent::text('search_type_vacancy'), $vacancy->title, (string) $vacancy->description, url('/vacancy/details/' . $vacancy->slug), optional($vacancy->updated_at)?->toDateString()));
         }
 
         $teams = Team::query()
@@ -152,7 +153,7 @@ class SiteSearch
 
         foreach ($teams as $team) {
             $items->push(self::item(
-                'Team',
+                SiteContent::text('search_type_team'),
                 (string) $team->name,
                 (string) $team->description,
                 url('/team-details/' . ($team->slug ?: $team->id)),
@@ -172,7 +173,7 @@ class SiteSearch
 
         foreach ($testimonies as $testimony) {
             $items->push(self::item(
-                'Testimonial',
+                SiteContent::text('search_type_testimonial'),
                 (string) $testimony->name,
                 (string) $testimony->description,
                 url('/?testimonial=' . $testimony->id . '#testimonials'),
@@ -182,7 +183,7 @@ class SiteSearch
 
         $about = About::query()->first();
         if ($about && self::matches($q, [$about->title, $about->description, $about->description_2 ?? null, $about->keywords ?? null])) {
-            $items->push(self::item('Page', 'About Us', (string) $about->description, url('/about-us'), optional($about->updated_at)?->toDateString()));
+            $items->push(self::item(SiteContent::text('search_type_page'), SiteContent::text('about_title'), (string) $about->description, url('/about-us'), optional($about->updated_at)?->toDateString()));
         }
 
         $whoWeAre = WhoWeAre::query()->first();
@@ -192,12 +193,12 @@ class SiteSearch
             $whoWeAre->market_position_description ?? null,
             $whoWeAre->purpose_description ?? null,
         ])) {
-            $items->push(self::item('Page', 'Who We Are', (string) ($whoWeAre->description ?: $whoWeAre->market_position_description ?: $whoWeAre->purpose_description), url('/about-us'), optional($whoWeAre->updated_at)?->toDateString()));
+            $items->push(self::item(SiteContent::text('search_type_page'), SiteContent::text('about_title'), (string) ($whoWeAre->description ?: $whoWeAre->market_position_description ?: $whoWeAre->purpose_description), url('/about-us'), optional($whoWeAre->updated_at)?->toDateString()));
         }
 
         $contact = Contact::query()->first();
         if ($contact && self::matches($q, [$contact->physical_address, $contact->email, $contact->phone, $contact->extra_1 ?? null])) {
-            $items->push(self::item('Page', 'Contact Us', (string) $contact->physical_address, url('/contact-us'), optional($contact->updated_at)?->toDateString()));
+            $items->push(self::item(SiteContent::text('search_type_page'), SiteContent::text('contact_seo_title'), (string) $contact->physical_address, url('/contact-us'), optional($contact->updated_at)?->toDateString()));
         }
 
         foreach (self::staticPages($q) as $page) {
@@ -262,14 +263,14 @@ class SiteSearch
     private static function staticPages(string $q): Collection
     {
         $pages = collect([
-            self::item('Page', 'Home', 'Welcome to Project CLEAR home page.', url('/'), ''),
-            self::item('Page', 'Services', 'Explore all consulting services.', url('/services'), ''),
-            self::item('Page', 'Projects', 'Discover current and past projects.', url('/projects'), ''),
-            self::item('Page', 'Vacancies', 'Open roles and opportunities.', url('/vacancies'), ''),
-            self::item('Page', 'Publications', 'Read our publications and reports.', url('/publications'), ''),
-            self::item('Page', 'News & Updates', 'Latest updates and announcements.', url('/news-and-updates'), ''),
-            self::item('Page', 'Contact Us', 'Contact details and inquiry form.', url('/contact-us'), ''),
-            self::item('Page', 'About Us', 'Learn about our mission and team.', url('/about-us'), ''),
+            self::item(SiteContent::text('search_type_page'), SiteContent::text('home_label'), SiteContent::text('seo_description'), url('/'), ''),
+            self::item(SiteContent::text('search_type_page'), SiteContent::text('service_page_title'), SiteContent::text('service_seo_text'), url('/services'), ''),
+            self::item(SiteContent::text('search_type_page'), SiteContent::text('archive_title'), SiteContent::text('archive_seo_text'), url('/projects'), ''),
+            self::item(SiteContent::text('search_type_page'), SiteContent::text('vacancy_page_crumb'), SiteContent::text('vacancy_seo_text'), url('/vacancies'), ''),
+            self::item(SiteContent::text('search_type_page'), SiteContent::text('pub_title'), SiteContent::text('pub_seo_text'), url('/publications'), ''),
+            self::item(SiteContent::text('search_type_page'), SiteContent::text('news_page_title'), SiteContent::text('news_seo_text'), url('/news-and-updates'), ''),
+            self::item(SiteContent::text('search_type_page'), SiteContent::text('contact_seo_title'), SiteContent::text('contacts_text'), url('/contact-us'), ''),
+            self::item(SiteContent::text('search_type_page'), SiteContent::text('about_title'), SiteContent::text('who_text'), url('/about-us'), ''),
         ]);
 
         return $pages->filter(fn ($page) => self::matches($q, [$page['title'], $page['snippet']]));

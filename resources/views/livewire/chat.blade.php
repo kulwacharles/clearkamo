@@ -14,8 +14,8 @@
         <!-- Header -->
         <div class="chat-header">
             <div>
-                <h3>Live Support</h3>
-                <span>Typically replies in a few minutes</span>
+                <h3>@txt('chat_title')</h3>
+                <span>@txt('chat_sub')</span>
             </div>
             <button wire:click="toggleChat">✕</button>
         </div>
@@ -27,21 +27,21 @@
 
                 <!-- Onboarding Form -->
                 <div class="chat-onboard">
-                    <h4>Welcome 👋</h4>
-                    <p>Please enter your details to begin chatting.</p>
+                    <h4>@txt('chat_welcome')</h4>
+                    <p>@txt('chat_intro')</p>
 
                     <form wire:submit.prevent="saveUserInfo">
                         <input type="text"
                                wire:model="userName"
-                               placeholder="Full Name">
+                               placeholder="@txt('chat_name')">
                         @error('userName') <span class="error">{{ $message }}</span> @enderror
 
                         <input type="email"
                                wire:model="userEmail"
-                               placeholder="Email Address">
+                               placeholder="@txt('chat_email')">
                         @error('userEmail') <span class="error">{{ $message }}</span> @enderror
 
-                        <button type="submit">Start Chat</button>
+                        <button type="submit">@txt('chat_start')</button>
                     </form>
                 </div>
 
@@ -65,7 +65,7 @@
                         @endif
                     @empty
                         <div class="empty">
-                            Start a conversation with our support team
+                            @txt('chat_empty')
                         </div>
                     @endforelse
                 </div>
@@ -74,8 +74,8 @@
                 <form wire:submit.prevent="sendMessage" class="chat-input-area">
                     <input type="text"
                            wire:model="newMessage"
-                           placeholder="Type your message...">
-                    <button type="submit">Send</button>
+                           placeholder="@txt('chat_message')">
+                    <button type="submit">@txt('chat_send')</button>
                 </form>
 
             @endif

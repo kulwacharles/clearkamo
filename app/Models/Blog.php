@@ -20,4 +20,12 @@ class Blog extends Model
             }
         });
     }
+
+    protected $casts = ['published_on' => 'date'];
+
+    /** Date shown to visitors, set in Admin → News & Updates. */
+    public function date(): ?\Illuminate\Support\Carbon
+    {
+        return $this->published_on ?? $this->created_at;
+    }
 }

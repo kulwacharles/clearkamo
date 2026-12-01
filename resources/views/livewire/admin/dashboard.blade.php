@@ -8,14 +8,6 @@
             box-shadow: var(--admin-shadow);
             height: 100%;
         }
-        .visitor-dashboard .metric-soft-blue { background: rgba(59, 130, 246, .08); border-color: rgba(59, 130, 246, .28); }
-        .visitor-dashboard .metric-soft-emerald { background: rgba(16, 185, 129, .08); border-color: rgba(16, 185, 129, .28); }
-        .visitor-dashboard .metric-soft-violet { background: rgba(139, 92, 246, .08); border-color: rgba(139, 92, 246, .28); }
-        .visitor-dashboard .metric-soft-amber { background: rgba(245, 158, 11, .10); border-color: rgba(245, 158, 11, .30); }
-        .visitor-dashboard .metric-soft-cyan { background: rgba(6, 182, 212, .08); border-color: rgba(6, 182, 212, .28); }
-        .visitor-dashboard .metric-soft-rose { background: rgba(244, 63, 94, .08); border-color: rgba(244, 63, 94, .28); }
-        .visitor-dashboard .metric-soft-indigo { background: rgba(99, 102, 241, .08); border-color: rgba(99, 102, 241, .28); }
-        .visitor-dashboard .metric-soft-slate { background: rgba(71, 85, 105, .10); border-color: rgba(71, 85, 105, .30); }
         .visitor-dashboard .metric-label {
             font-size: 12px;
             color: var(--admin-muted);
@@ -55,94 +47,39 @@
     </style>
 
     <div class="visitor-dashboard">
-        <div class="row mb_30 filters">
-            <div class="col-12">
-                <div class="panel">
-                    <form wire:submit.prevent="applyFilters" class="row g-3 align-items-end">
-                        <div class="col-md-3">
-                            <label class="form-label">From</label>
-                            <input type="date" class="form-control" wire:model.defer="dateFrom">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label">To</label>
-                            <input type="date" class="form-control" wire:model.defer="dateTo">
-                        </div>
-                        <div class="col-md-2">
-                            <label class="form-label">Trend Group</label>
-                            <select class="form-control" wire:model.defer="groupBy">
-                                <option value="day">Day</option>
-                                <option value="month">Month</option>
-                            </select>
-                        </div>
-                        <div class="col-md-2">
-                            <button class="btn btn-primary w-100" type="submit">Apply</button>
-                        </div>
-                        <div class="col-md-2 d-flex gap-2">
-                            <button class="btn btn-outline-secondary w-100" type="button" wire:click="setPreset('7d')">7D</button>
-                            <button class="btn btn-outline-secondary w-100" type="button" wire:click="setPreset('30d')">30D</button>
-                            <button class="btn btn-outline-secondary w-100" type="button" wire:click="setPreset('3m')">3M</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
+        <div class="adm-buttons mb-4">
+            <span class="text-muted">{{ \Illuminate\Support\Carbon::parse($dateFrom)->format('d M Y') }} – {{ \Illuminate\Support\Carbon::parse($dateTo)->format('d M Y') }}</span>
+            <button class="btn btn-secondary btn-sm" type="button" wire:click="setPreset('7d')">7 days</button>
+            <button class="btn btn-secondary btn-sm" type="button" wire:click="setPreset('30d')">30 days</button>
+            <button class="btn btn-secondary btn-sm" type="button" wire:click="setPreset('3m')">3 months</button>
+            <button class="btn btn-primary btn-sm" type="button" wire:click="openDialog"><x-admin-icon name="calendar-days" size="14" /> Choose dates</button>
         </div>
+        @if($open)
+            <x-admin-dialog title="Choose dates" submit="applyDates" wire:key="dialog">
+                <div class="row">
+                    <div class="col-md-6 adm-field"><label class="form-label" for="i-from">From</label><input type="date" class="form-control" id="i-from" wire:model="pick.from">@error('pick.from')<small class="text-danger">{{ $message }}</small>@enderror</div>
+                    <div class="col-md-6 adm-field"><label class="form-label" for="i-to">To</label><input type="date" class="form-control" id="i-to" wire:model="pick.to">@error('pick.to')<small class="text-danger">{{ $message }}</small>@enderror</div>
+                    <div class="col-md-6 adm-field"><label class="form-label" for="i-group">Group by</label><select class="form-select" id="i-group" wire:model="pick.group"><option value="day">Day</option><option value="month">Month</option></select></div>
+                </div>
+            </x-admin-dialog>
+        @endif
 
-        <div class="row mb_30">
-            <div class="col-md-6 col-xl-2 mb-3">
-                <div class="metric-card metric-soft-blue">
-                    <div class="metric-label">Total Visits</div>
-                    <p class="metric-value">{{ number_format($totalVisits) }}</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-xl-2 mb-3">
-                <div class="metric-card metric-soft-emerald">
-                    <div class="metric-label">Unique Visitors</div>
-                    <p class="metric-value">{{ number_format($uniqueVisitors) }}</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-xl-2 mb-3">
-                <div class="metric-card metric-soft-violet">
-                    <div class="metric-label">Unique Pages</div>
-                    <p class="metric-value">{{ number_format($uniquePages) }}</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-xl-2 mb-3">
-                <div class="metric-card metric-soft-amber">
-                    <div class="metric-label">Avg Daily Visits</div>
-                    <p class="metric-value">{{ number_format($avgDailyVisits) }}</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-xl-2 mb-3">
-                <div class="metric-card metric-soft-cyan">
-                    <div class="metric-label">New Visitors</div>
-                    <p class="metric-value">{{ number_format($newVisitors) }}</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-xl-2 mb-3">
-                <div class="metric-card metric-soft-rose">
-                    <div class="metric-label">Returning</div>
-                    <p class="metric-value">{{ number_format($returningVisitors) }}</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-xl-3 mb-3">
-                <div class="metric-card metric-soft-indigo">
-                    <div class="metric-label">Total Searches</div>
-                    <p class="metric-value">{{ number_format($totalSearches) }}</p>
-                </div>
-            </div>
-            <div class="col-md-6 col-xl-3 mb-3">
-                <div class="metric-card metric-soft-slate">
-                    <div class="metric-label">Unique Search Terms</div>
-                    <p class="metric-value">{{ number_format($uniqueSearchTerms) }}</p>
-                </div>
-            </div>
+        <div class="adm-grid-4 mb-4">
+            <x-admin-stat label="Total visits" :value="number_format($totalVisits)" icon="eye" />
+            <x-admin-stat label="Unique visitors" :value="number_format($uniqueVisitors)" icon="users" tone="success" />
+            <x-admin-stat label="Unique pages" :value="number_format($uniquePages)" icon="file-text" tone="muted" />
+            <x-admin-stat label="Average daily visits" :value="number_format($avgDailyVisits)" icon="calendar-days" tone="warning" />
+            <x-admin-stat label="New visitors" :value="number_format($newVisitors)" icon="user-plus" />
+            <x-admin-stat label="Returning" :value="number_format($returningVisitors)" icon="repeat" tone="success" />
+            <x-admin-stat label="Total searches" :value="number_format($totalSearches)" icon="search" tone="muted" />
+            <x-admin-stat label="Unique search terms" :value="number_format($uniqueSearchTerms)" icon="hash" tone="warning" />
         </div>
 
         <div class="row">
             <div class="col-xl-8 mb_30">
                 <div class="panel">
                     <h4 class="panel-title">Visitor Trend</h4>
-                    <div style="height: 340px;">
+                    <div style="height: 340px;" wire:ignore>
                         <canvas id="visitorTrendChart"></canvas>
                     </div>
                 </div>
@@ -151,7 +88,7 @@
             <div class="col-xl-4 mb_30">
                 <div class="panel">
                     <h4 class="panel-title">Device Split</h4>
-                    <div style="height: 340px;">
+                    <div style="height: 340px;" wire:ignore>
                         <canvas id="visitorDeviceChart"></canvas>
                     </div>
                 </div>
@@ -162,7 +99,7 @@
             <div class="col-xl-8 mb_30">
                 <div class="panel">
                     <h4 class="panel-title">Hourly Traffic</h4>
-                    <div style="height: 320px;">
+                    <div style="height: 320px;" wire:ignore>
                         <canvas id="visitorHourlyChart"></canvas>
                     </div>
                 </div>
@@ -170,7 +107,7 @@
             <div class="col-xl-4 mb_30">
                 <div class="panel">
                     <h4 class="panel-title">Top Referrers</h4>
-                    <div style="height: 320px;">
+                    <div style="height: 320px;" wire:ignore>
                         <canvas id="visitorReferrerChart"></canvas>
                     </div>
                 </div>
@@ -181,7 +118,7 @@
             <div class="col-xl-8 mb_30">
                 <div class="panel">
                     <h4 class="panel-title">Search Trend</h4>
-                    <div style="height: 300px;">
+                    <div style="height: 300px;" wire:ignore>
                         <canvas id="searchTrendChart"></canvas>
                     </div>
                 </div>
@@ -189,78 +126,27 @@
             <div class="col-xl-4 mb_30">
                 <div class="panel">
                     <h4 class="panel-title">Top Search Terms</h4>
-                    <div style="height: 300px;">
+                    <div style="height: 300px;" wire:ignore>
                         <canvas id="topSearchTermsChart"></canvas>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-12 mb_30">
-                <div class="panel">
-                    <h4 class="panel-title">Recent Searches</h4>
-                    <div class="table-responsive">
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>Term</th>
-                                    <th>Path</th>
-                                    <th>Source</th>
-                                    <th>IP</th>
-                                    <th class="text-end">Time</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse($recentSearches as $search)
-                                    <tr>
-                                        <td>{{ $search['term'] }}</td>
-                                        <td>{{ $search['path'] ?: '-' }}</td>
-                                        <td>{{ $search['source'] }}</td>
-                                        <td>{{ $search['ip_address'] ?: '-' }}</td>
-                                        <td class="text-end">{{ $search['searched_at'] ?: '-' }}</td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="5">No search data in selected range.</td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col-12 mb_30">
-                <div class="panel">
-                    <h4 class="panel-title">Top Pages</h4>
-                    <div class="table-responsive">
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>Page</th>
-                                    <th class="text-end">Visits</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse($topPages as $page)
-                                    <tr>
-                                        <td>{{ $page['path'] }}</td>
-                                        <td class="text-end">{{ number_format($page['total']) }}</td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="2">No visitor data in selected range.</td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <h3 class="adm-subtitle">Recent searches</h3>
+        <x-admin-table label="Recent searches" class="mb-4" empty="No searches in these dates.">
+            <x-slot:head><th>Term</th><th>Page</th><th>Source</th><th>IP</th><th class="text-end">Time</th></x-slot:head>
+            @foreach($recentSearches as $search)
+                <tr data-row><td class="adm-cell-main"><span>{{ $search['term'] }}</span><button type="button" class="adm-expand" aria-expanded="false">Details</button></td><td data-label="Page">{{ $search['path'] ?: '—' }}</td><td data-label="Source">{{ $search['source'] }}</td><td data-label="IP">{{ $search['ip_address'] ?: '—' }}</td><td data-label="Time" class="text-end text-nowrap">{{ $search['searched_at'] ?: '—' }}</td></tr>
+            @endforeach
+        </x-admin-table>
+        <h3 class="adm-subtitle">Top pages</h3>
+        <x-admin-table label="Top pages" class="mb-4" empty="No visits in these dates.">
+            <x-slot:head><th>Page</th><th class="text-end">Visits</th></x-slot:head>
+            @foreach($topPages as $page)
+                <tr data-row><td class="adm-cell-main"><span>{{ $page['path'] }}</span><button type="button" class="adm-expand" aria-expanded="false">Details</button></td><td data-label="Visits" class="text-end">{{ number_format($page['total']) }}</td></tr>
+            @endforeach
+        </x-admin-table>
     </div>
 
     <script>
@@ -288,12 +174,12 @@
                         datasets: [{
                             label: 'Visits',
                             data: values || [],
-                            borderColor: '#3b82f6',
-                            backgroundColor: 'rgba(59,130,246,0.2)',
+                            borderColor: '#0891b2',
+                            backgroundColor: (() => { const fade = ctx.createLinearGradient(0, 0, 0, 320); fade.addColorStop(0, 'rgba(0,211,243,.45)'); fade.addColorStop(1, 'rgba(0,211,243,0)'); return fade; })(),
                             borderWidth: 2,
                             fill: true,
-                            tension: 0.32,
-                            pointRadius: 3,
+                            lineTension: 0.35,
+                            pointRadius: 0, pointHoverRadius: 5,
                         }],
                     },
                     options: {
@@ -323,8 +209,8 @@
                         datasets: [{
                             label: 'Visits',
                             data: values || [],
-                            backgroundColor: 'rgba(96,165,250,0.7)',
-                            borderColor: '#60a5fa',
+                            backgroundColor: 'rgba(6,182,212,0.7)',
+                            borderColor: '#06b6d4',
                             borderWidth: 1,
                         }],
                     },
@@ -352,7 +238,7 @@
                         labels: labels || [],
                         datasets: [{
                             data: values || [],
-                            backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444'],
+                            backgroundColor: ['#0891b2', '#1d293d', '#00d3f3', '#94a3b8'],
                         }],
                     },
                     options: {
@@ -371,19 +257,18 @@
                 if (referrerChart) referrerChart.destroy();
 
                 referrerChart = new Chart(ctx, {
-                    type: 'bar',
+                    type: 'horizontalBar',
                     data: {
                         labels: labels || [],
                         datasets: [{
                             label: 'Visits',
                             data: values || [],
-                            backgroundColor: 'rgba(59,130,246,0.7)',
-                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(8,145,178,0.7)',
+                            borderColor: '#0891b2',
                             borderWidth: 1,
                         }],
                     },
                     options: {
-                        indexAxis: 'y',
                         responsive: true,
                         maintainAspectRatio: false,
                         plugins: { legend: { display: false } },
@@ -412,8 +297,8 @@
                             backgroundColor: 'rgba(29, 78, 216, 0.18)',
                             borderWidth: 2,
                             fill: true,
-                            tension: 0.32,
-                            pointRadius: 3,
+                            lineTension: 0.35,
+                            pointRadius: 0, pointHoverRadius: 5,
                         }],
                     },
                     options: {
@@ -435,7 +320,7 @@
                 if (topSearchTermsChart) topSearchTermsChart.destroy();
 
                 topSearchTermsChart = new Chart(ctx, {
-                    type: 'bar',
+                    type: 'horizontalBar',
                     data: {
                         labels: labels || [],
                         datasets: [{
@@ -447,7 +332,6 @@
                         }],
                     },
                     options: {
-                        indexAxis: 'y',
                         responsive: true,
                         maintainAspectRatio: false,
                         plugins: { legend: { display: false } },

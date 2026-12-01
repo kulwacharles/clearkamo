@@ -9,8 +9,8 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <title>{{ $title ?? 'Page Title' }}</title>
-        <link rel="icon" href="{{ $adminAuthLogoUrl }}" type="image/png">
+        <title>Admin | @txt('site_name')</title>
+        <link rel="icon" href="{{ asset('favicon.ico') }}">
             <!-- Bootstrap CSS -->
         <link rel="stylesheet" href="{{asset('css/bootstrap1.min.css')}}" />
         <!-- themefy CSS -->
@@ -53,10 +53,15 @@
             body.crm_body_bg {
                 min-height: 100vh;
                 background:
-                    radial-gradient(circle at top left, rgba(3, 164, 252, 0.22), transparent 34%),
+                    radial-gradient(circle at top left, rgba(0, 211, 243, 0.18), transparent 34%),
                     radial-gradient(circle at bottom right, rgba(163, 163, 163, 0.18), transparent 28%),
                     linear-gradient(135deg, #f7fbff 0%, #eef5fb 52%, #f9fbfd 100%);
             }
+
+            body.crm_body_bg, body.crm_body_bg :is(h1, h2, p, label, input, button, a, span) { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+            body.crm_body_bg .main_content { padding: 0 !important; margin: 0; background: none; }
+            body.crm_body_bg .main_content_iner { margin: 0; padding: 0; background: none; }
+            body.crm_body_bg .text-muted { color: #5b677a !important; }
 
             .admin-auth-shell {
                 min-height: 100vh;
@@ -83,7 +88,7 @@
                 padding: 42px 34px;
                 color: #fff;
                 background:
-                    linear-gradient(160deg, rgba(3, 164, 252, 0.96) 0%, rgba(8, 68, 125, 0.9) 100%);
+                    linear-gradient(160deg, #1f2a3b 0%, #020618 100%);
             }
 
             .admin-auth-aside::after {
@@ -108,7 +113,6 @@
                 height: 42px;
                 width: auto;
                 object-fit: contain;
-                filter: brightness(0) invert(1);
             }
 
             .admin-auth-brand span {
@@ -137,7 +141,7 @@
                 background: rgba(255,255,255,.8);
             }
 
-            .admin-auth-aside h1 {
+            .admin-auth-aside h1 { color: #fff;
                 margin: 0 0 14px;
                 font-size: clamp(2rem, 1.4rem + 1.6vw, 3rem);
                 line-height: 1.05;
@@ -210,9 +214,9 @@
             }
 
             .admin-auth-control {
-                min-height: 54px;
+                min-height: 48px;
                 border: 1px solid #d9e3f0;
-                border-radius: 16px;
+                border-radius: 10px;
                 background: #fff;
                 padding: 0 16px;
                 color: #0f172a;
@@ -220,24 +224,24 @@
             }
 
             .admin-auth-control:focus {
-                border-color: #03a4fc;
-                box-shadow: 0 0 0 4px rgba(3, 164, 252, 0.14) !important;
+                border-color: #0891b2;
+                box-shadow: 0 0 0 4px rgba(0, 211, 243, 0.25) !important;
             }
 
             .admin-auth-btn {
                 width: 100%;
-                min-height: 54px;
+                min-height: 48px;
                 border: 0;
-                border-radius: 16px;
-                background: linear-gradient(135deg, #03a4fc 0%, #0b7dd6 100%);
-                color: #fff;
+                border-radius: 10px;
+                background: #00d3f3;
+                color: #020618;
                 font-size: 15px;
                 font-weight: 700;
-                box-shadow: 0 18px 36px rgba(3, 164, 252, 0.24);
+                box-shadow: 0 18px 36px rgba(0, 211, 243, 0.25);
             }
 
             .admin-auth-btn:hover {
-                color: #fff;
+                color: #020618;
             }
 
             .admin-auth-links {
@@ -251,13 +255,13 @@
             }
 
             .admin-auth-link {
-                color: #0284c7;
+                color: #0e7490;
                 font-weight: 600;
                 text-decoration: none;
             }
 
             .admin-auth-link:hover {
-                color: #0369a1;
+                color: #155e75;
                 text-decoration: none;
             }
 
@@ -293,6 +297,7 @@
             }
         </style>
          
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
         @livewireStyles
     </head>
     <body  class="crm_body_bg">
@@ -315,7 +320,7 @@
             </div>
             
             <!-- footer part -->
-            @livewire('footer')
+            
         </section>
             <!-- main content part end -->
         <div id="back-top" style="display: none;">

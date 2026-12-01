@@ -1,42 +1,26 @@
 
 <div>
-    <div class="breadcumb-wrapper" data-bg-src="assets/img/bg/breadcumb-bg.jpg">
-        <div class="breadcumb-shape1">
-            <img src="assets/img/shape/breadcrumb-shape1.svg" alt="" aria-hidden="true">
-        </div>
-        <div class="breadcumb-shape2">
-            <img src="assets/img/shape/breadcrumb-shape2.svg" alt="" aria-hidden="true">
-        </div>
-        <div class="container">
-            <div class="breadcumb-content">
-                <h1 class="breadcumb-title">News & Updates</h1>
-                <ul class="breadcumb-menu">
-                    <li><a wire:navigate href="/">Home</a></li>
-                    <li>News & updates</li>
-                </ul>
-            </div>
-        </div>
-    </div>
+    <x-page-banner :title="\App\Models\SiteContent::text('news_page_title')" :crumb="\App\Models\SiteContent::text('news_page_title')" />
     
     <section class="th-blog-wrapper space-top space-extra-bottom">
         <div class="container">
             <div class="row gx-40"> 
-                @if($blogs)
+                @if($blogs->isNotEmpty())
                 <div class="col-xxl-8 col-lg-7">
                    @foreach ($blogs as $blog)
                         <div class="th-blog blog-single has-post-thumbnail">
                         <div class="blog-img">
                             <a wire:navigate href="/news-and-updates/details/{{ $blog->slug }}">
-                                <img src="{{ asset('storage/'.$blog->image) }}" alt="Blog Image">
+                                <img src="{{ asset('storage/'.$blog->image) }}" alt="">
                             </a>
                         </div>
                         <div class="blog-content">
                             <div class="blog-meta">
                                 <a class="author" href="/news-and-updates/details/{{ $blog->slug }}">
-                                    <i class="far fa-user"></i>Post By Admin
+                                    <i class="far fa-user"></i>@txt('posted_by')
                                 </a>
                                  <a href="/news-and-updates/details/{{ $blog->slug }}">
-                                    <i class="fa-light fa-calendar-days"></i>{{$blog->updated_at->format('d F, Y')}}
+                                    <i class="fa-light fa-calendar-days"></i>{{ $blog->date()?->format('d F, Y') }}
                                 </a>
                                
                              </div>
@@ -44,10 +28,10 @@
                                 <a wire:navigate href="/news-and-updates/details/{{ $blog->slug }}">{{$blog->title}}</a>
                             </h2>
                             <p class="blog-text">
-                               {{ \Illuminate\Support\Str::limit(html_entity_decode(strip_tags($blog->description)), 350, '...') }}
+                               {{ \Illuminate\Support\Str::limit(html_entity_decode(strip_tags($blog->description)), \App\Models\SiteContent::number('news_chars'), '...') }}
 
                             </p>
-                            <a wire:navigate href="/news-and-updates/details/{{ $blog->slug }}" class="th-btn">Read More
+                            <a wire:navigate href="/news-and-updates/details/{{ $blog->slug }}" class="th-btn">@txt('read_more')
                                 <div class="icon">
                                     <i class="fa-solid fa-arrow-up-right ms-3"></i>
                                 </div>
@@ -84,7 +68,7 @@
                 </div>
                 @else
                 <div class="col-xxl-8 col-lg-7">
-                    There is no post
+                    @txt('news_empty')
                 </div>
                 @endif
                 <div class="col-xxl-4 col-lg-5">
@@ -121,21 +105,21 @@
                          </div> --}}
                         <div class="widget">
                             
-                            <h3 class="widget_title">Recent Posts</h3>
+                            <h3 class="widget_title">@txt('news_recent')</h3>
                             <div class="recent-post-wrap">
-                                @if($recents)
+                                @if($recents->isNotEmpty())
                                     @foreach ($recents as $recent)
                                     <div class="recent-post">
                                         <div class="media-img">
                                             <a wire:navigate href="/news-and-updates/details/{{ $recent->slug }}">
-                                                <img src="{{ asset('storage/'.$recent->image) }}" alt="Blog Image">
+                                                <img src="{{ asset('storage/'.$recent->image) }}" alt="">
                                             </a>
                                         </div>
                                         <div class="media-body">
                                             <div class="recent-post-meta">
-                                                <a href="blog.html">
+                                                <a wire:navigate href="/news-and-updates/details/{{ $recent->slug }}">
                                                     <i class="fa-light fa-calendar-days"></i>
-                                                   {{$recent->created_at->format('d F, Y')}}
+                                                   {{ $recent->date()?->format('d F, Y') }}
                                                 </a>
                                             </div>
                                             <h4 class="post-title">
@@ -145,7 +129,7 @@
                                     </div>  
                                     @endforeach
                                @else
-                                    No Published Post
+                                    @txt('news_recent_empty')
                                @endif
                                
                             </div>

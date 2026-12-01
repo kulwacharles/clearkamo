@@ -1,148 +1,34 @@
-<div class="col-lg-12">
-    <div class="white_card card_height_100 mb_30">
-        <div class="white_card_header">
-            <div class="box_header m-0">
-                <div class="main-title">
-                    <h3 class="m-0">Who We Are (Home Page)</h3>
-                </div>
-            </div>
-        </div>
-        <div class="white_card_body">
-            <div class="card-body">
-                <form wire:submit.prevent="store" enctype="multipart/form-data">
-                    @if (session()->has('message'))
-                        <div class="alert alert-success">{{ session('message') }}</div>
-                    @endif
-
-                    <div class="row mb-3">
-                        <div class="col-md-6">
-                            <label class="form-label">Title</label>
-                            <input type="text" class="form-control" wire:model.lazy="title" placeholder="Who We Are">
-                            @error('title') <span class="text-danger">{{ $message }}</span> @enderror
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label">Years of Experience</label>
-                            <input type="number" min="0" class="form-control" wire:model.lazy="years_of_experience">
-                            @error('years_of_experience') <span class="text-danger">{{ $message }}</span> @enderror
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label">YouTube URL</label>
-                            <input type="url" class="form-control" wire:model.lazy="youtube_url" placeholder="https://youtube.com/watch?v=...">
-                            @error('youtube_url') <span class="text-danger">{{ $message }}</span> @enderror
-                        </div>
-                    </div>
-
-                    <div class="mb-3" wire:ignore>
-                        <label class="form-label">Description</label>
-                        <textarea id="who_we_are_description" wire:model.defer="description"></textarea>
-                        @error('description') <span class="text-danger">{{ $message }}</span> @enderror
-                    </div>
-
-                    <div class="row mb-3">
-                        <div class="col-md-6">
-                            @if ($image)
-                                <img src="{{ $image->temporaryUrl() }}" class="img img-responsive mb-2" style="max-height: 220px;">
-                            @elseif ($existingImagePath)
-                                <img src="{{ asset('storage/'.$existingImagePath) }}" class="img img-responsive mb-2" style="max-height: 220px;">
-                            @endif
-                            <label class="form-label d-block">Main Image</label>
-                            <input type="file" class="form-control" wire:model="image" accept="image/*">
-                            @error('image') <span class="text-danger">{{ $message }}</span> @enderror
-                        </div>
-                        <div class="col-md-6">
-                            @if ($secondary_image)
-                                <img src="{{ $secondary_image->temporaryUrl() }}" class="img img-responsive mb-2" style="max-height: 220px;">
-                            @elseif ($existingSecondaryImagePath)
-                                <img src="{{ asset('storage/'.$existingSecondaryImagePath) }}" class="img img-responsive mb-2" style="max-height: 220px;">
-                            @endif
-                            <label class="form-label d-block">Secondary Image (Optional)</label>
-                            <input type="file" class="form-control" wire:model="secondary_image" accept="image/*">
-                            @error('secondary_image') <span class="text-danger">{{ $message }}</span> @enderror
-                        </div>
-                    </div>
-
-                    <hr class="my-4">
-
-                    <div class="row mb-3">
-                        <div class="col-md-6">
-                            <label class="form-label">Market Position</label>
-                            <textarea class="form-control" rows="6" wire:model.defer="market_position_description" placeholder="Explain why ClearKamo is different."></textarea>
-                            @error('market_position_description') <span class="text-danger">{{ $message }}</span> @enderror
-                        </div>
-                        <div class="col-md-6">
-                            @if ($market_position_image)
-                                <img src="{{ $market_position_image->temporaryUrl() }}" class="img img-responsive mb-2" style="max-height: 220px;">
-                            @elseif ($existingMarketPositionImagePath)
-                                <img src="{{ asset('storage/'.$existingMarketPositionImagePath) }}" class="img img-responsive mb-2" style="max-height: 220px;">
-                            @endif
-                            <label class="form-label d-block">Market Position Image</label>
-                            <input type="file" class="form-control" wire:model="market_position_image" accept="image/*">
-                            @error('market_position_image') <span class="text-danger">{{ $message }}</span> @enderror
-                        </div>
-                    </div>
-
-                    <div class="row mb-4">
-                        <div class="col-md-6">
-                            <label class="form-label">Our Purpose</label>
-                            <textarea class="form-control" rows="6" wire:model.defer="purpose_description" placeholder="Describe ClearKamo's purpose."></textarea>
-                            @error('purpose_description') <span class="text-danger">{{ $message }}</span> @enderror
-                        </div>
-                        <div class="col-md-6">
-                            @if ($purpose_image)
-                                <img src="{{ $purpose_image->temporaryUrl() }}" class="img img-responsive mb-2" style="max-height: 220px;">
-                            @elseif ($existingPurposeImagePath)
-                                <img src="{{ asset('storage/'.$existingPurposeImagePath) }}" class="img img-responsive mb-2" style="max-height: 220px;">
-                            @endif
-                            <label class="form-label d-block">Our Purpose Image</label>
-                            <input type="file" class="form-control" wire:model="purpose_image" accept="image/*">
-                            @error('purpose_image') <span class="text-danger">{{ $message }}</span> @enderror
-                        </div>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary" wire:loading.attr="disabled">
-                        Save Who We Are
-                    </button>
-                </form>
-            </div>
+<div class="col-12">
+    <div class="adm-card adm-list-card mb-4">
+        <div class="adm-card-head"><h3>Photos, years and video</h3><button type="button" class="btn btn-primary" wire:click="openDialog"><x-admin-icon name="pencil" size="14" /> Edit</button></div>
+        <dl class="adm-dl">
+            <div><dt>Years of experience</dt><dd>{{ $years_of_experience ?: '—' }}</dd></div>
+            <div><dt>YouTube video</dt><dd>{{ $youtube_url ?: '—' }}</dd></div>
+            <div class="is-wide"><dt>Market position</dt><dd>{{ $market_position_description ?: '—' }}</dd></div>
+            <div class="is-wide"><dt>Our purpose</dt><dd>{{ $purpose_description ?: '—' }}</dd></div>
+        </dl>
+        <div class="adm-photos">
+            <figure><figcaption>Beside the text</figcaption>@if($url = \App\Support\Photo::url($existingSecondaryImagePath))<img src="{{ $url }}" alt="" loading="lazy">@else<span class="text-muted">None</span>@endif</figure>
+            <figure><figcaption>Behind the video</figcaption>@if($url = \App\Support\Photo::url($existingImagePath))<img src="{{ $url }}" alt="" loading="lazy">@else<span class="text-muted">None</span>@endif</figure>
+            <figure><figcaption>Market position</figcaption>@if($url = \App\Support\Photo::url($existingMarketPositionImagePath))<img src="{{ $url }}" alt="" loading="lazy">@else<span class="text-muted">None</span>@endif</figure>
+            <figure><figcaption>Our purpose</figcaption>@if($url = \App\Support\Photo::url($existingPurposeImagePath))<img src="{{ $url }}" alt="" loading="lazy">@else<span class="text-muted">None</span>@endif</figure>
         </div>
     </div>
+
+    @livewire('admin.screen-texts', ['screen' => 'who-we-are'], key('texts'))
+
+    @if($open)
+        <x-admin-dialog title="Photos, years and video" description="Market position and purpose are hidden on the website while empty." submit="store" size="lg" wire:key="dialog">
+            <div class="row">
+            <div class="col-md-6 adm-field"><label class="form-label" for="i-years_of_experience">Years of experience</label><input class="form-control" type="number" id="i-years_of_experience" wire:model="years_of_experience">@error('years_of_experience')<small class="text-danger">{{ $message }}</small>@enderror</div>
+            <div class="col-md-6 adm-field"><label class="form-label" for="i-youtube_url">YouTube video link</label><input class="form-control" type="url" id="i-youtube_url" wire:model="youtube_url">@error('youtube_url')<small class="text-danger">{{ $message }}</small>@enderror</div>
+            <div class="col-12 adm-field"><label class="form-label" for="i-market_position_description">Market position</label><textarea class="form-control" rows="4" id="i-market_position_description" wire:model="market_position_description"></textarea>@error('market_position_description')<small class="text-danger">{{ $message }}</small>@enderror</div>
+            <div class="col-12 adm-field"><label class="form-label" for="i-purpose_description">Our purpose</label><textarea class="form-control" rows="4" id="i-purpose_description" wire:model="purpose_description"></textarea>@error('purpose_description')<small class="text-danger">{{ $message }}</small>@enderror</div>
+            <div class="col-md-6"><x-admin-photo label="Photo beside the text" model="secondary_image" :file="$secondary_image" :current="\App\Support\Photo::url($existingSecondaryImagePath)" /></div>
+            <div class="col-md-6"><x-admin-photo label="Photo behind the video" model="image" :file="$image" :current="\App\Support\Photo::url($existingImagePath)" /></div>
+            <div class="col-md-6"><x-admin-photo label="Market position photo" model="market_position_image" :file="$market_position_image" :current="\App\Support\Photo::url($existingMarketPositionImagePath)" /></div>
+            <div class="col-md-6"><x-admin-photo label="Our purpose photo" model="purpose_image" :file="$purpose_image" :current="\App\Support\Photo::url($existingPurposeImagePath)" /></div>
+            </div>
+        </x-admin-dialog>
+    @endif
 </div>
-
-<script>
-    (function () {
-        let editorInstance = null;
-
-        function initEditor() {
-            const el = document.querySelector('#who_we_are_description');
-            if (!el || editorInstance || typeof ClassicEditor === 'undefined') {
-                return;
-            }
-
-            ClassicEditor.create(el)
-                .then(editor => {
-                    editorInstance = editor;
-                    const initialData = @js($description ?? '');
-                    if (initialData) {
-                        editorInstance.setData(initialData);
-                    }
-
-                    editor.model.document.on('change:data', () => {
-                        @this.set('description', editor.getData());
-                    });
-
-                    Livewire.on('load-who-we-are-ckeditor', (data) => {
-                        if (editorInstance) {
-                            editorInstance.setData(data || '');
-                        }
-                    });
-                })
-                .catch(error => console.error(error));
-        }
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initEditor);
-        } else {
-            initEditor();
-        }
-    })();
-</script>

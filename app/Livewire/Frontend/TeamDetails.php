@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Frontend;
 
+use App\Models\SiteContent;
 use App\Models\Team;
 use Illuminate\Support\Str;
 use Livewire\Component;
@@ -24,8 +25,8 @@ class TeamDetails extends Component
         $this->teams = Team::query()
             ->where('status', 'published')
             ->where('id', '!=', $member->id)
-            ->latest()
-            ->take(12)
+            ->orderBy('sort_order')->orderBy('id')
+            ->take(SiteContent::number('team_related'))
             ->get();
     }
 

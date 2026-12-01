@@ -7,6 +7,8 @@ use Livewire\Component;
 
 class ChangePassword extends Component
 {
+    use \App\Livewire\Admin\Concerns\OpensDialog;
+
     public string $current_password = '';
     public string $password = '';
     public string $password_confirmation = '';
@@ -33,9 +35,7 @@ class ChangePassword extends Component
             'password' => Hash::make($validated['password']),
         ])->save();
 
-        $this->reset(['current_password', 'password', 'password_confirmation']);
-
-        session()->flash('status', 'Your password has been updated successfully.');
+        $this->saved('Your password has been changed.');
     }
 
     public function render()

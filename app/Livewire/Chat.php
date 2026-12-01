@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Support\FormMessages;
 use Livewire\Component;
 use App\Models\ChatMessage;
 use App\Events\ChatMessageBroadcasted;
@@ -10,6 +11,8 @@ use Illuminate\Support\Facades\Session;
 
 class Chat extends Component
 {
+    use FormMessages;
+
     public $messages = [];
     public $newMessage = '';
     public $userName = '';

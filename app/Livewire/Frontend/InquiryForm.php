@@ -7,11 +7,14 @@ use App\Models\SiteContent;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Locked;
+use App\Support\FormMessages;
 use Livewire\Component;
 
 /** Saves program inquiries and call requests to Admin → Business Inquiries. */
 class InquiryForm extends Component
 {
+    use FormMessages;
+
     #[Locked]
     public string $mode = 'inquiry';
 
@@ -46,11 +49,6 @@ class InquiryForm extends Component
         ];
     }
 
-    protected function validationAttributes(): array
-    {
-        return ['full_name' => 'name', 'company_name' => 'organisation', 'focus' => 'focus area'];
-    }
-
     private function focusAreas(): array
     {
         return SiteContent::lines($this->mode === 'call' ? 'call_focus' : 'inquiry_focus');
@@ -68,7 +66,7 @@ class InquiryForm extends Component
 
         $key = 'inquiry-form:'.request()->ip();
         if (RateLimiter::tooManyAttempts($key, 5)) {
-            $this->addError('form', 'Too many requests. Please try again in a few minutes, or email us.');
+            $this->addError('form', SiteContent::text('form_limit'));
 
             return;
         }

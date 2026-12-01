@@ -8,6 +8,8 @@ use App\Models\About;
 
 class Abouts extends Component
 {
+    use \App\Livewire\Admin\Concerns\OpensDialog;
+
     use WithFileUploads;
 
     public $title, $description, $years_of_experience, $image, $image2,$image3,$logo,$keywords,$youtube_url;
@@ -21,7 +23,7 @@ class Abouts extends Component
         'image2' => 'nullable|image|max:20480',
         'image3' => 'nullable|image|max:20480',
         'logo'   => 'nullable|image|max:20480',
-        'keywords' => 'required|string',
+        'keywords' => 'nullable|string',
         'youtube_url' => 'nullable|url|max:255',
     ];
 
@@ -56,8 +58,6 @@ class Abouts extends Component
             $this->about4 = $about->logo;
             $this->keywords=$about->keywords;
             $this->youtube_url = $about->youtube_url;
-            // Push initial description into CKEditor
-            $this->dispatch('load-ckeditor-data', $this->description);
         }
     }
     
@@ -72,7 +72,7 @@ class Abouts extends Component
 
         // Image 1
         if ($this->image) {
-            $extension = $this->image->getClientOriginalExtension();
+            $extension = \Illuminate\Support\Str::lower(\Illuminate\Support\Str::random(10)).'.'.$this->image->extension();
             $filename = 'about.' . $extension;
             $this->imagePath = 'about/' . $filename;
             $this->image->storePubliclyAs('about', $filename, 'public');
@@ -82,7 +82,7 @@ class Abouts extends Component
 
         // Image 2
         if ($this->image2) {
-            $extension = $this->image2->getClientOriginalExtension();
+            $extension = \Illuminate\Support\Str::lower(\Illuminate\Support\Str::random(10)).'.'.$this->image2->extension();
             $filename = 'about_us.' . $extension;
             $this->image2Path = 'about/' . $filename;
             $this->image2->storePubliclyAs('about', $filename, 'public');
@@ -91,7 +91,7 @@ class Abouts extends Component
         }
           // Image 3
         if ($this->image3) {
-            $extension = $this->image3->getClientOriginalExtension();
+            $extension = \Illuminate\Support\Str::lower(\Illuminate\Support\Str::random(10)).'.'.$this->image3->extension();
             $filename = 'about_us_home.' . $extension;
             $this->image3Path = 'about/' . $filename;
             $this->image3->storePubliclyAs('about', $filename, 'public');
@@ -100,7 +100,7 @@ class Abouts extends Component
         }
         //logo
         if ($this->logo) {
-            $extension = $this->logo->getClientOriginalExtension();
+            $extension = \Illuminate\Support\Str::lower(\Illuminate\Support\Str::random(10)).'.'.$this->logo->extension();
             $filename = 'about_us_logo.' . $extension;
             $this->logoPath = 'about/' . $filename;
             $this->logo->storePubliclyAs('about', $filename, 'public');
@@ -124,10 +124,6 @@ class Abouts extends Component
                 'youtube_url' => $this->youtube_url,
             ]
         );
-        //dd($here);
-        session()->flash('message', $this->id ? 'About Updated Successfully.' : 'About Created Successfully.');
-
-        // Reload CKEditor with updated description
-        $this->dispatch('load-ckeditor-data', $this->description);
+        $this->saved();
     }
 }

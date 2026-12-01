@@ -12,6 +12,10 @@ class Project extends Model
     {
         parent::boot();
 
+        static::saving(function ($record) {
+            $record->sort_order ??= (int) static::max('sort_order') + 1;
+        });
+
         static::creating(function ($project) {
             $project->slug = Str::slug(self::nameForSlug($project));
         });

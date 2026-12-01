@@ -1,22 +1,6 @@
 
 <div>
-    <div class="breadcumb-wrapper" data-bg-src="assets/img/bg/breadcumb-bg.jpg">
-        <div class="breadcumb-shape1">
-            <img src="assets/img/shape/breadcrumb-shape1.svg" alt="" aria-hidden="true">
-        </div>
-        <div class="breadcumb-shape2">
-            <img src="assets/img/shape/breadcrumb-shape2.svg" alt="" aria-hidden="true">
-        </div>
-        <div class="container">
-            <div class="breadcumb-content">
-                <h1 class="breadcumb-title">Publications</h1>
-                <ul class="breadcumb-menu">
-                    <li><a wire:navigate href="/">Home</a></li>
-                    <li>Publications</li>
-                </ul>
-            </div>
-        </div>
-    </div>
+    <x-page-banner :title="\App\Models\SiteContent::text('pub_title')" :crumb="\App\Models\SiteContent::text('pub_title')" />
 
     <section class="space-top space-extra-bottom">
         <div class="container">
@@ -39,7 +23,7 @@
                     {{ $publications->links() }}
                 </div>
             @else
-                <p class="text-center py-5">No publications available.</p>
+                <p class="text-center py-5">@txt('pub_empty')</p>
             @endif
         </div>
     </section>

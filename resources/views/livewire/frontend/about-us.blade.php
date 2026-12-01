@@ -1,22 +1,6 @@
 
 <div>
-     <div class="breadcumb-wrapper" data-bg-src="{{asset('assets/img/bg/breadcumb-bg.jpg')}}">
-    <div class="breadcumb-shape1">
-        <img src="{{asset('assets/img/shape/breadcrumb-shape1.svg')}}" alt="" aria-hidden="true">
-    </div>
-    <div class="breadcumb-shape2">
-        <img src="{{asset('assets/img/shape/breadcrumb-shape2.svg')}}" alt="" aria-hidden="true">
-    </div>
-    <div class="container">
-        <div class="breadcumb-content">
-            <h1 class="breadcumb-title">Who We Are</h1>
-            <ul class="breadcumb-menu">
-                <li><a wire:navigate href="/">Home</a></li> 
-                <li>Who We Are</li>
-            </ul>
-        </div>
-    </div>
-</div>
+    <x-page-banner :title="\App\Models\SiteContent::text('about_title')" :crumb="\App\Models\SiteContent::text('about_title')" />
 
 <div class="mt-50" id="about-sec">
     <div class="container">
@@ -24,23 +8,20 @@
             <div class="col-xl-5 mb-50 mb-xl-0">
                 <div class="img-box2">
                     <div class="shape1"><img src="{{ url('/storage/'.$about1) }}" alt="" aria-hidden="true"></div>
-                    <div class="img1"><img src="{{ url('/storage/'.$about1) }}" alt="ClearKamo team at work">
+                    <div class="img1"><img src="{{ url('/storage/'.$about1) }}" alt="@txt('about_alt1')">
                         <div class="year-counter bg-title" data-bg-src="{{asset('assets/img/normal/about_shape2_2.png')}}">
                             <div class="year-counter_number"><span class="counter-number">{{$years_of_experience}}</span></div>
-                            <p class="year-counter_text">{{ \Illuminate\Support\Str::plural('Year', (int) $years_of_experience) }} of Experience</p>
+                            <p class="year-counter_text">@txt('years_label')</p>
                         </div>
                     </div>
-                    <div class="img2"><img src="{{ url('/storage/'.$about2) }}" alt="ClearKamo field engagement">
-                    </div>
-                    <div class="about-since-wrap jump">
-                        <div class="about-since">Since {{date('Y')-$years_of_experience}}</div>
+                    <div class="img2"><img src="{{ url('/storage/'.$about2) }}" alt="@txt('about_alt2')">
                     </div>
                 </div>
             </div>
     <div class="col-xl-7">
         <div class="title-area mb-0">
             <span class="sub-title">
-                <img class="me-2" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="" aria-hidden="true">ABOUT OUR COMPANY
+                <img class="me-2" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="" aria-hidden="true">@txt('about_eyebrow')
                 <img class="ms-1" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="" aria-hidden="true">
             </span>
             <h3 class="sec-title">{{$title}}</h3>
@@ -48,44 +29,19 @@
                 {!! $description !!}
             </p>
         </div>
-        <!-- <div class="about-feature-wrap2">
-            <div class="about-feature">
-                <div class="box-icon">
-                    <img src="{{asset('assets/img/icon/about_feature_2-1.svg')}}" alt="" aria-hidden="true">
-                </div>
-                <div class="about-feature-content">
-                    <h3 class="box-title">Market Research Analysis</h3>
-                    
-                    <p class="about-feature-text">Business consulting involves providing expert advice and guidance businesses to help them improve their operations</p>
-                </div>
-            </div>
-            <div class="about-feature">
-                <div class="box-icon">
-                    <img src="{{asset('assets/img/icon/about_feature_2-2.svg')}}" alt="" aria-hidden="true">
-                </div>
-                <div class="about-feature-content">
-                    <h3 class="box-title">Financial Advisory Services</h3>
-                    <p class="about-feature-text">Consulting services can provide insights, strategies, and solutions tailored to your specific challenges, leading</p>
-                </div>
-            </div>
-        </div> -->
-        <!-- <div class="btn-wrap mt-50">
-            <a href="about.html" class="th-btn">Read More
-                <div class="icon"><i class="fa-solid fa-arrow-up-right ms-3"></i>
-                </div>
-            </a>
-        </div> -->
     </div>
 </div>
 </div>
 </div>
 
+@include('livewire.frontend.partials.about-extra', ['part' => 'top'])
+    @if(\App\Models\SiteContent::enabled('show_values'))
     <section class="space-top space-bottom" id="core-values-sec">
         <div class="container">
             <div class="title-area text-center">
                 <span class="sub-title">
                     <img class="me-2" src="{{ asset('assets/img/theme-img/title_icon.svg') }}" alt="" aria-hidden="true">
-                    OUR CORE VALUES
+                    @txt('values_eyebrow')
                     <img class="ms-2" src="{{ asset('assets/img/theme-img/title_icon.svg') }}" alt="" aria-hidden="true">
                 </span>
             </div>
@@ -102,24 +58,24 @@
                             @if($cvAllHaveImages)
                                 <div class="cv-card-img">
                                     <img src="{{ asset('storage/'.$value->image) }}" alt="{{ $value->title }}">
-                                    <span class="cv-card-number-overlay">{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                                    @if(\App\Models\SiteContent::enabled('values_numbers'))<span class="cv-card-number-overlay">{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</span>@endif
                                 </div>
                             @else
                                 <div class="cv-card-top">
-                                    <span class="cv-card-number">{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                                    @if(\App\Models\SiteContent::enabled('values_numbers'))<span class="cv-card-number">{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</span>@endif
                                     <span class="cv-card-icon">
                                         <i class="fas {{ $value->icon ?? 'fa-star' }}"></i>
                                     </span>
                                 </div>
                             @endif
                             <h3 class="cv-card-title">{{ $value->title }}</h3>
-                            <p class="cv-card-summary">{{ $value->summary }}</p>
+                            <p class="cv-card-summary">{{ $value->summary }}@if($value->details)<br>{{ $value->details }}@endif</p>
                         </article>
                     </div>
                 @endforeach
             </div>
             @else
-                <div class="col-12 text-center text-muted">No core values published yet.</div>
+                <div class="col-12 text-center text-muted">@txt('values_empty')</div>
             @endif
         </div>
 
@@ -237,6 +193,8 @@
             }
         </style>
     </section>
+    @endif
+
 
     <style>
         .approach-check-icon {
@@ -251,7 +209,7 @@
                 <div class="title-area mb-30">
                     
                     <span class="sub-title">
-                        <img class="me-2" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="" aria-hidden="true">OUR APPROACH
+                        <img class="me-2" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="" aria-hidden="true">@txt('approach_eyebrow')
                         <img class="ms-2" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="" aria-hidden="true">
                     </span>
                     <h6 class="sec-title">{{ \App\Models\SiteContent::text('approach_title') }}</h6>
@@ -261,7 +219,7 @@
                     @foreach(\App\Models\SiteContent::pairs('approach_items') as [$heading, $detail])
                     <li class="why-feature-list-wrap">
                         <div class="icon"><i class="fas fa-square-check approach-check-icon"></i></div>
-                        <div class="why-feature-list-details"><h4 class="feature-title">{{ $loop->iteration }}. {{ $heading }}</h4><p>{{ $detail }}</p></div>
+                        <div class="why-feature-list-details"><h4 class="feature-title">@if(\App\Models\SiteContent::enabled('approach_numbers')){{ $loop->iteration }}. @endif{{ $heading }}</h4><p>{{ $detail }}</p></div>
                     </li>
                     @endforeach
                 </ul>
@@ -271,4 +229,5 @@
     </div>
 </section>
 
+@include('livewire.frontend.partials.about-extra', ['part' => 'bottom'])
 </div>

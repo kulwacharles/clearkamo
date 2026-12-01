@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Frontend;
 
+use App\Models\SiteContent;
 use Livewire\Component;
 use App\Models\Publication;
 use Livewire\WithPagination;
@@ -30,9 +31,9 @@ class Publications extends Component
     }
     public function render()
     {
-        $publications = Publication::where('status', 'published')->paginate(12);
+        $publications = Publication::where('status', 'published')->orderBy('sort_order')->orderBy('id')->paginate(SiteContent::number('pub_per_page'));
 
-        return view('livewire.frontend.publications',['publications'=>$publications])->layout("components.layouts.frontend", ["title"=>"Our Publications","description"=>"Latest publications","keywords"=>"ClearKamo Publications, publications, clearkamo publications","image"=>$this->logo]);
+        return view('livewire.frontend.publications',['publications'=>$publications])->layout("components.layouts.frontend", ["title"=>SiteContent::text('pub_seo_title'),"description"=>SiteContent::text('pub_seo_text'),"keywords"=>SiteContent::text('pub_keywords'),"image"=>$this->logo]);
     }
         public function paginationView()
     {

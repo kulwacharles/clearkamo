@@ -73,6 +73,12 @@ class Photo
         }
     }
 
+    /** @return list<string> */
+    public static function copies(string $path): array
+    {
+        return array_map(fn (int $width) => self::copyPath($path, $width), self::WIDTHS);
+    }
+
     private static function copyPath(string $path, int $width): string
     {
         return 'resized/'.$width.'/'.$path.'.webp';

@@ -9,6 +9,8 @@ use App\Models\Contact;
 
 class BackendContacts extends Component
 {
+    use \App\Livewire\Admin\Concerns\OpensDialog;
+
           use WithFileUploads;
 
     public $phone, $map, $physicalAddress, $blogId, $email, $linkedin, $instagram, $twitter, $facebook, $youtube, $extraInfo, $contactId;
@@ -20,12 +22,13 @@ class BackendContacts extends Component
     protected $rules = [
         'phone'       => 'required|min:3|max:255',
         'physicalAddress'    => 'required|min:3|max:255',
-        'map' => 'required|min:10',
+        'map' => ['nullable', 'string', 'regex:~https://www\.google\.com/maps/embed\?~'],
        
         'email'      => 'required|email',
     ];
 
     protected $messages = [
+        'map.regex' => 'Paste the Google Maps “Embed a map” code or link.',
         'phone.required'       => 'The Physical Address is required.',
         'physicalAddress.min'  => 'The Physical Address must be at least 3 characters.',
         'phone.required'      => 'The Phone is required.',
@@ -60,7 +63,6 @@ class BackendContacts extends Component
     public function update()
     {
         $this->validate();
-        $exists = (bool) $this->contactId;
 
         $payload = [
             'map' => $this->map,
@@ -82,7 +84,7 @@ class BackendContacts extends Component
             $this->contactId = $contact->id;
         }
 
-        session()->flash('message', $exists ? 'Contact Updated Successfully.' : 'Contact Created Successfully.');
+        $this->saved();
 
     }
     // public function resetAll()

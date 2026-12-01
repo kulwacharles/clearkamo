@@ -1,17 +1,5 @@
 <div>
-    <div class="breadcumb-wrapper" data-bg-src="assets/img/bg/breadcumb-bg.jpg">
-        <div class="breadcumb-shape1"><img src="assets/img/shape/breadcrumb-shape1.svg" alt="" aria-hidden="true"></div>
-        <div class="breadcumb-shape2"><img src="assets/img/shape/breadcrumb-shape2.svg" alt="" aria-hidden="true"></div>
-        <div class="container">
-            <div class="breadcumb-content">
-                <h1 class="breadcumb-title">Search</h1>
-                <ul class="breadcumb-menu">
-                    <li><a wire:navigate href="/">Home</a></li>
-                    <li>Search Results</li>
-                </ul>
-            </div>
-        </div>
-    </div>
+    <x-page-banner :title="\App\Models\SiteContent::text('search_title')" :crumb="\App\Models\SiteContent::text('search_crumb')" />
 
     <section class="space-top space-extra-bottom">
         <div class="container">
@@ -19,14 +7,14 @@
                 <div class="col-lg-10">
                     <div class="widget widget_search mb-4">
                         <form wire:submit.prevent="runSearch" class="search-form">
-                            <input type="text" placeholder="Search across all site content..." wire:model.live.debounce.250ms="q">
+                            <input type="text" placeholder="@txt('search_hint')" wire:model.live.debounce.250ms="q">
                             <button type="submit"><i class="far fa-search"></i></button>
                         </form>
                     </div>
 
                     <div class="mb-4">
-                        <h4>Results for "{{ $q }}"</h4>
-                        <p class="text-muted mb-0">{{ count($results) }} result(s) found</p>
+                        <h4>{{ \App\Models\SiteContent::text('search_heading', ['query' => $q]) }}</h4>
+                        <p class="text-muted mb-0">{{ \App\Models\SiteContent::text('search_count', ['count' => count($results)]) }}</p>
                     </div>
 
                     @forelse($results as $result)
@@ -43,14 +31,14 @@
                                 </h3>
                                 <p class="blog-text mb-2">{{ $result['snippet'] }}</p>
                                 <a wire:navigate href="{{ $result['url'] }}" class="th-btn">
-                                    Open
+                                    @txt('search_open')
                                     <div class="icon"><i class="fa-solid fa-arrow-up-right ms-3"></i></div>
                                 </a>
                             </div>
                         </div>
                     @empty
                         <div class="alert alert-info">
-                            No matching content found. Try another keyword.
+                            @txt('search_empty')
                         </div>
                     @endforelse
                 </div>

@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Frontend;
 
+use App\Models\SiteContent;
 use Livewire\Component;
 use App\Models\Service;
 use Illuminate\Support\Str;
@@ -11,8 +12,8 @@ class ServiceDetails extends Component
     public function mount($slug){
         $this->service = Service::whereSlug($slug)->where('status', 'published')->firstOrFail();
         $this->otherServices = Service::where('id', '!=', $this->service->id)
-                                 ->where('status', 'published')
-                                 ->take(3)
+                                 ->where('status', 'published')->orderBy('sort_order')->orderBy('id')
+                                 ->take(SiteContent::number('service_related'))
                                  ->get();
         //dd($id);
     }

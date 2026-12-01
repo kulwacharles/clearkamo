@@ -1,39 +1,24 @@
 
 <div>
-       <div class="breadcumb-wrapper" data-bg-src="{{asset('assets/img/bg/breadcumb-bg.jpg')}}">
-            <div class="breadcumb-shape1"><img src="{{asset('assets/img/shape/breadcrumb-shape1.svg')}}" alt="" aria-hidden="true">
-            </div>
-            <div class="breadcumb-shape2">
-                <img src="{{asset('assets/img/shape/breadcrumb-shape2.svg')}}" alt="" aria-hidden="true">
-            </div>
-            <div class="container">
-                <div class="breadcumb-content">
-                    <h1 class="breadcumb-title">{{$blog->title}}</h1>
-                    <ul class="breadcumb-menu">
-                        <li><a wire:navigate href="/">Home</a></li> 
-                        <li>Blog Details</li>
-                    </ul>
-                </div>
-            </div>
-       </div>
+    <x-page-banner :title="$blog->title" :crumb="\App\Models\SiteContent::text('news_crumb')" />
     <section class="th-blog-wrapper blog-details space-top space-extra2-bottom">
         <div class="container">
             <div class="row gx-10">
                 <div class="col-xxl-8 col-md-8 col-lg-8">
                     <div class="th-blog blog-single">
                         <div class="blog-img">
-                            <img src="{{ asset('storage/'.$blog->image) }}" alt="Blog Image">
+                            <img src="{{ asset('storage/'.$blog->image) }}" alt="">
                         </div>
                         <div class="blog-content">
                             <div class="blog-meta">
                                 <a class="author" href="#">
                                     <i class="far fa-user">
                                         </i>
-                                        Post By Admin
+                                        @txt('posted_by')
                                 </a> 
                                 <a href="#">
                                     <i class="fa-light fa-calendar-days"></i>
-                                    {{ $blog->updated_at->format('d F, Y') }}
+                                    {{ $blog->date()?->format('d F, Y') }}
                                 </a> 
                                 {{-- <a href="/news-and-updates/details/{{ $blog->id }}">
                                     <i class="far fa-comments"></i>
@@ -52,29 +37,29 @@
                     <aside class="sidebar-area">
 
                         <div class="widget">
-                            <h3 class="widget_title">Recent Posts</h3>
+                            <h3 class="widget_title">@txt('news_recent')</h3>
                             <div class="recent-post-wrap">
-                                @if($others)
+                                @if($others && $others->isNotEmpty())
                                     @foreach ($others as $other)
                                         <div class="recent-post">
                                         <div class="media-img">
                                             <a wire:navigate href="/news-and-updates/details/{{ $other->slug }}">
-                                                <img src="{{ asset('storage/'.$other->image) }}" alt="Blog Image">
+                                                <img src="{{ asset('storage/'.$other->image) }}" alt="">
                                             </a>
                                         </div>
                                         <div class="media-body">
                                             <div class="recent-post-meta">
-                                                <a wire:navigate href="news-and-updates/details/{{ $other->slug }}"><i class="fa-light fa-calendar-days"></i>{{ $other->updated_at->format('d F, Y') }}</a>
+                                                <a wire:navigate href="/news-and-updates/details/{{ $other->slug }}"><i class="fa-light fa-calendar-days"></i>{{ $other->date()?->format('d F, Y') }}</a>
                                             </div>
                                             <h4 class="post-title">
-                                                <a wire:navigate class="text-inherit" href="/news-and-updates/details/{{ $other->slug }}">{{ $other->title }}g</a>
+                                                <a wire:navigate class="text-inherit" href="/news-and-updates/details/{{ $other->slug }}">{{ $other->title }}</a>
                                             </h4>
                                         </div>
                                     </div>
                                     @endforeach
                                     
                                 @else
-                                    No other Post
+                                    @txt('news_recent_empty')
                                 @endif
                             </div>
                         </div>

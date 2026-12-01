@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Frontend;
 
+use App\Models\SiteContent;
 use Livewire\Component;
 use App\Models\Project;
 use Livewire\WithPagination;
@@ -31,7 +32,12 @@ class Projects extends Component
     }
     public function render()
     {
-        $projects=Project::where('status','published')->paginate(8);
-        return view('livewire.frontend.projects',['projects'=>$projects])->layout("components.layouts.frontend", ["title"=>"Projects","description"=>"Our projects","keywords"=>"projects, portfolio, clearkamo projects","image"=>$this->logo]);
+        $projects=Project::where('status','published')->orderBy('sort_order')->orderBy('id')->paginate(SiteContent::number('archive_per_page'));
+        return view('livewire.frontend.projects',['projects'=>$projects])->layout("components.layouts.frontend", ["title"=>SiteContent::text('archive_seo_title'),"description"=>SiteContent::text('archive_seo_text'),"keywords"=>SiteContent::text('archive_keywords'),"image"=>$this->logo]);
+    }
+
+    public function paginationView()
+    {
+        return 'vendor.pagination.default';
     }
 }

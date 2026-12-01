@@ -262,6 +262,7 @@ body.ckm-body { background: var(--ck-950); color: var(--ck-300); font-family: va
 
 /* Older inner-page templates in the same palette */
 .ckm-body .breadcumb-wrapper { background: linear-gradient(to bottom, rgba(15, 23, 43, .8), var(--ck-950)) !important; padding: 72px 0; border-bottom: 1px solid var(--ck-800); }
+.ckm-body .breadcumb-wrapper.has-photo { background: linear-gradient(to bottom, rgba(2, 6, 24, .72), rgba(2, 6, 24, .9)), var(--page-banner) center / cover no-repeat !important; }
 .ckm-body .breadcumb-wrapper::before, .ckm-body .breadcumb-wrapper::after, .ckm-body .breadcumb-shape1, .ckm-body .breadcumb-shape2, .ckm-body .about-since-wrap, .ckm-body .sub-title img { display: none !important; }
 .ckm-body .breadcumb-title { color: #fff; font-weight: 800; letter-spacing: -.03em; }
 .ckm-body :is(.breadcumb-title, .sec-title, .box-title, h1, h2, h3, h4, h5, h6) { font-family: var(--ck-sans); }
@@ -358,3 +359,15 @@ body.ckm-body { background: var(--ck-950); color: var(--ck-300); font-family: va
 .ckm-body .chat-container :is(input, textarea) { background: #f1f5f9 !important; border-color: #cad5e2 !important; color: #0f172b !important; }
 .ckm-body .chat-container ::placeholder { color: #62748e !important; opacity: 1; }
 @media (max-width: 767px) { .ckm-body .scroll-top { display: none; } .ckm .ckm-pause { left: 16px; bottom: 24px; } }
+
+/* Edit links, only for signed-in admins */
+.ckm .ckm-edits { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.ckm .ckm-edit { display: inline-block; width: fit-content; padding: 4px 12px; border-radius: 999px; background: #fde047; color: #1c1917 !important; font: 600 12px/1.5 var(--ck-sans); text-decoration: none; position: relative; z-index: 2; }
+.ckm .ckm-edit:hover { background: #facc15; }
+
+.ckm .ckm-map { margin-top: 32px; }
+.ckm .ckm-map iframe { display: block; width: 100%; height: 380px; border: 1px solid var(--ck-800); border-radius: 16px; }
+.ckm .ckm-team { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+.ckm .ckm-team img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 12px; margin-bottom: 14px; }
+.ckm .ckm-team article:only-child { max-width: 340px; }
+.ckm h2.ckm-eyebrow { font: 600 13px/1.5 var(--ck-mono); letter-spacing: .04em; }

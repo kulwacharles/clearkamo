@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\MaintenanceRoute;
+use App\Models\SiteContent;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -22,7 +23,7 @@ class CheckMaintenanceMode
             $global = MaintenanceRoute::where('route_name', '*')->where('is_active', true)->first();
             if ($global) {
                 return response()->view('maintenance', [
-                    'message' => $global->message ?: 'We are currently performing scheduled maintenance. Please check back soon.',
+                    'message' => $global->message ?: SiteContent::text('maint_all'),
                     'routeName' => $routeName,
                 ], 503);
             }
@@ -32,7 +33,7 @@ class CheckMaintenanceMode
                 $route = MaintenanceRoute::where('route_name', $routeName)->where('is_active', true)->first();
                 if ($route) {
                     return response()->view('maintenance', [
-                        'message' => $route->message ?: 'This page is currently under maintenance. Please check back soon.',
+                        'message' => $route->message ?: SiteContent::text('maint_page'),
                         'routeName' => $routeName,
                     ], 503);
                 }

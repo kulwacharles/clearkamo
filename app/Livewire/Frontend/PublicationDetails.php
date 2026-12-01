@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Frontend;
 
+use App\Models\SiteContent;
 use Livewire\Component;
 use App\Models\Publication;
 
@@ -15,14 +16,14 @@ class PublicationDetails extends Component
         $this->otherPublications = Publication::where('id', '!=', $this->publication->id)
             ->where('status', 'published')
             ->latest('updated_at')
-            ->take(3)
+            ->take(SiteContent::number('pub_related'))
             ->get();
     }
     public function render()
     {
         return view('livewire.frontend.publication-details')->layout("components.layouts.frontend", [
             "title" => $this->publication->title,
-            "description" => "Publication details and external reference link.",
+            "description" => SiteContent::text('pub_detail_seo'),
             "keywords" => $this->publication->keywords,
             "image" => $this->publication->image
         ]);

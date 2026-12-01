@@ -12,10 +12,15 @@ class MaintenanceMode extends Component
     public $globalMessage = '';
     public $editingId = null;
     public $editingMessage = '';
+    public bool $editingGlobal = false;
+
+    public function boot(): void
+    {
+        abort_unless(auth()->check(), 401);
+    }
 
     public function mount(): void
     {
-        abort_unless(auth()->check(), 401);
         $this->loadRoutes();
     }
 
@@ -52,6 +57,7 @@ class MaintenanceMode extends Component
         );
         $global->message = $this->globalMessage;
         $global->save();
+        $this->editingGlobal = false;
         $this->dispatch('notify', type: 'success', message: 'Global message updated.');
     }
 
@@ -111,8 +117,15 @@ class MaintenanceMode extends Component
         $this->dispatch('notify', type: 'success', message: 'Message saved.');
     }
 
+    public function editGlobal(): void
+    {
+        $this->editingGlobal = true;
+    }
+
     public function cancelEdit(): void
     {
+        $this->editingGlobal = false;
+        $this->loadRoutes();
         $this->editingId = null;
         $this->editingMessage = '';
     }

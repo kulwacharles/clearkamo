@@ -2,12 +2,16 @@
 
 namespace App\Livewire\Frontend;
 
+use App\Models\SiteContent;
 use App\Models\About;
 use App\Models\BusinessInquiry as BusinessInquiryModel;
+use App\Support\FormMessages;
 use Livewire\Component;
 
 class BusinessInquiry extends Component
 {
+    use FormMessages;
+
     public string $full_name = '';
     public string $email = '';
     public string $phone = '';
@@ -45,9 +49,9 @@ class BusinessInquiry extends Component
         $about = About::first();
 
         return view('livewire.frontend.business-inquiry')->layout('components.layouts.frontend', [
-            'title' => 'Tell Us About Your Business',
-            'description' => 'Share your business needs and challenges. Our team will review and contact you with a practical solution path.',
-            'keywords' => 'business inquiry, consulting form, project clear contact',
+            'title' => SiteContent::text('biz_title'),
+            'description' => SiteContent::text('biz_seo_text'),
+            'keywords' => SiteContent::text('biz_keywords'),
             'image' => $about?->logo,
         ]);
     }

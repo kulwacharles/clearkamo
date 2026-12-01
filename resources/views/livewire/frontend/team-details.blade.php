@@ -1,21 +1,5 @@
 <div>
-    <div class="breadcumb-wrapper" data-bg-src="{{ asset('assets/img/bg/breadcumb-bg.jpg') }}">
-        <div class="breadcumb-shape1">
-            <img src="{{ asset('assets/img/shape/breadcrumb-shape1.svg') }}" alt="" aria-hidden="true">
-        </div>
-        <div class="breadcumb-shape2">
-            <img src="{{ asset('assets/img/shape/breadcrumb-shape2.svg') }}" alt="" aria-hidden="true">
-        </div>
-        <div class="container">
-            <div class="breadcumb-content">
-                <h1 class="breadcumb-title">{{ $member->name }}</h1>
-                <ul class="breadcumb-menu">
-                    <li><a wire:navigate href="{{ route('home') }}">Home</a></li>
-                    <li>Team Details</li>
-                </ul>
-            </div>
-        </div>
-    </div>
+    <x-page-banner :title="$member->name" :crumb="\App\Models\SiteContent::text('team_crumb')" />
 
     <section class="space">
         <div class="container">
@@ -55,7 +39,7 @@
             @if($teams && $teams->count() > 0)
                 <div class="row justify-content-between align-items-center mb-4">
                     <div class="col-md-auto">
-                        <h2 class="sec-title text-center text-md-start">Other Team Members</h2>
+                        <h2 class="sec-title text-center text-md-start">@txt('team_others')</h2>
                     </div>
                     <div class="col-md d-none d-md-block">
                         <hr class="title-line">
@@ -77,7 +61,7 @@
                                     </h3>
                                     <p class="mb-2" style="color:#03A4FC;font-weight:600;">{{ $team->position }}</p>
                                     <a wire:navigate href="{{ route('team-details', ['slug' => $team->slug ?: $team->id]) }}" class="link-btn style2">
-                                        <i class="fas fa-plus-circle me-1"></i>View Profile
+                                        <i class="fas fa-plus-circle me-1"></i>@txt('team_button')
                                     </a>
                                 </div>
                             </div>

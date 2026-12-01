@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Frontend;
 
+use App\Models\SiteContent;
 use Livewire\Component;
 use App\Models\Service;
 use Livewire\WithPagination;
@@ -30,8 +31,8 @@ class Services extends Component
     }
     public function render()
     {
-        $services=Service::where('status','published')->orderBy('created_at','asc')->paginate(8);
-        return view('livewire.frontend.services',['services'=>$services])->layout("components.layouts.frontend", ["title"=>"Our Services","description"=>"ClearKamo services","keywords"=>"Our services, clearkamo services,projects, mtu ni afya","image"=>$this->logo]);
+        $services=Service::where('status','published')->orderBy('sort_order')->orderBy('id')->paginate(SiteContent::number('service_per_page'));
+        return view('livewire.frontend.services',['services'=>$services])->layout("components.layouts.frontend", ["title"=>SiteContent::text('service_seo_title'),"description"=>SiteContent::text('service_seo_text'),"keywords"=>SiteContent::text('service_keywords'),"image"=>$this->logo]);
     }
         public function paginationView()
     {

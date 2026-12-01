@@ -20,3 +20,5 @@ yarn-error.log
 
 # Google AI Studio audit export (reference only)
 /auditcraft-ux-&-cro-modernizer/
+
+/storage/app/content-backups

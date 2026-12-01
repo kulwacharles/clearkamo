@@ -8,6 +8,8 @@ use Livewire\WithFileUploads;
 
 class BackendWhoWeAre extends Component
 {
+    use \App\Livewire\Admin\Concerns\OpensDialog;
+
     use WithFileUploads;
 
     public $recordId;
@@ -28,8 +30,8 @@ class BackendWhoWeAre extends Component
     public $existingPurposeImagePath;
 
     protected $rules = [
-        'title' => 'required|string|min:3|max:255',
-        'description' => 'required|string|min:20',
+        'title' => 'nullable|string|max:255',
+        'description' => 'nullable|string',
         'years_of_experience' => 'nullable|integer|min:0|max:200',
         'youtube_url' => 'nullable|url|max:255',
         'image' => 'nullable|image|max:20480',
@@ -75,7 +77,6 @@ class BackendWhoWeAre extends Component
         $this->existingMarketPositionImagePath = $record->market_position_image_path;
         $this->existingPurposeImagePath = $record->purpose_image_path;
 
-        $this->dispatch('load-who-we-are-ckeditor', $this->description);
     }
 
     public function store(): void
@@ -128,8 +129,7 @@ class BackendWhoWeAre extends Component
         $this->market_position_image = null;
         $this->purpose_image = null;
 
-        session()->flash('message', 'Who We Are section updated successfully.');
-        $this->dispatch('load-who-we-are-ckeditor', $this->description);
+        $this->saved();
     }
 
     public function render()

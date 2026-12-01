@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Under Maintenance – ClearKamo</title>
+    <title>@txt('maint_page_title')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -200,7 +200,7 @@
 
         @if (!empty($about?->logo))
             <div class="logo-wrap">
-                <img src="{{ url('/storage/' . $about->logo) }}" alt="ClearKamo Logo">
+                <img src="{{ url('/storage/' . $about->logo) }}" alt="@txt('site_name')">
             </div>
         @else
             <div class="icon-wrap">
@@ -208,16 +208,16 @@
             </div>
         @endif
 
-        <h1>We'll be back <span>shortly!</span></h1>
+        <h1>@txt('maint_title') <span>@txt('maint_highlight')</span></h1>
 
         <p class="message">
-            {{ $message ?? 'We are currently performing scheduled maintenance to improve your experience. Thank you for your patience — we\'ll be back online soon!' }}
+            {{ $message }}
         </p>
 
         <div class="progress-wrap">
             <div class="progress-label">
-                <span>Maintenance in progress</span>
-                <span>Almost there…</span>
+                <span>@txt('maint_progress')</span>
+                <span>@txt('maint_progress_end')</span>
             </div>
             <div class="progress-track">
                 <div class="progress-fill"></div>
@@ -225,18 +225,16 @@
         </div>
 
         <div class="status-row">
-            <div class="status-dot"><span class="dot green"></span> Admin Panel — Online</div>
-            <div class="status-dot"><span class="dot yellow"></span> Website — Maintenance</div>
-            <div class="status-dot"><span class="dot green"></span> Database — Online</div>
+            @foreach(\App\Models\SiteContent::lines('maint_status') as $line)<div class="status-dot"><span class="dot {{ $loop->iteration === 2 ? 'yellow' : 'green' }}"></span> {{ $line }}</div>@endforeach
         </div>
 
         <p class="back-link">
             @auth
-                You are logged in as admin. &nbsp;
-                <a href="{{ route('admin.dashboard') }}">Back to Admin Panel</a>
+                @txt('maint_admin_in') &nbsp;
+                <a href="{{ route('admin.dashboard') }}">@txt('maint_admin_back')</a>
             @else
-                Are you an admin?
-                <a href="{{ route('login') }}">Sign in here</a>
+                @txt('maint_admin_ask')
+                <a href="{{ route('login') }}">@txt('maint_admin_sign')</a>
             @endauth
         </p>
     </div>

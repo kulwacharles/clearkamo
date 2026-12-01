@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Frontend;
 
+use App\Models\SiteContent;
 use Livewire\Component;
 use App\Models\Blog;
 use Livewire\WithPagination;
@@ -31,11 +32,11 @@ class BlogList extends Component
     }
     public function render()
     {
-        $recents=Blog::where('status','published')->orderBy('id','desc')->latest()
-    ->take(5)
+        $recents=Blog::where('status','published')->orderByDesc('published_on')->orderByDesc('id')
+    ->take(SiteContent::number('news_recent_count'))
     ->get();
-        $blogs=Blog::where('status','published')->orderBy('id','desc')->paginate(2);
-        return view('livewire.frontend.blog-list',['blogs'=>$blogs,'recents'=>$recents])->layout("components.layouts.frontend", ["title"=>"News and Updates","description"=>"Latest news and updates","keywords"=>"news,update, news and update, updates from clearkamo","image"=>$this->logo]);
+        $blogs=Blog::where('status','published')->orderByDesc('published_on')->orderByDesc('id')->paginate(SiteContent::number('news_per_page'));
+        return view('livewire.frontend.blog-list',['blogs'=>$blogs,'recents'=>$recents])->layout("components.layouts.frontend", ["title"=>SiteContent::text('news_seo_title'),"description"=>SiteContent::text('news_seo_text'),"keywords"=>SiteContent::text('news_keywords'),"image"=>$this->logo]);
     }
     public function paginationView()
     {

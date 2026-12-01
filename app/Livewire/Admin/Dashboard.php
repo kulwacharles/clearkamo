@@ -14,6 +14,9 @@ class Dashboard extends Component
     public string $dateTo;
     public string $groupBy = 'day';
 
+    public bool $open = false;
+    public array $pick = []; // Dates chosen in the dialog.
+
     public int $totalVisits = 0;
     public int $uniqueVisitors = 0;
     public int $uniquePages = 0;
@@ -37,6 +40,23 @@ class Dashboard extends Component
     public array $topSearchTerms = [];
     public array $recentSearches = [];
 
+    public function boot(): void
+    {
+        abort_unless(auth()->check(), 401);
+    }
+
+    public function openDialog(): void
+    {
+        $this->resetValidation();
+        $this->pick = ['from' => $this->dateFrom, 'to' => $this->dateTo, 'group' => $this->groupBy];
+        $this->open = true;
+    }
+
+    public function cancel(): void
+    {
+        $this->open = false;
+    }
+
     public function mount(): void
     {
         $this->dateFrom = now()->subDays(29)->toDateString();
@@ -44,14 +64,16 @@ class Dashboard extends Component
         $this->loadAnalytics();
     }
 
-    public function applyFilters(): void
+    public function applyDates(): void
     {
         $this->validate([
-            'dateFrom' => ['required', 'date'],
-            'dateTo' => ['required', 'date', 'after_or_equal:dateFrom'],
-            'groupBy' => ['required', 'in:day,month'],
-        ]);
+            'pick.from' => ['required', 'date'],
+            'pick.to' => ['required', 'date', 'after_or_equal:pick.from'],
+            'pick.group' => ['required', 'in:day,month'],
+        ], [], ['pick.from' => 'from date', 'pick.to' => 'to date', 'pick.group' => 'grouping']);
 
+        [$this->dateFrom, $this->dateTo, $this->groupBy] = [$this->pick['from'], $this->pick['to'], $this->pick['group']];
+        $this->open = false;
         $this->loadAnalytics();
     }
 

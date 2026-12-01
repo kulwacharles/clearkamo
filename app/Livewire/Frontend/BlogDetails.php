@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Frontend;
 
+use App\Models\SiteContent;
 use Livewire\Component;
 use App\Models\Blog;
 use Illuminate\Support\Str;
@@ -11,8 +12,8 @@ class BlogDetails extends Component
     public function mount($slug){
         
         $this->blog = Blog::whereSlug($slug)->where('status', 'published')->firstOrFail();
-        $this->others=Blog::where('status','published')->where('id','!=',$this->blog->id)->orderBy('id','desc')->latest()
-    ->take(5)
+        $this->others=Blog::where('status','published')->where('id','!=',$this->blog->id)->orderByDesc('published_on')->orderByDesc('id')
+    ->take(SiteContent::number('news_recent_count'))
     ->get();;
         //dd($id);
     }

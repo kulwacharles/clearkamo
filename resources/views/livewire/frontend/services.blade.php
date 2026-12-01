@@ -1,26 +1,10 @@
 <div>
-    <div class="breadcumb-wrapper" data-bg-src="assets/img/bg/breadcumb-bg.jpg">
-        <div class="breadcumb-shape1">
-            <img src="assets/img/shape/breadcrumb-shape1.svg" alt="" aria-hidden="true">
-        </div>
-        <div class="breadcumb-shape2">
-            <img src="assets/img/shape/breadcrumb-shape2.svg" alt="" aria-hidden="true">
-        </div>
-        <div class="container">
-            <div class="breadcumb-content">
-                <h1 class="breadcumb-title">Our Services</h1>
-                <ul class="breadcumb-menu">
-                    <li><a wire:navigate href="/">Home</a></li>
-                    <li>Services</li>
-                </ul>
-            </div>
-        </div>
-    </div>
+    <x-page-banner :title="\App\Models\SiteContent::text('service_page_title')" :crumb="\App\Models\SiteContent::text('service_page_crumb')" />
 
     <section class="th-blog-wrapper space-top space-extra-bottom">
         <div class="container">
             <div class="row">
-                @if($services)
+                @if($services->isNotEmpty())
                 <div class="col-12">
                      @foreach ($services as $service)
                     <div class="service-card-horizontal d-flex align-items-stretch mb-4" style="border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: all 0.3s ease; cursor: pointer;" 
@@ -41,14 +25,14 @@
                                        onmouseout="this.style.color='inherit';">{{ $service->title }}</a>
                                 </h2>
                                 <p class="service-description mb-4" style="font-size: 1rem; color: #6b7280; line-height: 1.6;">
-                                    {{ \Illuminate\Support\Str::words(trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags(preg_replace('/<[^>]+>/', ' $0 ', (string) $service->description))))), 32, '…') }}
+                                    {{ \Illuminate\Support\Str::words(trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags(preg_replace('/<[^>]+>/', ' $0 ', (string) $service->description))))), \App\Models\SiteContent::number('service_words'), '…') }}
                                 </p>
                             </div>
                             <div>
                                 <a wire:navigate href="/service/details/{{ $service->slug }}" class="th-btn style-primary" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; background: linear-gradient(135deg, #03A4FC, #03A4FC); color: white; border-radius: 8px; text-decoration: none; font-weight: 500; transition: all 0.3s ease;"
                                    onmouseover="this.style.background='linear-gradient(135deg, #03A4FC, #03A4FC)'; this.style.transform='translateX(4px)';"
                                    onmouseout="this.style.background='linear-gradient(135deg, #03A4FC, #03A4FC)'; this.style.transform='translateX(0)';">
-                                    Explore This Service
+                                    @txt('service_button')
                                     <i class="fa-solid fa-arrow-up-right" style="font-size: 14px;"></i>
                                 </a>
                             </div>
@@ -61,7 +45,7 @@
                 </div>
                 @else
                 <div class="col-12 text-center">
-                    No services are listed yet.
+                    @txt('service_empty')
                 </div>
                 @endif
 

@@ -3,13 +3,13 @@
         <ul >
             {{-- Previous Page Link --}}
             @if ($paginator->onFirstPage())
-                <li  aria-disabled="true" aria-label="@lang('pagination.previous')">
+                <li  aria-disabled="true" aria-label="@txt('aria_prev')">
                     <i class="far fa-arrow-left"></i>
                 </li>
                 
             @else
                 <li>
-                    <a href="{{ $paginator->previousPageUrl() }}" rel="prev" aria-label="@lang('pagination.previous')"><i class="far fa-arrow-left"></i></a>
+                    <a href="{{ $paginator->previousPageUrl() }}" rel="prev" aria-label="@txt('aria_prev')"><i class="far fa-arrow-left"></i></a>
                 </li>
             @endif
 
@@ -35,10 +35,10 @@
             {{-- Next Page Link --}}
             @if ($paginator->hasMorePages())
                 <li>
-                    <a href="{{ $paginator->nextPageUrl() }}" rel="next" aria-label="@lang('pagination.next')"><i class="far fa-arrow-right"></i></a>
+                    <a href="{{ $paginator->nextPageUrl() }}" rel="next" aria-label="@txt('aria_next')"><i class="far fa-arrow-right"></i></a>
                 </li>
             @else
-                <li class="active" aria-disabled="true" aria-label="@lang('pagination.next')">
+                <li class="active" aria-disabled="true" aria-label="@txt('aria_next')">
                     <i class="far fa-arrow-right"></i>
                 </li>
             @endif

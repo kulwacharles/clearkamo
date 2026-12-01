@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Frontend;
 
+use App\Models\SiteContent;
 use Livewire\Component;
 use App\Models\Contact;
 use App\Models\About;
@@ -15,7 +16,7 @@ class ContactUs extends Component
         $about = About::first();
         if ($about) {
             $this->id = $about->id;
-            $this->title = "Contact Us - " . $about->title;
+            $this->title = SiteContent::text('contact_seo_title') . ' - ' . $about->title;
             $this->description = $about->description;
             $this->years_of_experience = $about->ex_years;
             $this->about1 = $about->image;

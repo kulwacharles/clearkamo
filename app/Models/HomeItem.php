@@ -8,13 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 /** Repeating home page cards: principles, offerings and highlighted projects. */
 class HomeItem extends Model
 {
-    public const TYPES = ['project' => 'Highlighted Projects', 'offering' => 'Service Offerings', 'principle' => 'Who We Are Principles'];
-
     public const ICONS = ['target', 'layers', 'globe', 'check', 'shield', 'clock', 'send', 'pin'];
 
     protected $fillable = [
         'type', 'title', 'tag', 'icon', 'client', 'category', 'metric', 'metric_label', 'summary', 'bullets',
-        'impact', 'quote', 'quote_author', 'image', 'image_caption', 'sort_order', 'status',
+        'impact', 'quote', 'quote_author', 'image', 'image_caption', 'note', 'cta_label', 'sort_order', 'status',
     ];
 
     public function scopeOfType(Builder $query, string $type): void

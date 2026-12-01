@@ -2,25 +2,17 @@
 
 namespace Database\Seeders;
 
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Seed the application's database.
+     * Run on every deployment: php artisan migrate --force --seed
+     * Adds only what is missing; never changes or restores content managed in the admin.
      */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
-
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
-
         $this->call(MaintenanceRoutesSeeder::class);
-        $this->call(FocusAreaSeeder::class);
-        $this->call(CoreValueSeeder::class);
+        $this->call(ContentSeeder::class);
     }
 }

@@ -1,4 +1,5 @@
 <div class="col-12">
+    @livewire('admin.screen-texts', ['screen' => 'chat'], key('texts'))
     <style>
         .admin-chat-ui {
             --ac-border: #e8edf3;
@@ -6,8 +7,8 @@
             --ac-muted: #7a8799;
             --ac-bg: #f4f7fb;
             --ac-white: #ffffff;
-            --ac-primary: #3b82f6;
-            --ac-primary-dark: #2563eb;
+            --ac-primary: #0891b2;
+            --ac-primary-dark: #0e7490;
             --ac-success: #10b981;
             --ac-danger: #ef4444;
         }
@@ -18,8 +19,8 @@
             --ac-muted: #a4b3c8;
             --ac-bg: #0b1220;
             --ac-white: #0f1522;
-            --ac-primary: #3b82f6;
-            --ac-primary-dark: #2563eb;
+            --ac-primary: #0891b2;
+            --ac-primary-dark: #0e7490;
             --ac-success: #22c55e;
             --ac-danger: #ef4444;
         }
@@ -66,8 +67,8 @@
             align-items: center;
             gap: 8px;
             align-self: center;
-            background: rgba(59, 130, 246, .16);
-            color: #8cb8ff;
+            background: rgba(8, 145, 178, .16);
+            color: #0e7490;
             border-radius: 999px;
             padding: 7px 12px;
             font-size: 13px;
@@ -132,11 +133,11 @@
         }
 
         .admin-chat-ui .ac-session-item:hover {
-            background: rgba(59, 130, 246, .08);
+            background: rgba(8, 145, 178, .08);
         }
 
         .admin-chat-ui .ac-session-item.is-active {
-            background: rgba(59, 130, 246, .14);
+            background: rgba(8, 145, 178, .14);
         }
 
         .admin-chat-ui .ac-session-row {
@@ -154,8 +155,8 @@
             justify-content: center;
             font-weight: 700;
             font-size: 13px;
-            color: #9dc2ff;
-            background: rgba(59, 130, 246, .16);
+            color: #0e7490;
+            background: rgba(8, 145, 178, .16);
             flex-shrink: 0;
         }
 
@@ -418,9 +419,9 @@
         }
 
         .admin-chat-ui .ac-link-btn {
-            background: linear-gradient(135deg, #03a4fc 0%, #0f86e8 100%);
+            background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
             color: #fff;
-            box-shadow: 0 16px 32px rgba(3, 164, 252, .22);
+            box-shadow: 0 16px 32px rgba(8, 145, 178, .22);
         }
 
         .admin-chat-ui .ac-link-btn:hover {
@@ -429,9 +430,9 @@
         }
 
         .admin-chat-ui .ac-link-btn-alt {
-            background: rgba(3, 164, 252, .09);
+            background: rgba(8, 145, 178, .09);
             color: var(--ac-primary-dark);
-            border: 1px solid rgba(3, 164, 252, .2);
+            border: 1px solid rgba(8, 145, 178, .2);
         }
 
         .admin-chat-ui .ac-link-btn-alt:hover {

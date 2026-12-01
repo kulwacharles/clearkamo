@@ -3,29 +3,32 @@
 <head>
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
-      <title>{{ $title ?? 'ClearKamo' }}</title>
-    <meta name="author" content="ClearKamo">
-    <meta name="description" content="{{ $description ?? 'ClearKamo' }}">
-    <meta name="keywords" content="{{ $keywords ?? 'clearkamo, project clear' }}">
+      <title>{{ ($title ?? '') ?: \App\Models\SiteContent::text('site_name') }}</title>
+    <meta name="author" content="@txt('site_name')">
+    <meta name="description" content="{{ ($description ?? '') ?: \App\Models\SiteContent::text('seo_description') }}">
+    <meta name="keywords" content="{{ ($keywords ?? '') ?: \App\Models\SiteContent::text('site_keywords') }}">
         
     @php
         // One share preview for every page: the ClearKamo road icon.
-        $shareTitle = trim(strip_tags((string) ($title ?? ''))) ?: 'ClearKamo';
+        $shareTitle = trim(strip_tags((string) ($title ?? ''))) ?: \App\Models\SiteContent::text('site_name');
         $shareText = \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/u', ' ', strip_tags((string) ($description ?? '')))), 200) ?: $shareTitle;
         $asset = fn (string $path) => asset($path).'?v='.substr((string) @md5_file(public_path($path)), 0, 8);
-        $shareImage = $asset('assets/img/og-image.png');
+        $ownShareImage = \App\Support\Photo::url(\App\Models\SiteContent::text('share_image'), 0);
+        $shareImage = $ownShareImage ?? $asset('assets/img/og-image.png');
     @endphp
     <link rel="canonical" href="{{ url()->current() }}">
-    <meta property="og:site_name" content="CLEARKAMO">
+    <meta property="og:site_name" content="@txt('site_name')">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ $shareTitle }}">
     <meta property="og:description" content="{{ $shareText }}">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:image" content="{{ $shareImage }}">
+    @unless($ownShareImage)
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="ClearKamo road icon">
+    @endunless
+    <meta property="og:image:alt" content="@txt('share_alt')">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $shareTitle }}">
     <meta name="twitter:description" content="{{ $shareText }}">
@@ -33,10 +36,15 @@
 
     <meta name="robots" content="INDEX,FOLLOW">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    @if($ownIcon = \App\Support\Photo::url(\App\Models\SiteContent::text('site_icon'), 0))
+    <link rel="icon" href="{{ $ownIcon }}">
+    <link rel="apple-touch-icon" href="{{ $ownIcon }}">
+    @else
     <link rel="icon" href="{{ $asset('favicon.ico') }}" sizes="48x48">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ $asset('assets/img/favicons/favicon-32x32.png') }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ $asset('assets/img/favicons/favicon-16x16.png') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ $asset('assets/img/favicons/apple-touch-icon.png') }}">
+    @endif
     <link rel="manifest" href="{{ $asset('assets/img/favicons/site.webmanifest') }}">
     <meta name="theme-color" content="#020618">
     <link rel="preconnect" href="https://fonts.googleapis.com/">

@@ -1,123 +1,36 @@
-<div  class="col-lg-12">
+<div class="col-12">
+    <div class="adm-card adm-list-card mb-4">
+        <div class="adm-card-head"><h3>Contact details</h3><button type="button" class="btn btn-primary" wire:click="openDialog"><x-admin-icon name="pencil" size="14" /> Edit</button></div>
+        <dl class="adm-dl">
+            <div><dt>Phone</dt><dd>{{ $phone ?: '—' }}</dd></div>
+            <div><dt>Email</dt><dd>{{ $email ?: '—' }}</dd></div>
+            <div class="is-wide"><dt>Physical address</dt><dd>{{ trim((string) $physicalAddress) ?: '—' }}</dd></div>
+            <div><dt>Extra line</dt><dd>{{ $extraInfo ?: '—' }}</dd></div>
+            <div><dt>Map</dt><dd>{{ $map ? 'Google Maps map added' : '—' }}</dd></div>
+            <div><dt>Facebook</dt><dd>{{ $facebook ?: '—' }}</dd></div>
+            <div><dt>X (Twitter)</dt><dd>{{ $twitter ?: '—' }}</dd></div>
+            <div><dt>LinkedIn</dt><dd>{{ $linkedin ?: '—' }}</dd></div>
+            <div><dt>Instagram</dt><dd>{{ $instagram ?: '—' }}</dd></div>
+            <div><dt>YouTube</dt><dd>{{ $youtube ?: '—' }}</dd></div>
+        </dl>
+    </div>
 
-        <div class="white_card card_height_100 mb_30" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Contact Us</h5>
-                  
-                </div>
+    @livewire('admin.screen-texts', ['screen' => 'contacts'], key('texts'))
 
-                <form wire:submit.prevent="update" enctype="multipart/form-data">
-                    <div class="modal-body">
-                        @if (session()->has('message'))
-                            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                                {{ session('message') }}
-                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                            </div>
-                        @endif
-
-                        <input type="hidden" wire:model="blogId">
-                        <div class="row mb-3">
-                            <div class="col-md-6">
-                                <label>Phone</label>
-                                <input type="text" class="form-control" wire:model="phone">
-                                @error('phone') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div>
-                            <div class="col-md-6">
-                                <label>map</label>
-                                <input type="text" class="form-control" wire:model="map">
-                                @error('map') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div>
-                        </div>
-                        <div class="row mb-3">
-                            <div class="col-md-6">
-                                <label>email</label>
-                                <input type="email" class="form-control" wire:model="email">
-                                @error('email') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div>
-                            <div class="col-md-6">
-                                <label>Linkedin</label>
-                                <input type="text" class="form-control" wire:model="linkedin">
-                                @error('linkedin') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div>
-                            
-                        </div>
-                          <div class="row mb-3">
-                            <div class="col-md-6">
-                                <label>Facebook</label>
-                                <input type="text" class="form-control" wire:model="facebook">
-                                @error('facebook') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div>
-                            <div class="col-md-6">
-                                <label>Instagram</label>
-                                <input type="url" class="form-control" wire:model="instagram">
-                                @error('instagram') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div>
-                            
-                        </div>
-                       
-                        <div class="row mb-3">
-                            <div class="col-md-6">
-                                <label>Youtube</label>
-                                <input type="text" class="form-control" wire:model="youtube">
-                                @error('youtube') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div>
-                            <div class="col-md-6">
-                                <label>Twitter/X</label>
-                                <input type="text" class="form-control" wire:model="twitter">
-                                @error('twitter') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div>
-                            
-                        </div>
-                        <div class="mb-3 row">
-                            <div class="col-md-6">
-                                <label>Physical Address</label>
-                                <input type="text" class="form-control" wire:model="physicalAddress">
-                                @error('physicalAddress') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div>
-                            <div class="col-md-6">
-                                 <label>Extra Info</label>
-                                <input type="text" class="form-control" wire:model="extraInfo">
-                                @error('extraInfo') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div>
-                               
-                        </div>
-
-
-                        {{-- <div class="mb-3">
-                            <label>Current Image</label>
-                            @if($currentImage)
-                                <div class="text-center mb-2">
-                                    <img src="{{ asset('storage/'.$currentImage) }}" alt="Current Image" class="blog-image-preview img-fluid rounded" style="max-height: 200px;">
-                                </div>
-                            @else
-                                <p class="text-muted">No image uploaded</p>
-                            @endif
-                            
-                            <label>Change Image (Optional)</label>
-                            <input type="file" class="form-control" wire:model="image">
-                            @error('image') <span class="text-danger">{{ $message }}</span> @enderror
-                            
-                            @if($image)
-                                <div class="mt-2">
-                                    <p>New Image Preview:</p>
-                                    <img src="{{ $image->temporaryUrl() }}" class="blog-image-preview">
-                                </div>
-                            @endif
-                        </div> --}}
-                    </div>
-
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" wire:click="resetAll">Cancel</button>
-                        <button type="submit" class="btn btn-primary" wire:loading.attr="disabled">
-                            <span wire:loading.remove>Update</span>
-                            <span wire:loading>Updating...</span>
-                        </button>
-                    </div>
-                </form>
+    @if($open)
+        <x-admin-dialog title="Contact details" description="Fields marked * are required." submit="update" size="lg" wire:key="dialog">
+            <div class="row">
+            <div class="col-md-6 adm-field"><label class="form-label" for="i-phone">Phone *</label><input class="form-control" type="text" id="i-phone" wire:model="phone">@error('phone')<small class="text-danger">{{ $message }}</small>@enderror</div>
+            <div class="col-md-6 adm-field"><label class="form-label" for="i-email">Email *</label><input class="form-control" type="email" id="i-email" wire:model="email">@error('email')<small class="text-danger">{{ $message }}</small>@enderror</div>
+            <div class="col-md-6 adm-field"><label class="form-label" for="i-physicalAddress">Physical address *</label><input class="form-control" type="text" id="i-physicalAddress" wire:model="physicalAddress">@error('physicalAddress')<small class="text-danger">{{ $message }}</small>@enderror</div>
+            <div class="col-md-6 adm-field"><label class="form-label" for="i-extraInfo">Extra line under the address</label><input class="form-control" type="text" id="i-extraInfo" wire:model="extraInfo">@error('extraInfo')<small class="text-danger">{{ $message }}</small>@enderror</div>
+            <div class="col-md-6 adm-field"><label class="form-label" for="i-map">Map (Google Maps “Embed a map” code or link)</label><input class="form-control" type="text" id="i-map" wire:model="map">@error('map')<small class="text-danger">{{ $message }}</small>@enderror</div>
+            <div class="col-md-6 adm-field"><label class="form-label" for="i-facebook">Facebook</label><input class="form-control" type="url" id="i-facebook" wire:model="facebook">@error('facebook')<small class="text-danger">{{ $message }}</small>@enderror</div>
+            <div class="col-md-6 adm-field"><label class="form-label" for="i-twitter">X (Twitter)</label><input class="form-control" type="url" id="i-twitter" wire:model="twitter">@error('twitter')<small class="text-danger">{{ $message }}</small>@enderror</div>
+            <div class="col-md-6 adm-field"><label class="form-label" for="i-linkedin">LinkedIn</label><input class="form-control" type="url" id="i-linkedin" wire:model="linkedin">@error('linkedin')<small class="text-danger">{{ $message }}</small>@enderror</div>
+            <div class="col-md-6 adm-field"><label class="form-label" for="i-instagram">Instagram</label><input class="form-control" type="url" id="i-instagram" wire:model="instagram">@error('instagram')<small class="text-danger">{{ $message }}</small>@enderror</div>
+            <div class="col-md-6 adm-field"><label class="form-label" for="i-youtube">YouTube</label><input class="form-control" type="url" id="i-youtube" wire:model="youtube">@error('youtube')<small class="text-danger">{{ $message }}</small>@enderror</div>
             </div>
-        </div>
-    
-
-
+        </x-admin-dialog>
+    @endif
 </div>

@@ -1,27 +1,12 @@
 <div>
-       <div class="breadcumb-wrapper" data-bg-src="{{asset('assets/img/bg/breadcumb-bg.jpg')}}">
-            <div class="breadcumb-shape1"><img src="{{asset('assets/img/shape/breadcrumb-shape1.svg')}}" alt="" aria-hidden="true">
-            </div>
-            <div class="breadcumb-shape2">
-                <img src="{{asset('assets/img/shape/breadcrumb-shape2.svg')}}" alt="" aria-hidden="true">
-            </div>
-            <div class="container">
-                <div class="breadcumb-content">
-                    <h1 class="breadcumb-title">Service Details</h1>
-                    <ul class="breadcumb-menu">
-                        <li><a wire:navigate href="/">Home</a></li>
-                        <li>Service Details</li>
-                    </ul>
-                </div>
-            </div>
-       </div>
+    <x-page-banner :title="\App\Models\SiteContent::text('service_crumb')" :crumb="\App\Models\SiteContent::text('service_crumb')" />
     <section class="th-blog-wrapper blog-details space-top space-extra2-bottom">
         <div class="container">
             <div class="row gx-10">
                 <div class="col-xxl-8 col-md-8 col-lg-8">
                     <div class="th-blog blog-single">
                         <div class="blog-img">
-                            <img src="{{ asset('storage/'.$service->image) }}" alt="Blog Image">
+                            <img src="{{ asset('storage/'.$service->image) }}" alt="">
                         </div>
                         <div class="blog-content">
                             {{-- <div class="blog-meta">
@@ -51,7 +36,7 @@
                     <aside class="sidebar-area">
 
                         <div class="widget">
-                            <h3 class="widget_title">Other Services</h3>
+                            <h3 class="widget_title">@txt('service_others')</h3>
                             <div class="recent-post-wrap">
                                 @foreach($otherServices as $otherService)
                                 <div class="recent-post">
@@ -61,12 +46,6 @@
                                         </a>
                                     </div>
                                     <div class="media-body">
-                                        <div class="recent-post-meta">
-                                            <a href="/service/details/{{ $otherService->slug }}">
-                                                <i class="fa-light fa-calendar-days"></i>
-                                                {{ $otherService->updated_at->format('d F, Y') }}
-                                            </a>
-                                        </div>
                                         <h4 class="post-title">
                                             <a class="text-inherit" wire:navigate href="/service/details/{{ $otherService->slug }}">
                                                 {{ $otherService->title }}

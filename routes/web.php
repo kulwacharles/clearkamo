@@ -4,15 +4,12 @@ use App\Livewire\Auth\ForgotPassword;
 use App\Livewire\Auth\Register;
 use App\Livewire\Auth\ResetPassword;
 use Illuminate\Support\Facades\Route;
-use App\Livewire\Slider\Sliders;
 use App\Livewire\About\Abouts;
 use App\Livewire\Frontend\Home;
 use App\Livewire\Frontend\AboutUs;
 use App\Livewire\Frontend\ContactUs;
 use App\Livewire\Frontend\BlogList;
 use App\Livewire\Frontend\Publications;
-use App\Livewire\Blog\BackendBlog;
-use App\Livewire\Client\ClientBackend;
 use App\Livewire\Contact\BackendContacts;
 use App\Livewire\Frontend\BlogDetails;
 use App\Livewire\Frontend\ProjectDetails;
@@ -25,23 +22,13 @@ use App\Livewire\Frontend\Vacancies;
 use App\Livewire\Frontend\VacancyDetails;
 use App\Livewire\Frontend\SearchResults;
 use App\Livewire\Frontend\BusinessInquiry as FrontendBusinessInquiry;
-use App\Livewire\Publication\BackendPublications;
-use App\Livewire\Project\BackendProject;
-use App\Livewire\Service\BackendService;
 use App\Livewire\Admin\BusinessInquiries as AdminBusinessInquiries;
-use App\Livewire\Team\BackendTeam;
-use App\Livewire\Testimony\TestimonyBackend;
-use App\Livewire\Vacancy\VacancyBackend;
 use App\Livewire\AdminChat;
 use App\Livewire\Admin\Dashboard as AdminDashboard;
 use App\Livewire\Admin\MaintenanceMode as AdminMaintenanceMode;
-use App\Livewire\Admin\HomeContent;
-use App\Livewire\Admin\HomeItems;
+use App\Livewire\Admin\ScreenTexts;
+use App\Livewire\Admin\ContentItems;
 use App\Livewire\Admin\ChangePassword as AdminChangePassword;
-use App\Livewire\FocusArea\BackendFocusArea;
-use App\Livewire\CoreValue\BackendCoreValue;
-use App\Livewire\Gallery\BackendGallery;
-use App\Livewire\CeoMessage\BackendCeoMessage;
 use App\Livewire\WhoWeAre\BackendWhoWeAre;
 use App\Models\Blog;
 use App\Models\ChatMessage;
@@ -59,27 +46,19 @@ Route::middleware('guest')->group(function () {
 });
 Route::middleware(['auth'])->prefix('/admin')->group(function () {
     Route::get('dashboard', AdminDashboard::class)->name('admin.dashboard');
-    Route::get('sliders',Sliders::class)->name('sliders');
     Route::get('about-us',Abouts::class)->name('admin.about');
     Route::get('who-we-are', BackendWhoWeAre::class)->name('admin.who-we-are');
-    Route::get('blog-posts',BackendBlog::class)->name('admin.blogs');
-    Route::get('publications',BackendPublications::class)->name('admin.publications');
-    Route::get('projects',BackendProject::class)->name('admin.projects');
-    Route::get('services',BackendService::class)->name('admin.services');
-    Route::get('vacancies',VacancyBackend::class)->name('admin.vacancies');
-    Route::get('team',BackendTeam::class)->name('admin.team');
-    Route::get('testimony',TestimonyBackend::class)->name('admin.testimony');
-    Route::get('client',ClientBackend::class)->name('admin.client');
     Route::get('contacts',BackendContacts::class)->name('admin.contacts');
     Route::get('business-inquiries', AdminBusinessInquiries::class)->name('admin.business-inquiries');
     Route::get('maintenance', AdminMaintenanceMode::class)->name('admin.maintenance');
     Route::get('change-password', AdminChangePassword::class)->name('admin.change-password');
-    Route::get('focus-areas', BackendFocusArea::class)->name('admin.focus-areas');
-    Route::get('core-values', BackendCoreValue::class)->name('admin.core-values');
-    Route::get('home-content', HomeContent::class)->name('admin.home-content');
-    Route::get('home-items/{type}', HomeItems::class)->whereIn('type', ['project', 'offering', 'principle'])->name('admin.home-items');
-    Route::get('gallery', BackendGallery::class)->name('admin.gallery');
-    Route::get('ceo-message', BackendCeoMessage::class)->name('admin.ceo-message');
+    Route::get('settings', ScreenTexts::class)->name('admin.settings');
+    Route::get('content/{type}', ContentItems::class)->name('admin.content');
+
+    // Addresses used before the admin was reorganised.
+    foreach (['projects' => 'projects', 'services' => 'services', 'blog-posts' => 'blogs', 'vacancies' => 'vacancies', 'team' => 'team', 'focus-areas' => 'focus-areas', 'core-values' => 'core-values', 'gallery' => 'gallery', 'ceo-message' => 'ceo-message', 'sliders' => 'slider', 'publications' => 'publication', 'testimony' => 'testimony', 'client' => 'client'] as $old => $type) {
+        Route::redirect($old, '/admin/content/'.$type);
+    }
     Route::get('chat/realtime', function () {
         $latestUserMessage = ChatMessage::where('sender_type', 'user')
             ->latest('id')

@@ -10,6 +10,16 @@ class BusinessInquiries extends Component
     public ?int $selectedId = null;
     public ?BusinessInquiry $selectedInquiry = null;
 
+    public function boot(): void
+    {
+        abort_unless(auth()->check(), 401);
+    }
+
+    public function cancel(): void
+    {
+        $this->reset('selectedId', 'selectedInquiry');
+    }
+
     public function viewInquiry(int $id): void
     {
         $this->selectedId = $id;
@@ -25,6 +35,8 @@ class BusinessInquiries extends Component
 
         $inquiry->status = 'reviewed';
         $inquiry->save();
+        $this->cancel();
+        $this->dispatch('toast', message: 'Marked as reviewed.');
     }
 
     public function render()

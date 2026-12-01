@@ -4,15 +4,15 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-/** Text managed in Admin → Home Page Content, with defaults from config/clearkamo.php. */
+/** Texts managed in the admin menu screens, with defaults from config/clearkamo.php. */
 class SiteContent extends Model
 {
     protected $fillable = ['key', 'value'];
 
-    /** @return array<string, array{0: string, 1: string, 2: string}> */
+    /** @return array<string, array{0: string, 1: string, 2: string, 3?: bool}> */
     public static function fields(): array
     {
-        return array_merge(...array_values(config('clearkamo.content')));
+        return array_merge(...array_map(fn (array $groups) => array_merge(...array_values($groups)), array_values(config('clearkamo.content'))));
     }
 
     public static function values(): array
@@ -26,14 +26,23 @@ class SiteContent extends Model
         return app('site-content.values');
     }
 
-    public static function text(string $key): string
+    /** @param array<string, string|int> $replace values for words such as :count */
+    public static function text(string $key, array $replace = []): string
     {
-        return static::values()[$key] ?? '';
+        $text = static::values()[$key] ?? '';
+
+        return $replace ? strtr($text, array_combine(array_map(fn ($word) => ':'.$word, array_keys($replace)), array_map('strval', $replace))) : $text;
     }
 
     public static function lines(string $key): array
     {
         return array_values(array_filter(array_map('trim', preg_split('/\R/', static::text($key)))));
+    }
+
+    /** Choices for an admin select, keeping values already in use that were later taken off the list. */
+    public static function choices(string $key, ?string ...$inUse): array
+    {
+        return array_values(array_unique([...static::lines($key), ...array_filter($inUse, 'filled')]));
     }
 
     /** Lines written as "Name | Value". */
@@ -45,6 +54,11 @@ class SiteContent extends Model
     public static function enabled(string $key): bool
     {
         return static::text($key) === '1';
+    }
+
+    public static function number(string $key): int
+    {
+        return max(1, (int) static::text($key));
     }
 
     public static function put(array $values): void
