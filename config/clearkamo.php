@@ -281,9 +281,9 @@ return [
         'blogs' => [
             'Home page section' => [
                 'show_news' => ['Show the news section', 'bool', '1'],
-                'news_mode' => ['What the section shows', 'select', 'social', true, ['social' => 'Links to our social media pages (set in Contact us)', 'posts' => 'Latest posts from News & Updates']],
+                'news_mode' => ['What the section shows', 'select', 'social', true, ['social' => 'Social media icons (set in Contact → Social Media)', 'posts' => 'Latest posts from News & Updates']],
                 'news_title' => ['News heading', 'text', 'News & Updates'],
-                'news_social_text' => ['Text above the social media links', 'text', 'Follow our latest news and updates on social media.'],
+                'news_social_text' => ['Text beside the social media icons', 'text', 'Follow our latest news and updates on social media.'],
                 'news_all' => ['News link', 'text', 'View all', true],
                 'news_count' => ['Home news posts', 'number', '3', true],
                 'news_words' => ['Words shown of each home news post', 'number', '24', true],
@@ -362,6 +362,32 @@ return [
                 'testimonials_play' => ['Moving line: play button', 'text', 'Play quotes', true],
             ],
         ],
+        'social-media' => [
+            'Social media pages' => [
+                'social_facebook_url' => ['Facebook link', 'text', ''],
+                'social_facebook_show' => ['Show Facebook on the website', 'bool', '0'],
+                'social_instagram_url' => ['Instagram link', 'text', ''],
+                'social_instagram_show' => ['Show Instagram on the website', 'bool', '0'],
+                'social_linkedin_url' => ['LinkedIn link', 'text', ''],
+                'social_linkedin_show' => ['Show LinkedIn on the website', 'bool', '0'],
+                'social_x_url' => ['X (Twitter) link', 'text', ''],
+                'social_x_show' => ['Show X (Twitter) on the website', 'bool', '0'],
+                'social_youtube_url' => ['YouTube link', 'text', ''],
+                'social_youtube_show' => ['Show YouTube on the website', 'bool', '0'],
+                'social_tiktok_url' => ['TikTok link', 'text', ''],
+                'social_tiktok_show' => ['Show TikTok on the website', 'bool', '0'],
+                'social_whatsapp_url' => ['WhatsApp link', 'text', ''],
+                'social_whatsapp_show' => ['Show WhatsApp on the website', 'bool', '0'],
+                'social_threads_url' => ['Threads link', 'text', ''],
+                'social_threads_show' => ['Show Threads on the website', 'bool', '0'],
+                'social_telegram_url' => ['Telegram link', 'text', ''],
+                'social_telegram_show' => ['Show Telegram on the website', 'bool', '0'],
+                'social_pinterest_url' => ['Pinterest link', 'text', ''],
+                'social_pinterest_show' => ['Show Pinterest on the website', 'bool', '0'],
+                'social_snapchat_url' => ['Snapchat link', 'text', ''],
+                'social_snapchat_show' => ['Show Snapchat on the website', 'bool', '0'],
+            ],
+        ],
         'contacts' => [
             'Contact section' => [
                 'contacts_number' => ['Contacts section number', 'text', ''],
@@ -379,11 +405,6 @@ return [
                 'map_title' => ['Map heading', 'text', 'Find us'],
             ],
             'Social link names' => [
-                'social_facebook' => ['Social link name: Facebook', 'text', 'Facebook', true],
-                'social_twitter' => ['Social link name: X (Twitter)', 'text', 'X (Twitter)', true],
-                'social_linkedin' => ['Social link name: LinkedIn', 'text', 'LinkedIn', true],
-                'social_instagram' => ['Social link name: Instagram', 'text', 'Instagram', true],
-                'social_youtube' => ['Social link name: YouTube', 'text', 'YouTube', true],
             ],
         ],
         'business-inquiries' => [

@@ -108,6 +108,7 @@ class AdminContent
     public const ABOUT = [
         'Dashboard' => 'Visits and searches on the website.',
         'Users' => 'People who can sign in to this admin, their roles and passwords.',
+        'Social Media' => 'Links to your social media pages. Switched-on pages show as icons on the website.',
         'Roles & Permissions' => 'Roles decide which admin screens a user can open and change.',
         'Hero Photos (Sliders)' => 'Photos and headline at the top of the home page.',
         'Clients' => 'Partner logos and names.',
@@ -152,7 +153,7 @@ class AdminContent
                 'About Us' => [route('admin.about'), 'users', 'admin.about'], 'Core Values' => $list('core-values', 'heart'), 'Focus Areas' => $list('focus-areas', 'target'), 'CEO Message' => $list('ceo-message', 'message-square-quote'), 'Team' => $list('team', 'user-round'),
                 'Services' => $list('services', 'wrench'), 'Projects' => $list('projects', 'folder-kanban'), 'Publications' => $list('publication', 'book-open'), 'News & Updates' => $list('blogs', 'newspaper'), 'Vacancies' => $list('vacancies', 'badge-check'),
             ],
-            'Contact' => ['Contact us' => $page('contacts', 'phone'), 'Business Inquiries' => $page('business-inquiries', 'inbox'), 'Live Chat' => $page('chat', 'messages-square')],
+            'Contact' => ['Contact us' => $page('contacts', 'phone'), 'Social Media' => $page('social-media', 'share-2'), 'Business Inquiries' => $page('business-inquiries', 'inbox'), 'Live Chat' => $page('chat', 'messages-square')],
             'Users & access' => ['Users' => $page('users', 'user-cog'), 'Roles & Permissions' => $page('roles', 'shield-check')],
             'System' => ['Related Links' => $list('related-links', 'link'), 'General Settings' => $page('settings', 'settings'), 'Maintenance' => $page('maintenance', 'construction')],
         ];

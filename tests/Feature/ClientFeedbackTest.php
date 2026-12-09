@@ -39,14 +39,38 @@ class ClientFeedbackTest extends TestCase
         $this->get('/')->assertSeeInOrder($years->take(3)->map(fn ($t) => e($t))->all(), false);
     }
 
-    public function test_news_section_links_to_social_media_or_shows_posts(): void
+    public function test_news_section_shows_social_media_icons_or_posts(): void
     {
-        $contact = Contact::first();
-        $contact->forceFill(['linkedin' => 'https://www.linkedin.com/company/example-ck'])->save();
-        $this->get('/')->assertSee('href="https://www.linkedin.com/company/example-ck"', false)->assertSee(SiteContent::text('news_social_text'));
+        SiteContent::put(['social_tiktok_url' => 'https://www.tiktok.com/@example-ck', 'social_tiktok_show' => '1', 'social_pinterest_url' => 'https://www.pinterest.com/example-ck', 'social_pinterest_show' => '0']);
+        $page = $this->get('/')->assertSee('href="https://www.tiktok.com/@example-ck"', false)->assertSee('aria-label="TikTok', false)
+            ->assertDontSee('https://www.pinterest.com/example-ck', false)->assertSee(SiteContent::text('news_social_text'));
+        $this->assertSame(2, substr_count($page->getContent(), 'href="https://www.tiktok.com/@example-ck"'), 'Icons show in the news section and in the footer.');
 
         SiteContent::put(['news_mode' => 'posts']);
         $this->get('/')->assertSee(route('news-and-update'), false);
+    }
+
+    public function test_admin_adds_a_link_and_switches_each_platform_on_or_off(): void
+    {
+        $this->actingAs((new User)->forceFill(['id' => 999999, 'name' => 'Admin', 'email' => 'admin@example.org'])->setRelation('role', Role::administrator()));
+        $this->get(route('admin.social-media'))->assertOk()->assertSee('TikTok')->assertSee('Threads')->assertSee('WhatsApp')->assertSee('Snapchat');
+
+        $screen = Livewire::test(\App\Livewire\Admin\SocialMedia::class)->call('edit', 'threads')
+            ->set('url', 'javascript:alert(1)')->call('save')->assertHasErrors('url')
+            ->set('url', '')->set('show', true)->call('save')->assertHasErrors('url')
+            ->set('url', 'https://www.threads.net/@example-ck')->set('show', true)->call('save')->assertHasNoErrors();
+        $this->assertArrayHasKey('threads', \App\Support\Social::links());
+
+        $screen->call('toggle', 'threads');
+        $this->assertArrayNotHasKey('threads', \App\Support\Social::links());
+        $this->get('/')->assertDontSee('threads.net/@example-ck', false);
+
+        $screen->call('toggle', 'threads');
+        $this->get('/')->assertSee('href="https://www.threads.net/@example-ck"', false);
+
+        // A role without the screen cannot open it.
+        $this->actingAs(User::factory()->create(['role_id' => Role::create(['name' => 'Only news '.uniqid(), 'permissions' => ['content.blogs']])->id]));
+        $this->get(route('admin.social-media'))->assertForbidden();
     }
 
     public function test_quotes_move_in_one_line_without_photos(): void

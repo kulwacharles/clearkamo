@@ -167,6 +167,12 @@ class HomePageAdminTest extends TestCase
         foreach (config('clearkamo.content') as $screen => $groups) {
             $url = $this->screenUrl($screen);
             $this->assertStringContainsString('href="'.(str_contains($menu, 'href="'.$url.'"') ? $url : parse_url($url, PHP_URL_PATH)).'"', $menu, "$screen is not in the menu");
+            if ($screen === 'social-media') {
+                // Its own screen: one row per platform instead of text groups.
+                $this->get($url)->assertOk()->assertSee('Snapchat');
+
+                continue;
+            }
             $page = $this->get($url)->assertOk();
             foreach ($groups as $group => $fields) {
                 $page->assertSee($group);

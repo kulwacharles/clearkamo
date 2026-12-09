@@ -3,7 +3,7 @@
     $email = $contact?->email;
     $text = fn (string $key) => \App\Models\SiteContent::text($key);
     $logoUrl = \App\Support\Photo::url($logo);
-    $socials = array_filter([$text('social_facebook') => $contact?->facebook, $text('social_twitter') => $contact?->twitter, $text('social_linkedin') => $contact?->linkedin, $text('social_instagram') => $contact?->instagram, $text('social_youtube') => $contact?->youtube]);
+    $socials = \App\Support\Social::links();
     $policyFile = fn (int $number) => ($key = ['policy_file_1', 'policy_file_2', 'policy_file_3'][$number - 1] ?? null) ? \App\Models\SiteContent::text($key) : '';
 @endphp
 <footer class="ckm ckm-footer">
@@ -45,7 +45,7 @@
                 <h2>{{ $text('office_title') }}</h2>
                 <p class="ckm-footer-contact">{{ $text('footer_office') }}@if($email)<br><a href="mailto:{{ $email }}">{{ $email }}</a>@endif @if($phone)<br><a href="tel:{{ $phone }}">{{ $phone }}</a>@endif</p>
                 <a href="{{ route('business-inquiry') }}" class="ckm-btn ckm-btn-block ckm-btn-sm" x-data x-on:click.prevent="$dispatch('open-call')">{{ $text('cta_label') }}</a>
-                @if($socials)<p class="ckm-socials">@foreach($socials as $name => $url)<a href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ $name }}</a>@endforeach</p>@endif
+                @if($socials)@include('livewire.frontend.partials.social-icons', ['links' => $socials, 'class' => ''])@endif
             </div>
         </div>
         @include('livewire.frontend.partials.edit-section', ['section' => 'footer'])

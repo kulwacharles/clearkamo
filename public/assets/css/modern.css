@@ -451,3 +451,15 @@ body.ckm-body { background: var(--ck-950); color: var(--ck-300); font-family: va
 .ckm .ckm-team img { aspect-ratio: 4 / 5; filter: grayscale(1) contrast(1.05); border-radius: 10px; background: var(--ck-800); }
 .ckm .ckm-team h3 { font-size: 16px; }
 @media (max-width: 575px) { .ckm .ckm-team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+
+/* Social media icons */
+.ckm-social-icons { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ckm .ckm-social-icons li { list-style: none; margin: 0; }
+.ckm-social-icons a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--ck-800); border-radius: 50%; background: rgba(255, 255, 255, .04); color: var(--ck-200); transition: color .2s, background .2s, border-color .2s, transform .2s; }
+.ckm-social-icons a:hover, .ckm-social-icons a:focus-visible { color: var(--ck-950, #020618); background: var(--ck-cyan); border-color: var(--ck-cyan); transform: translateY(-2px); }
+.ckm-social-icons a:focus-visible { outline: 2px solid var(--ck-cyan); outline-offset: 3px; }
+.ckm-social-icons.is-large { gap: 12px; }
+.ckm-social-icons.is-large a { width: 52px; height: 52px; }
+.ckm-footer .ckm-social-icons { margin-top: 16px; }
+.ckm.ckm-footer .ckm-social-icons li a { display: grid; padding: 0; color: var(--ck-200); }
+.ckm.ckm-footer .ckm-social-icons li a:hover, .ckm.ckm-footer .ckm-social-icons li a:focus-visible { color: var(--ck-950, #020618); }

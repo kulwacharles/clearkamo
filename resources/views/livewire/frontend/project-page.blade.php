@@ -71,7 +71,7 @@
                 <h2 class="ckm-label">@txt('project_share')</h2>
                 <p>
                     <a href="https://wa.me/?text={{ rawurlencode($page['title'].' '.$share) }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ rawurlencode($share) }}" target="_blank" rel="noopener noreferrer">{{ \App\Models\SiteContent::text('social_linkedin') }}</a>
+                    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ rawurlencode($share) }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <button type="button" data-copy="@txt('project_copy')" data-done="@txt('project_copied')" x-on:click="navigator.clipboard?.writeText(location.href).then(() => { copied = true; setTimeout(() => copied = false, 2500) })"><x-ck-icon name="link" size="14" /> <span aria-live="polite" x-text="copied ? $root.querySelector('[data-done]').dataset.done : $root.querySelector('[data-copy]').dataset.copy">@txt('project_copy')</span></button>
                 </p>
             </div>

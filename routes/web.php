@@ -31,6 +31,7 @@ use App\Livewire\Admin\ScreenTexts;
 use App\Livewire\Admin\ContentItems;
 use App\Livewire\Admin\Users as AdminUsers;
 use App\Livewire\Admin\Roles as AdminRoles;
+use App\Livewire\Admin\SocialMedia as AdminSocialMedia;
 use App\Livewire\Admin\ChangePassword as AdminChangePassword;
 use App\Livewire\WhoWeAre\BackendWhoWeAre;
 use App\Models\Blog;
@@ -51,6 +52,7 @@ Route::middleware(['auth', 'auth.session', 'admin.access'])->prefix('/admin')->g
     Route::get('dashboard', AdminDashboard::class)->name('admin.dashboard');
     Route::get('users', AdminUsers::class)->name('admin.users');
     Route::get('roles', AdminRoles::class)->name('admin.roles');
+    Route::get('social-media', AdminSocialMedia::class)->name('admin.social-media');
     Route::get('about-us',Abouts::class)->name('admin.about');
     Route::get('who-we-are', BackendWhoWeAre::class)->name('admin.who-we-are');
     Route::get('contacts',BackendContacts::class)->name('admin.contacts');

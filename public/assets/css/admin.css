@@ -206,3 +206,8 @@ html[data-admin-theme="dark"] .adm-notice svg { color: #fcd34d; }
 .adm-perm-group .form-check { margin-bottom: 4px; } .adm-perm-group .form-check-input:disabled ~ .form-check-label { opacity: .55; }
 .adm .adm-linkbtn { padding: 0; border: 0; background: none; color: var(--adm-link); font-size: 13px; font-weight: 600; } .adm .adm-linkbtn:hover { text-decoration: underline; }
 .adm fieldset:disabled .form-check-label { opacity: 1; }
+
+/* Social media screen */
+.adm-social-name { display: inline-flex; align-items: center; gap: 10px; }
+.adm-social-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--adm-soft); color: var(--adm-text); flex: none; }
+.adm-link-cut { word-break: break-all; }

@@ -208,7 +208,7 @@
                     @include('livewire.frontend.partials.edit-section', ['section' => 'news'])
                     <div @class(['ckm-card ckm-card-lg ckm-social', 'ckm-gap' => $testimonials->isNotEmpty()])>
                         <div><h2>{{ $text('news_title') }}</h2>@if($text('news_social_text'))<p class="ckm-sub">{{ $text('news_social_text') }}</p>@endif</div>
-                        <ul>@foreach($socials as $label => $url)<li><a class="ckm-btn ckm-btn-quiet" href="{{ $url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $label }} @txt('aria_newtab')">{{ $label }} <x-ck-icon name="arrow" size="14" /></a></li>@endforeach</ul>
+                        @include('livewire.frontend.partials.social-icons', ['links' => $socials, 'class' => 'is-large'])
                     </div>
                 @elseif($news->isNotEmpty())
                     @include('livewire.frontend.partials.edit-section', ['section' => 'news'])

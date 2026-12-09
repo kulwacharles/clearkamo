@@ -25,11 +25,8 @@ class Home extends Component
         $projects = HomeItem::ofType('project')->published()->get();
         $hasPhoto = fn ($record) => Photo::url($record->image) !== null;
         $contact = Contact::first();
-        // News on the home page can point to the social media pages instead of posts.
-        $socials = SiteContent::enabled('show_news') && SiteContent::text('news_mode') === 'social' ? array_filter([
-            SiteContent::text('social_linkedin') => $contact?->linkedin, SiteContent::text('social_facebook') => $contact?->facebook, SiteContent::text('social_instagram') => $contact?->instagram,
-            SiteContent::text('social_twitter') => $contact?->twitter, SiteContent::text('social_youtube') => $contact?->youtube,
-        ], fn ($url) => preg_match('~^https?://~', (string) $url)) : [];
+        // News on the home page can show the social media icons instead of posts.
+        $socials = SiteContent::enabled('show_news') && SiteContent::text('news_mode') === 'social' ? \App\Support\Social::links() : [];
 
         return view('livewire.frontend.home', [
             'heroPhotos' => Slider::where('status', 'published')->orderBy('sort_order')->orderBy('id')->get()->map(fn ($slide) => Photo::url($slide->image, 1600))->filter()->take(SiteContent::number('hero_count'))->values(),
