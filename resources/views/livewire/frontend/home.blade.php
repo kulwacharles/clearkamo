@@ -17,17 +17,19 @@
         @endif
         <div class="ckm-wrap">
             @include('livewire.frontend.partials.edit-section', ['section' => 'hero'])
-            <p class="ckm-meta">@foreach($lines('hero_phrases') as $phrase)@if($loop->first)<strong>{{ $phrase }}</strong>@else<i>·</i><span>{{ $phrase }}</span>@endif @endforeach</p>
+            @if($lines('hero_phrases'))<p class="ckm-meta">@foreach($lines('hero_phrases') as $phrase)@unless($loop->first)<i>·</i>@endunless<strong>{{ $phrase }}</strong> @endforeach</p>@endif
             <h1>{{ $text('hero_title') }} <span>{{ $text('hero_highlight') }}</span>@txt('hero_end')</h1>
             <p class="ckm-lead">{{ $text('hero_text') }}</p>
             <div class="ckm-actions">
-                <a href="{{ route('business-inquiry') }}" class="ckm-btn ckm-btn-lg" x-on:click.prevent="$dispatch('open-call')">{{ $text('hero_primary') }} <x-ck-icon name="arrow" /></a>
-                <a href="#projects" class="ckm-btn ckm-btn-lg ckm-btn-dark">{{ $text('hero_secondary') }} <x-ck-icon name="chevron" /></a>
+                @if($text('hero_primary'))<a href="{{ route('business-inquiry') }}" class="ckm-btn ckm-btn-lg" x-on:click.prevent="$dispatch('open-call')">{{ $text('hero_primary') }} <x-ck-icon name="arrow" /></a>@endif
+                @if($text('hero_secondary'))<a href="#projects" @class(['ckm-btn ckm-btn-lg', 'ckm-btn-dark' => (bool) $text('hero_primary')])>{{ $text('hero_secondary') }} <x-ck-icon name="chevron" /></a>@endif
             </div>
-            <div class="ckm-partners">
-                <p>{{ $text('partners_title') }}</p>
-                <ul>@foreach($lines('partners') as $partner)<li>{{ $partner }}</li>@endforeach</ul>
-            </div>
+            @if($text('partners_title') || $lines('partners'))
+                <div class="ckm-partners">
+                    @if($text('partners_title'))<p>{{ $text('partners_title') }}</p>@endif
+                    @if($lines('partners'))<ul>@foreach($lines('partners') as $partner)<li>{{ $partner }}</li>@endforeach</ul>@endif
+                </div>
+            @endif
         </div>
         @if($heroPhotos->count() > 1)
             <button type="button" class="ckm-pause" x-on:click="playing = ! playing" x-text="playing ? $el.dataset.pause : $el.dataset.play" data-pause="@txt('hero_pause')" data-play="@txt('hero_play')">@txt('hero_pause')</button>
@@ -35,7 +37,7 @@
     </section>
 
     @if($logos->isNotEmpty())
-        <section class="ckm-logos" aria-labelledby="logos-title">
+        <section @class(['ckm-logos', 'is-names' => $text('logos_style') === 'names']) aria-labelledby="logos-title">
             <div class="ckm-wrap">
                 @include('livewire.frontend.partials.edit-section', ['section' => 'logos'])
             <h2 id="logos-title" class="ckm-label">{{ $text('logos_title') }}</h2>
@@ -57,7 +59,7 @@
 
     <section class="ckm-section" id="who-we-are">
         <div class="ckm-wrap">
-            <header>@include('livewire.frontend.partials.edit-section', ['section' => 'who'])<p class="ckm-eyebrow">@txt('who_number') {{ $text('who_eyebrow') }}</p><h2>{{ $text('who_title') }}</h2></header>
+            <header>@include('livewire.frontend.partials.edit-section', ['section' => 'who'])@include('livewire.frontend.partials.eyebrow', ['number' => 'who_number', 'eyebrow' => 'who_eyebrow'])<h2>{{ $text('who_title') }}</h2></header>
             <div @class(['ckm-who', 'has-photo' => $wideWho || $smallWho])>
                 <div class="ckm-card ckm-card-lg">
                     <p class="ckm-statement">{{ $text('who_text') }}</p>
@@ -88,7 +90,7 @@
 
     <section class="ckm-section ckm-section-alt" id="services">
         <div class="ckm-wrap">
-            <header>@include('livewire.frontend.partials.edit-section', ['section' => 'services'])<p class="ckm-eyebrow">@txt('services_number') {{ $text('services_eyebrow') }}</p><h2>{{ $text('services_title') }}</h2><p class="ckm-mono">{{ $text('services_sub') }}</p></header>
+            <header>@include('livewire.frontend.partials.edit-section', ['section' => 'services'])@include('livewire.frontend.partials.eyebrow', ['number' => 'services_number', 'eyebrow' => 'services_eyebrow'])<h2>{{ $text('services_title') }}</h2><p class="ckm-mono">{{ $text('services_sub') }}</p></header>
             <div class="ckm-card ckm-card-lg">
                 <h3 class="ckm-h3-lg">{{ $text('challenge_title') }}</h3>
                 <p>{{ $text('challenge_text') }}</p>
@@ -98,7 +100,7 @@
                 @foreach($offerings as $offering)
                     <article class="ckm-card">
                         @include('livewire.frontend.partials.card-photo', ['item' => $offering])
-                        <p class="ckm-mono">{{ $offering->tag }}</p><h3>{{ $offering->title }}</h3>@include('livewire.frontend.partials.edit-link', ['url' => route('admin.content', ['type' => 'offering', 'edit' => $offering->id])])<p>{{ $offering->summary }}</p>
+                        @if($offering->tag)<p class="ckm-mono">{{ $offering->tag }}</p>@endif<h3>{{ $offering->title }}</h3>@include('livewire.frontend.partials.edit-link', ['url' => route('admin.content', ['type' => 'offering', 'edit' => $offering->id])])<p>{{ $offering->summary }}</p>
                         @if($offering->bulletLines())
                             <ul class="ckm-checks ckm-rule">@foreach($offering->bulletLines() as $bullet)<li><x-ck-icon name="check" size="15" /><span>{{ $bullet }}</span></li>@endforeach</ul>
                         @endif
@@ -111,7 +113,7 @@
     <section class="ckm-section" id="projects" x-data="{ filter: 'all' }">
         <div class="ckm-wrap">
             <div class="ckm-split">
-                <header>@include('livewire.frontend.partials.edit-section', ['section' => 'projects'])<p class="ckm-eyebrow">@txt('projects_number') {{ $text('projects_eyebrow') }}</p><h2>{{ $text('projects_title') }}</h2><p class="ckm-sub">{{ $text('projects_text') }}</p></header>
+                <header>@include('livewire.frontend.partials.edit-section', ['section' => 'projects'])@include('livewire.frontend.partials.eyebrow', ['number' => 'projects_number', 'eyebrow' => 'projects_eyebrow'])<h2>{{ $text('projects_title') }}</h2><p class="ckm-sub">{{ $text('projects_text') }}</p></header>
                 @if(count($filters) > 1)
                     <div class="ckm-filters" role="group" aria-label="@txt('aria_filter')">
                         <button type="button" x-on:click="filter = 'all'" x-bind:aria-pressed="filter === 'all'" aria-pressed="true">@txt('filter_all') ({{ $projects->count() }})</button>
@@ -125,7 +127,7 @@
                 @foreach($projects as $project)
                     <article class="ckm-card ckm-project" data-category="{{ $project->category }}" x-show="filter === 'all' || filter === $el.dataset.category">
                         @include('livewire.frontend.partials.card-photo', ['item' => $project])
-                        <div class="ckm-project-top"><span class="ckm-mono">{{ $project->tag }}</span><span>{{ $project->client }}</span></div>
+                        @if($project->tag || $project->client)<div class="ckm-project-top">@if($project->tag)<span class="ckm-mono">{{ $project->tag }}</span>@endif<span>{{ $project->client }}</span></div>@endif
                         <h3><a class="ckm-stretch" href="{{ route('project.highlight', $project->slug) }}">{{ $project->title }}</a></h3>@include('livewire.frontend.partials.edit-link', ['url' => route('admin.content', ['type' => 'project', 'edit' => $project->id])])
                         @if($project->metric)<div class="ckm-metric"><strong>{{ $project->metric }}</strong><span>{{ $project->metric_label }}</span></div>@endif
                         <p>{{ $project->summary }}</p>
@@ -158,7 +160,7 @@
     <section class="ckm-section ckm-section-alt" id="resources">
         <div class="ckm-wrap">
             <div class="ckm-split">
-                <header>@include('livewire.frontend.partials.edit-section', ['section' => 'resources'])<p class="ckm-eyebrow">@txt('resources_number') {{ $text('resources_eyebrow') }}</p><h2>{{ $text('resources_title') }}</h2><p class="ckm-sub">{{ $text('resources_text') }}</p></header>
+                <header>@include('livewire.frontend.partials.edit-section', ['section' => 'resources'])@include('livewire.frontend.partials.eyebrow', ['number' => 'resources_number', 'eyebrow' => 'resources_eyebrow'])<h2>{{ $text('resources_title') }}</h2><p class="ckm-sub">{{ $text('resources_text') }}</p></header>
                 <p class="ckm-sub">{{ \App\Models\SiteContent::text('publications_count', ['count' => $publications->count()]) }}</p>
             </div>
             <div class="ckm-grid ckm-grid-3">
@@ -178,22 +180,37 @@
         </div>
     </section>
 
-    @if($testimonials->isNotEmpty() || $news->isNotEmpty())
+    @if($testimonials->isNotEmpty() || $news->isNotEmpty() || $socials)
         <section class="ckm-section" id="testimonials">
             <div class="ckm-wrap">
                 @if($testimonials->isNotEmpty())
                     @include('livewire.frontend.partials.edit-section', ['section' => 'testimonials'])
             <header><h2>{{ $text('testimonials_title') }}</h2></header>
-                    <div @class(['ckm-grid ckm-voices', 'ckm-grid-2' => $testimonials->count() > 1])>
-                        @foreach($testimonials as $testimonial)
-                            <figure class="ckm-card ckm-card-lg ckm-voice">
-                                @if($face = $photo($testimonial->image))<img src="{{ $face }}" alt="" loading="lazy">@endif
-                                <div><blockquote>“{{ $plain($testimonial->description, \App\Models\SiteContent::number('testimonial_words')) }}”</blockquote><figcaption><strong>{{ $testimonial->name }}</strong><br>{{ $testimonial->position }}</figcaption>@include('livewire.frontend.partials.edit-link', ['url' => route('admin.content', ['type' => 'testimony', 'edit' => $testimonial->id])])</div>
-                            </figure>
-                        @endforeach
-                    </div>
+                    @php
+                        $quotes = $testimonials->map(fn ($testimonial) => ['quote' => $plain($testimonial->description, \App\Models\SiteContent::number('testimonial_words')), 'name' => $testimonial->name, 'position' => $testimonial->position, 'face' => \App\Models\SiteContent::enabled('testimonials_photos') ? $photo($testimonial->image) : null, 'edit' => route('admin.content', ['type' => 'testimony', 'edit' => $testimonial->id])]);
+                    @endphp
+                    @if($text('testimonials_layout') === 'slide' && $quotes->count() > 1)
+                        <div class="ckm-marquee ckm-voices-slide" x-data="{ moving: true }" x-bind:class="moving || 'is-paused'" style="--marquee-time: {{ \App\Models\SiteContent::number('testimonials_speed') }}s">
+                            <div class="ckm-marquee-track">
+                                @foreach([false, true] as $copy)
+                                    <ul @if($copy) aria-hidden="true" @endif>@foreach($quotes as $quote)<li>@include('livewire.frontend.partials.voice', ['quote' => $quote, 'copy' => $copy])</li>@endforeach</ul>
+                                @endforeach
+                            </div>
+                            <button type="button" class="ckm-marquee-pause" x-on:click="moving = ! moving" x-text="moving ? $el.dataset.pause : $el.dataset.play" data-pause="@txt('testimonials_pause')" data-play="@txt('testimonials_play')">@txt('testimonials_pause')</button>
+                        </div>
+                    @else
+                        <div @class(['ckm-grid ckm-voices', 'ckm-grid-2' => $quotes->count() > 1])>
+                            @foreach($quotes as $quote)@include('livewire.frontend.partials.voice', ['quote' => $quote, 'copy' => false])@endforeach
+                        </div>
+                    @endif
                 @endif
-                @if($news->isNotEmpty())
+                @if($socials)
+                    @include('livewire.frontend.partials.edit-section', ['section' => 'news'])
+                    <div @class(['ckm-card ckm-card-lg ckm-social', 'ckm-gap' => $testimonials->isNotEmpty()])>
+                        <div><h2>{{ $text('news_title') }}</h2>@if($text('news_social_text'))<p class="ckm-sub">{{ $text('news_social_text') }}</p>@endif</div>
+                        <ul>@foreach($socials as $label => $url)<li><a class="ckm-btn ckm-btn-quiet" href="{{ $url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $label }} @txt('aria_newtab')">{{ $label }} <x-ck-icon name="arrow" size="14" /></a></li>@endforeach</ul>
+                    </div>
+                @elseif($news->isNotEmpty())
                     @include('livewire.frontend.partials.edit-section', ['section' => 'news'])
             <div @class(['ckm-split', 'ckm-gap' => $testimonials->isNotEmpty()])><header><h2>{{ $text('news_title') }}</h2></header><a href="{{ route('news-and-update') }}">@txt('news_all') <x-ck-icon name="arrow" size="14" /></a></div>
                     <div class="ckm-grid ckm-grid-{{ $news->count() === 2 ? 2 : 3 }}">

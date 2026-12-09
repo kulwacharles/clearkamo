@@ -8,7 +8,7 @@
         <span>Website administration</span>
     </a>
     <nav class="adm-nav">
-        @foreach(\App\Support\AdminContent::menu() as $heading => $links)
+        @foreach(\App\Support\Access::menu() as $heading => $links)
             <div class="adm-nav-group">
                 @if($heading)<p>{{ $heading }}</p>@endif
                 <ul>

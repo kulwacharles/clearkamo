@@ -1,4 +1,7 @@
 <div class="col-12">
+    @if(auth()->user()->must_change_password)
+        <div class="adm-notice is-warning mb-4" role="alert"><x-admin-icon name="circle-alert" size="18" /><p><strong>Choose your own password to continue.</strong> An administrator set your current password. Change it before opening other screens.</p></div>
+    @endif
     <div class="adm-card adm-list-card mb-4">
         <div class="adm-card-head"><h3>Password</h3><button type="button" class="btn btn-primary" wire:click="openDialog"><x-admin-icon name="key-round" size="14" /> Change password</button></div>
         <ul class="adm-points"><li>Use at least 8 characters.</li><li>Do not reuse your current password.</li><li>The change applies as soon as you save.</li></ul>

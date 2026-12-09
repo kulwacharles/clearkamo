@@ -8,6 +8,7 @@ use App\Support\Tawk;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Locked;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -34,10 +35,17 @@ class ScreenTexts extends Component
     public function mount(string $screen = 'settings'): void
     {
         abort_unless(is_array(config('clearkamo.content.'.$screen)), 404);
+        abort_unless(auth()->user()->canAccess(\App\Support\Access::screenPermission($screen)), 403);
         $this->screen = $screen;
         $this->load();
     }
 
+    public function hydrate(): void
+    {
+        abort_unless(auth()->user()->canAccess(\App\Support\Access::screenPermission($this->screen)), 403);
+    }
+
+    #[On('edit-texts')]
     public function edit(string $group): void
     {
         abort_unless(isset($this->groups()[$group]), 404);
@@ -67,6 +75,12 @@ class ScreenTexts extends Component
         $rules = $names = [];
         foreach ($this->fields() as $key => $field) {
             [$label, $type] = $field;
+            if ($type === 'document') {
+                $rules["uploads.$key"] = ['nullable', 'file', 'mimes:pdf', 'max:20480'];
+                $names["uploads.$key"] = $label;
+
+                continue;
+            }
             if ($type === 'image') {
                 $rules["uploads.$key"] = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'];
                 $names["uploads.$key"] = $label;
@@ -83,20 +97,28 @@ class ScreenTexts extends Component
             };
             $names["values.$key"] = $label;
         }
-        $this->validate($rules, [], $names);
+        if (isset($rules['values.chat_mode'])) {
+            // Tawk.to needs its link; a newly added link switches it on.
+            $rules['values.tawk_code'][0] = ($this->values['chat_mode'] ?? '') === 'tawk' && ! config('services.tawk.enabled') ? 'required' : 'nullable';
+            if (Tawk::parse($this->values['tawk_code'] ?? '') && ! Tawk::parse(SiteContent::text('tawk_code'))) {
+                $this->values['chat_mode'] = 'tawk';
+            }
+        }
+        $this->validate($rules, ['values.tawk_code.required' => 'Paste your Tawk.to Direct Chat Link to use Tawk.to.'], $names);
 
         if (filled($this->values['tawk_code'] ?? null)) {
             $this->values['tawk_code'] = Tawk::link($this->values['tawk_code']);
         }
 
         // Photo paths only ever come from an upload here, never from the browser.
-        $images = array_keys(array_filter($this->fields(), fn (array $field) => $field[1] === 'image'));
+        $images = array_keys(array_filter($this->fields(), fn (array $field) => in_array($field[1], ['image', 'document'], true)));
         SiteContent::put(array_diff_key(array_intersect_key($this->values, $this->fields()), array_flip($images)));
         foreach ($images as $key) {
             $this->saveImage($key);
         }
         $this->load();
         $this->dispatch('toast', message: 'Saved.');
+        $this->dispatch('texts-saved');
     }
 
     private function saveImage(string $key): void
@@ -107,6 +129,17 @@ class ScreenTexts extends Component
         }
 
         $old = SiteContent::text($key);
+        if ($this->fields()[$key][1] === 'document') {
+            // Keep a readable file name, e.g. documents/privacy-notice-a1b2c3.pdf.
+            $name = \Illuminate\Support\Str::slug(pathinfo($upload?->getClientOriginalName() ?? '', PATHINFO_FILENAME)) ?: 'document';
+            $path = $upload ? $upload->storeAs('documents', $name.'-'.\Illuminate\Support\Str::lower(\Illuminate\Support\Str::random(6)).'.pdf', 'public') : '';
+            SiteContent::put([$key => $path]);
+            if (str_starts_with($old, 'documents/')) {
+                Storage::disk('public')->delete($old);
+            }
+
+            return;
+        }
         $path = $upload ? $upload->store('site', 'public') : '';
         SiteContent::put([$key => $path]);
         Photo::resize($path);

@@ -420,3 +420,34 @@ body.ckm-body { background: var(--ck-950); color: var(--ck-300); font-family: va
 .ckm .ckm-pp-photo { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--ck-800); border-radius: 16px; } .ckm .ckm-pp-photo img { display: block; width: 100%; max-height: 460px; object-fit: cover; } .ckm-pp-photo figcaption { position: absolute; right: 12px; bottom: 10px; padding: 2px 8px; border-radius: 4px; background: rgba(2, 6, 24, .8); color: var(--ck-200); font-size: 11px; }
 .ckm-body .ckm-project .ckm-project-top:has(.ckm-mono) .ckm-mono { white-space: normal; }
 .ckm .ckm-chatbtn { margin-top: 10px; }
+
+@media (min-width: 1200px) { .ckm-footer-grid.has-related { grid-template-columns: 1.6fr 1fr 1fr 1.15fr 1.3fr; gap: 36px; } }
+.ckm-footer-grid li a { overflow-wrap: anywhere; }
+
+/* Client feedback, December 2026 */
+/* Hero phrases: one colour. */
+.ckm .ckm-meta strong { font-weight: 600; }
+/* Partner logos: grey, on a soft tile, never brighter than the page. */
+.ckm-logos li { background: #c9d2de; border: 1px solid rgba(255, 255, 255, .08); }
+.ckm-logos img { filter: grayscale(1) contrast(1.05); opacity: .78; mix-blend-mode: multiply; transition: opacity .2s; }
+.ckm-logos li:hover img { opacity: 1; }
+.ckm .ckm-logo-name { display: block; color: #334155; font-size: 13px; font-weight: 700; line-height: 1.3; text-align: center; letter-spacing: .01em; overflow-wrap: anywhere; }
+.ckm-logos.is-names li, .ckm-logos li.is-name { background: rgba(255, 255, 255, .05); border-color: var(--ck-800); }
+.ckm-logos.is-names .ckm-logo-name, .ckm-logos li.is-name .ckm-logo-name { color: var(--ck-200); }
+/* Quotes moving slowly from right to left. */
+.ckm .ckm-voices-slide ul { display: flex; flex: none; min-width: 100%; gap: 20px; padding-right: 20px; animation: ckm-marquee var(--marquee-time, 90s) linear infinite; }
+.ckm .ckm-voices-slide li { flex: none; width: min(440px, 82vw); display: flex; }
+.ckm .ckm-voices-slide .ckm-voice { width: 100%; margin: 0; }
+@media (prefers-reduced-motion: reduce) { .ckm .ckm-voices-slide ul { animation: none; } .ckm .ckm-voices-slide ul[aria-hidden] { display: none; } }
+/* News: links to the social media pages. */
+.ckm-social { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; }
+.ckm .ckm-social h2 { margin-bottom: 6px; }
+.ckm .ckm-social p { margin: 0; }
+.ckm-social ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; }
+.ckm .ckm-social li { list-style: none; }
+.ckm .ckm-social .ckm-btn { min-height: 44px; }
+/* Key people: smaller photos, one size, black and white. */
+.ckm .ckm-team { grid-template-columns: repeat(auto-fill, minmax(170px, 210px)); justify-content: center; gap: 20px; }
+.ckm .ckm-team img { aspect-ratio: 4 / 5; filter: grayscale(1) contrast(1.05); border-radius: 10px; background: var(--ck-800); }
+.ckm .ckm-team h3 { font-size: 16px; }
+@media (max-width: 575px) { .ckm .ckm-team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }

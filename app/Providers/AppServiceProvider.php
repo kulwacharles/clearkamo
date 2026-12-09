@@ -50,6 +50,8 @@ class AppServiceProvider extends ServiceProvider
         // @txt('key') prints escaped text from the admin menu screens.
         Blade::directive('txt', fn (string $arguments) => "<?php echo e(\\App\\Models\\SiteContent::text({$arguments})); ?>");
         Livewire::component('frontend.who-we-are', WhoWeAreComponent::class);
+        // Check the user's role again on every Livewire action, not only when the page opens.
+        Livewire::addPersistentMiddleware([\App\Http\Middleware\AdminAccess::class]);
 
         // Create web-sized copies whenever an admin saves something with a photo.
         foreach ([HomeItem::class, Team::class, FocusArea::class, Project::class, Service::class, Vacancy::class, CoreValue::class, Slider::class, WhoWeAre::class, Publication::class, Client::class, Testimony::class, Blog::class, GalleryPhoto::class, About::class] as $model) {

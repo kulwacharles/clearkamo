@@ -40,10 +40,22 @@ class Login extends Component
             ]);
         }
 
-        RateLimiter::clear($throttleKey);
-        request()->session()->regenerate();
+        $user = Auth::user();
+        if (! $user->is_active) {
+            Auth::logout();
+            throw ValidationException::withMessages([
+                'email' => 'This account has been disabled. Ask an administrator for help.',
+            ]);
+        }
 
-        return redirect()->intended(route('admin.dashboard'));
+        RateLimiter::clear($throttleKey);
+        session()->regenerate();
+        $user->forceFill(['last_login_at' => now()])->saveQuietly();
+
+        // Go back to the page asked for when the role allows it, else to the first screen the role opens.
+        $intended = session()->pull('url.intended');
+
+        return redirect()->to(\App\Support\Access::allowsUrl($intended, $user) ? $intended : \App\Support\Access::home($user));
     }
 
     public function render()

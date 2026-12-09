@@ -5,7 +5,7 @@
 <section class="ckm-section" id="contacts">
     <div class="ckm-wrap">
         @include('livewire.frontend.partials.edit-section', ['section' => 'contact'])
-        <header><p class="ckm-eyebrow">@txt('contacts_number') {{ \App\Models\SiteContent::text('contacts_eyebrow') }}</p><{{ $headingTag }} class="ckm-title">{{ \App\Models\SiteContent::text('contacts_title') }}</{{ $headingTag }}><p class="ckm-sub">{{ \App\Models\SiteContent::text('contacts_text') }}</p></header>
+        <header>@include('livewire.frontend.partials.eyebrow', ['number' => 'contacts_number', 'eyebrow' => 'contacts_eyebrow'])<{{ $headingTag }} class="ckm-title">{{ \App\Models\SiteContent::text('contacts_title') }}</{{ $headingTag }}><p class="ckm-sub">{{ \App\Models\SiteContent::text('contacts_text') }}</p></header>
         <div class="ckm-contact">
             <div class="ckm-card">
                 <h3>{{ \App\Models\SiteContent::text('office_title') }}</h3>

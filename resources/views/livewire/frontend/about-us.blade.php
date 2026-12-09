@@ -9,10 +9,12 @@
                 <div class="img-box2">
                     <div class="shape1"><img src="{{ url('/storage/'.$about1) }}" alt="" aria-hidden="true"></div>
                     <div class="img1"><img src="{{ url('/storage/'.$about1) }}" alt="@txt('about_alt1')">
+                        @if((int) $years_of_experience > 0)
                         <div class="year-counter bg-title" data-bg-src="{{asset('assets/img/normal/about_shape2_2.png')}}">
                             <div class="year-counter_number"><span class="counter-number">{{$years_of_experience}}</span></div>
                             <p class="year-counter_text">@txt('years_label')</p>
                         </div>
+                        @endif
                     </div>
                     <div class="img2"><img src="{{ url('/storage/'.$about2) }}" alt="@txt('about_alt2')">
                     </div>
@@ -20,10 +22,12 @@
             </div>
     <div class="col-xl-7">
         <div class="title-area mb-0">
+            @if(\App\Models\SiteContent::text('about_eyebrow'))
             <span class="sub-title">
                 <img class="me-2" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="" aria-hidden="true">@txt('about_eyebrow')
                 <img class="ms-1" src="{{asset('assets/img/theme-img/title_icon.svg')}}" alt="" aria-hidden="true">
             </span>
+            @endif
             <h3 class="sec-title">{{$title}}</h3>
             <p>
                 {!! $description !!}

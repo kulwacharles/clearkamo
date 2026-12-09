@@ -6,6 +6,7 @@
             @if($photoRequired !== null)<th>Photo</th>@endif
             @isset($fields['category'])<th>Category</th>@endisset
             @isset($fields['metric'])<th>Key figure</th>@endisset
+            @if($type === 'related-links')<th>Address</th>@endif
             <th>Status</th>
             @if($sortable)<th>Order</th>@endif
             <th class="text-end">Actions</th>
@@ -21,6 +22,7 @@
                 @if($photoRequired !== null)<td data-label="Photo">@if($url = \App\Support\Photo::url($item->image))<img class="adm-thumb" src="{{ $url }}" alt="" loading="lazy">@else<span class="text-muted">None</span>@endif</td>@endif
                 @isset($fields['category'])<td data-label="Category">{{ $item->category }}</td>@endisset
                 @isset($fields['metric'])<td data-label="Key figure">{{ $item->metric }}</td>@endisset
+                @if($type === 'related-links')<td data-label="Address"><code>{{ \Illuminate\Support\Str::limit($item->url, 60) }}</code></td>@endif
                 <td data-label="Status"><x-admin-badge :tone="in_array($state, ['Published', 'Active', 'Shown']) ? 'success' : 'muted'">{{ $state }}</x-admin-badge></td>
                 @if($sortable)<td data-label="Order">{{ $loop->iteration }}</td>@endif
                 <td data-label="Actions" class="text-end">
@@ -57,7 +59,7 @@
                             @elseif($input === 'select')
                                 <select class="form-select" id="i-{{ $key }}" wire:model="form.{{ $key }}"><option value="">Choose…</option>@foreach(\App\Support\AdminContent::choices($this->type, $key) as $value => $option)<option value="{{ $value }}">{{ $option }}</option>@endforeach</select>
                             @else
-                                <input class="form-control" type="{{ $input }}" id="i-{{ $key }}" wire:model="form.{{ $key }}" @if($input === 'url') placeholder="https://" @endif>
+                                <input class="form-control" type="{{ $input === 'link' ? 'text' : $input }}" id="i-{{ $key }}" wire:model="form.{{ $key }}" @if(in_array($input, ['url', 'link'])) placeholder="https://" @endif>
                             @endif
                         @endif
                         @error('form.'.$key)<small class="text-danger">{{ $message }}</small>@enderror

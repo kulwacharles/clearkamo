@@ -14,5 +14,6 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(MaintenanceRoutesSeeder::class);
         $this->call(ContentSeeder::class);
+        $this->call(RolesSeeder::class);
     }
 }

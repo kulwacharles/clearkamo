@@ -23,15 +23,16 @@ class HomePageAdminTest extends TestCase
 
     private function admin(): void
     {
-        $this->actingAs((new User)->forceFill(['id' => 999999, 'name' => 'Admin', 'email' => 'admin@example.org']));
+        $this->actingAs((new User)->forceFill(['id' => 999999, 'name' => 'Admin', 'email' => 'admin@example.org'])->setRelation('role', \App\Models\Role::administrator()));
     }
 
     public function test_every_item_and_its_photo_can_be_changed_and_appears_on_the_home_page(): void
     {
         Storage::fake('public');
         $this->admin();
+        SiteContent::put(['testimonials_photos' => '1', 'logos_style' => 'logos']);
 
-        foreach (array_diff_key(AdminContent::types(), array_flip(['projects', 'services', 'blogs', 'vacancies', 'team', 'core-values', 'focus-areas', 'gallery', 'ceo-message'])) as $type => [$heading, $model, $fields]) {
+        foreach (array_diff_key(AdminContent::types(), array_flip(['projects', 'services', 'blogs', 'vacancies', 'team', 'core-values', 'focus-areas', 'gallery', 'ceo-message', 'related-links'])) as $type => [$heading, $model, $fields]) {
             $fixed = array_intersect_key(AdminContent::fixed($type), ['type' => 1]);
             $item = $model::where($fixed)->whereIn('status', ['published', 'active'])->first();
             $screen = Livewire::test(ContentItems::class, ['type' => $type])->call('edit', $item->id);
@@ -98,10 +99,16 @@ class HomePageAdminTest extends TestCase
     {
         Storage::fake('public');
         $this->admin();
-        $screen = Livewire::test(ContentItems::class, ['type' => 'client'])->call('create')->set('form.name', 'New Partner')->call('save')->assertHasErrors('photo');
-        $screen->set('form.url', 'javascript:alert(1)')->set('photo', UploadedFile::fake()->image('l.png', 300, 200))->call('save')->assertHasErrors('form.url');
+        Livewire::test(ContentItems::class, ['type' => 'offering'])->call('create')->set('form.title', 'New offer')->set('form.summary', 'Text')->call('save')->assertHasNoErrors();
+        $screen = Livewire::test(ContentItems::class, ['type' => 'gallery'])->call('create')->call('save')->assertHasErrors('photo');
+        // Partners may have no logo: their name is shown instead.
+        $screen = Livewire::test(ContentItems::class, ['type' => 'client'])->call('create')->set('form.name', 'New Partner')
+            ->set('form.url', 'javascript:alert(1)')->call('save')->assertHasErrors('form.url');
         $screen->set('form.url', '')->call('save')->assertHasNoErrors();
-        $this->get('/')->assertSee('alt="New Partner"', false);
+        $this->get('/')->assertSee('<span class="ckm-logo-name">New Partner</span>', false);
+        SiteContent::put(['logos_style' => 'logos']);
+        Livewire::test(ContentItems::class, ['type' => 'client'])->call('create')->set('form.name', 'Logo Partner')->set('photo', UploadedFile::fake()->image('l.png', 300, 200))->call('save')->assertHasNoErrors();
+        $this->get('/')->assertSee('alt="Logo Partner"', false);
     }
 
     public function test_items_can_be_reordered_and_hidden(): void
@@ -155,6 +162,7 @@ class HomePageAdminTest extends TestCase
     {
         $this->get('/admin/settings')->assertRedirect('/admin/login');
         $this->admin();
+        SiteContent::put(['chat_mode' => 'own']);
         $menu = $this->get('/admin/dashboard')->getContent();
         foreach (config('clearkamo.content') as $screen => $groups) {
             $url = $this->screenUrl($screen);
@@ -236,7 +244,7 @@ class HomePageAdminTest extends TestCase
     {
         Storage::fake('public');
         $this->admin();
-        $pages = ['projects' => '/projects', 'services' => '/services', 'blogs' => '/news-and-updates', 'vacancies' => '/vacancies', 'team' => '/about-us', 'core-values' => '/about-us', 'focus-areas' => '/about-us', 'gallery' => '/', 'ceo-message' => '/about-us', 'publication' => '/publications'];
+        $pages = ['projects' => '/projects', 'services' => '/services', 'blogs' => '/news-and-updates', 'vacancies' => '/vacancies', 'team' => '/about-us', 'core-values' => '/about-us', 'focus-areas' => '/about-us', 'gallery' => '/', 'ceo-message' => '/about-us', 'publication' => '/publications', 'related-links' => '/'];
         SiteContent::put(['archive_per_page' => '100', 'service_per_page' => '100', 'pub_per_page' => '100']);
         foreach ($pages as $type => $url) {
             [, $model, $fields, $photo] = AdminContent::types()[$type];
@@ -244,7 +252,7 @@ class HomePageAdminTest extends TestCase
             foreach ($fields as $key => [, $input]) {
                 $screen->set("form.$key", match ($input) {
                     'select' => array_key_first(AdminContent::choices($type, $key)),
-                    'url' => 'https://example.org/x', 'email' => 'a@example.org', 'date' => '2030-05-06', 'number' => 3, 'check' => true,
+                    'url', 'link' => 'https://example.org/x', 'email' => 'a@example.org', 'date' => '2030-05-06', 'number' => 3, 'check' => true,
                     'rich' => "<p>Fresh $type $key</p>", default => $key === 'year' ? '2030' : "Fresh $type $key",
                 });
             }
@@ -324,5 +332,26 @@ class HomePageAdminTest extends TestCase
         $screen->set('current_password', 'wrong')->set('password', 'new-password-2')->set('password_confirmation', 'new-password-2')->call('updatePassword')->assertHasErrors('current_password')->assertSet('open', true);
         $screen->set('current_password', 'old-password-1')->call('updatePassword')->assertHasNoErrors()->assertSet('open', false)->assertSet('password', '');
         $this->assertTrue(\Illuminate\Support\Facades\Hash::check('new-password-2', $user->refresh()->password));
+    }
+
+    public function test_related_links_are_managed_by_the_admin_and_shown_in_the_footer(): void
+    {
+        \App\Models\RelatedLink::query()->delete();
+        SiteContent::put(['related_title' => 'Useful places', 'show_related' => true]);
+        $this->get('/')->assertDontSee('Useful places');
+
+        $this->admin();
+        foreach (['javascript:alert(1)', '//evil.example', 'example.org', 'data:text/html,x'] as $bad) {
+            Livewire::test(ContentItems::class, ['type' => 'related-links'])->call('create')->set('form.title', 'Bad')->set('form.url', $bad)->call('save')->assertHasErrors('form.url');
+        }
+        Livewire::test(ContentItems::class, ['type' => 'related-links'])->call('create')->set('form.title', 'Ministry <b>X</b>')->set('form.url', 'https://example.org/x?a=1&b=2')->call('save')->assertHasNoErrors()
+            ->call('create')->set('form.title', 'Our work')->set('form.url', '/projects')->call('save')->assertHasNoErrors();
+        auth()->logout();
+        foreach (['/', '/contact-us', '/projects'] as $url) {
+            $this->get($url)->assertSee('Useful places')->assertSee('Ministry <b>X</b>')->assertDontSee('Ministry <b>X</b>', false)
+                ->assertSee('href="https://example.org/x?a=1&amp;b=2"', false)->assertSee('href="/projects"', false)->assertSee('Our work');
+        }
+        SiteContent::put(['show_related' => false]);
+        $this->get('/')->assertDontSee('Useful places');
     }
 }

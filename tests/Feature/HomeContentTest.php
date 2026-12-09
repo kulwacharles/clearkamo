@@ -20,7 +20,7 @@ class HomeContentTest extends TestCase
 
     private function admin(): void
     {
-        $this->actingAs((new User)->forceFill(['id' => 999999, 'name' => 'Admin', 'email' => 'admin@example.org']));
+        $this->actingAs((new User)->forceFill(['id' => 999999, 'name' => 'Admin', 'email' => 'admin@example.org'])->setRelation('role', \App\Models\Role::administrator()));
     }
 
     public function test_guests_cannot_use_the_admin_screens(): void
@@ -107,6 +107,7 @@ class HomeContentTest extends TestCase
 
     public function test_inner_pages_use_the_saved_text(): void
     {
+        SiteContent::put(['show_project_filters' => '1']);
         foreach ([
             '/projects' => ['archive_title', 'archive_button'], '/services' => ['service_page_title', 'service_button'],
             '/publications' => ['pub_title'], '/news-and-updates' => ['news_page_title', 'read_more'], '/vacancies' => ['vacancy_title', 'vacancy_empty'],

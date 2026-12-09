@@ -30,6 +30,7 @@ class ContentSnapshot
         'vacancies' => ['slug'],
         'home_items' => ['type', 'title'],
         'ceo_messages' => ['message'],
+        'related_links' => ['title'],
     ];
 
     /** Not shown on the website; left as they are in each database. */

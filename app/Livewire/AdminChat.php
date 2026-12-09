@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use Livewire\Attributes\On;
 use Livewire\Component;
 use App\Models\ChatMessage;
 use App\Events\ChatMessageBroadcasted;
@@ -23,6 +24,12 @@ class AdminChat extends Component
     public function boot(): void
     {
         abort_unless(auth()->check(), 401);
+    }
+
+    #[On('texts-saved')]
+    public function refreshStatus(): void
+    {
+        // Rendering again shows the new connection status.
     }
 
     public function mount()

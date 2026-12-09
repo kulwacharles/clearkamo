@@ -4,10 +4,11 @@
     $text = fn (string $key) => \App\Models\SiteContent::text($key);
     $logoUrl = \App\Support\Photo::url($logo);
     $socials = array_filter([$text('social_facebook') => $contact?->facebook, $text('social_twitter') => $contact?->twitter, $text('social_linkedin') => $contact?->linkedin, $text('social_instagram') => $contact?->instagram, $text('social_youtube') => $contact?->youtube]);
+    $policyFile = fn (int $number) => ($key = ['policy_file_1', 'policy_file_2', 'policy_file_3'][$number - 1] ?? null) ? \App\Models\SiteContent::text($key) : '';
 @endphp
 <footer class="ckm ckm-footer">
     <div class="ckm-wrap">
-        <div class="ckm-footer-grid">
+        <div @class(['ckm-footer-grid', 'has-related' => $related->isNotEmpty()])>
             <div>
                 <a href="/" class="ckm-brand">@if($logoUrl)<img class="ckm-logo" src="{{ $logoUrl }}" alt="@txt('aria_home')">@else<span class="ckm-word">@txt('site_name')</span>@endif</a>
                 <p>{{ $text('footer_text') }}</p>
@@ -32,6 +33,14 @@
                     @foreach(\App\Models\SiteContent::lines('footer_offerings') as $offering)<li><a href="/#services">{{ $offering }}</a></li>@endforeach
                 </ul>
             </div>
+            @if($related->isNotEmpty())
+                <nav aria-label="{{ $text('related_title') }}">
+                    <h2>{{ $text('related_title') }}</h2>
+                    <ul>
+                        @foreach($related as $link)<li><a href="{{ $link->url }}" @if($link->isExternal()) target="_blank" rel="noopener noreferrer" aria-label="{{ trim($link->title.' '.$text('aria_newtab')) }}" @endif>{{ $link->title }}</a></li>@endforeach
+                    </ul>
+                </nav>
+            @endif
             <div>
                 <h2>{{ $text('office_title') }}</h2>
                 <p class="ckm-footer-contact">{{ $text('footer_office') }}@if($email)<br><a href="mailto:{{ $email }}">{{ $email }}</a>@endif @if($phone)<br><a href="tel:{{ $phone }}">{{ $phone }}</a>@endif</p>
@@ -42,7 +51,7 @@
         @include('livewire.frontend.partials.edit-section', ['section' => 'footer'])
         <div class="ckm-legal">
             <p>{{ \App\Models\SiteContent::text('footer_copyright', ['year' => date('Y')]) }} {{ $text('footer_legal') }}</p>
-            <p>@foreach(\App\Models\SiteContent::pairs('footer_policies') as [$name, $link])@if(! $loop->first)<i>·</i>@endif @if(preg_match('~^(https?://|/)~', $link))<a href="{{ $link }}">{{ $name }}</a>@else{{ $name }}@endif @endforeach</p>
+            <p>@foreach(\App\Models\SiteContent::pairs('footer_policies') as [$name, $link])@if(! $loop->first)<i>·</i>@endif @if(preg_match('~^(https?://|/)~', $link))<a href="{{ $link }}">{{ $name }}</a>@elseif(str_starts_with($policyFile($loop->iteration), 'documents/'))<a href="{{ asset('storage/'.$policyFile($loop->iteration)) }}" target="_blank" rel="noopener">{{ $name }}</a>@else{{ $name }}@endif @endforeach</p>
         </div>
     </div>
 </footer>

@@ -26,14 +26,24 @@ class ChangePassword extends Component
         'password.different' => 'The new password must be different from the current password.',
     ];
 
-    public function updatePassword(): void
+    public function updatePassword()
     {
         $validated = $this->validate();
 
         $user = auth()->user();
+        $wasRequired = $user->must_change_password;
         $user->forceFill([
             'password' => Hash::make($validated['password']),
+            'must_change_password' => false,
         ])->save();
+        // Stay signed in here; other devices using the old password are signed out.
+        session()->put('password_hash_'.auth()->getDefaultDriver(), $user->getAuthPassword());
+
+        if ($wasRequired) {
+            session()->flash('status', 'Your password has been changed.');
+
+            return $this->redirect(\App\Support\Access::home($user));
+        }
 
         $this->saved('Your password has been changed.');
     }

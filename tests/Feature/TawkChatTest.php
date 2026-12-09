@@ -26,7 +26,7 @@ class TawkChatTest extends TestCase
 
     private function admin(): void
     {
-        $this->actingAs((new User)->forceFill(['id' => 999999, 'name' => 'Admin', 'email' => 'admin@example.org']));
+        $this->actingAs((new User)->forceFill(['id' => 999999, 'name' => 'Admin', 'email' => 'admin@example.org'])->setRelation('role', \App\Models\Role::administrator()));
     }
 
     public function test_our_own_chat_stays_until_tawk_is_connected(): void
@@ -38,7 +38,8 @@ class TawkChatTest extends TestCase
     {
         $this->admin();
         $script = "<script>s1.src='https://embed.tawk.to/".self::ID."/1hwidget9';</script>";
-        foreach (['https://tawk.to/chat/'.self::ID.'/1hwidget9', $script] as $code) {
+        foreach (['https://tawk.to/chat/'.self::ID.'/1hwidget9', $script, self::ID.'/1hwidget9'] as $code) {
+            SiteContent::put(['tawk_code' => '', 'chat_mode' => 'own']);
             Livewire::test(ScreenTexts::class, ['screen' => 'chat'])->call('edit', 'Which chat visitors use')->set('values.tawk_code', $code)->call('save')->assertHasNoErrors();
             $this->assertSame('https://tawk.to/chat/'.self::ID.'/1hwidget9', SiteContent::text('tawk_code'));
         }
@@ -77,5 +78,22 @@ class TawkChatTest extends TestCase
         $this->get('/contact-us')->assertSee('ckm-chatbtn', false)->assertSee('Chat with us');
         SiteContent::put(['chat_button' => '']);
         $this->get('/contact-us')->assertDontSee('ckm-chatbtn', false);
+    }
+
+    public function test_choosing_tawk_without_a_link_explains_what_is_missing(): void
+    {
+        $this->admin();
+        Livewire::test(ScreenTexts::class, ['screen' => 'chat'])->call('edit', 'Which chat visitors use')->set('values.chat_mode', 'tawk')->set('values.tawk_code', '')
+            ->call('save')->assertHasErrors('values.tawk_code')->assertSee('Paste your Tawk.to Direct Chat Link');
+    }
+
+    public function test_saving_updates_the_status_without_reloading(): void
+    {
+        $this->admin();
+        SiteContent::put(['chat_mode' => 'own']);
+        Livewire::test(ScreenTexts::class, ['screen' => 'chat'])->dispatch('edit-texts', group: 'Which chat visitors use')->assertSet('group', 'Which chat visitors use')
+            ->set('values.tawk_code', 'https://tawk.to/chat/'.self::ID.'/default')->call('save')->assertHasNoErrors()->assertDispatched('texts-saved');
+        $this->assertSame('tawk', SiteContent::text('chat_mode'));
+        Livewire::test(AdminChat::class)->dispatch('texts-saved')->assertSee('Visitors use Tawk.to');
     }
 }

@@ -194,3 +194,15 @@ body.adm { background: radial-gradient(900px 420px at 100% -80px, rgba(0, 211, 2
     .adm-table:has(td[data-label="Actions"]) td.adm-cell-main { padding-right: 42px; min-height: 40px; }
 }
 @media (max-width: 575px) { .adm-who, .adm-profile summary > svg, .adm-crumbs a, .adm-crumbs span { display: none; } .adm-profile summary { padding: 3px; } }
+
+/* Users, roles and permissions */
+.adm-toasts .is-error { border-left-color: #dc2626; }
+.adm-notice { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid rgba(217, 119, 6, .35); border-radius: 10px; background: rgba(217, 119, 6, .1); color: var(--adm-text); } .adm-notice svg { flex: none; margin-top: 2px; color: #b45309; } .adm-notice p { margin: 0; }
+html[data-admin-theme="dark"] .adm-notice svg { color: #fcd34d; }
+.adm-input-group { display: flex; gap: 8px; } .adm-input-group .form-control { min-width: 0; flex: 1; } .adm-input-group .btn { flex: none; display: inline-flex; align-items: center; gap: 6px; }
+.adm-perms { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.adm-perm-group { padding: 12px 14px; border: 1px solid var(--adm-line); border-radius: 10px; background: var(--adm-soft); }
+.adm-perm-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; } .adm-perm-group h3 { margin: 0; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--adm-muted); }
+.adm-perm-group .form-check { margin-bottom: 4px; } .adm-perm-group .form-check-input:disabled ~ .form-check-label { opacity: .55; }
+.adm .adm-linkbtn { padding: 0; border: 0; background: none; color: var(--adm-link); font-size: 13px; font-weight: 600; } .adm .adm-linkbtn:hover { text-decoration: underline; }
+.adm fieldset:disabled .form-check-label { opacity: 1; }

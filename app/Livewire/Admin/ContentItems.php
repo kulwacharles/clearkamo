@@ -39,11 +39,17 @@ class ContentItems extends Component
     public function mount(string $type): void
     {
         abort_unless(isset(AdminContent::types()[$type]), 404);
+        abort_unless(auth()->user()->canAccess('content.'.$type), 403);
         $this->type = $type;
         $this->resetForm();
         if ($id = (int) request('edit')) {
             $this->edit($id);
         }
+    }
+
+    public function hydrate(): void
+    {
+        abort_unless(auth()->user()->canAccess('content.'.$this->type), 403);
     }
 
     public function create(): void
@@ -98,6 +104,7 @@ class ContentItems extends Component
             $rules["form.$key"] = [$required ? 'required' : 'nullable', ...match ($input) {
                 'select' => [Rule::in(array_keys(AdminContent::choices($this->type, $key)))],
                 'url' => ['url:http,https', "max:$max"],
+                'link' => ['string', "max:$max", 'regex:~^(https?://[^\s]+\.[^\s]+|/(?!/)\S*)$~i'],
                 'email' => ['email', "max:$max"],
                 'date' => ['date_format:Y-m-d'],
                 'number' => ['integer', 'min:1', "max:$max"],
@@ -107,7 +114,7 @@ class ContentItems extends Component
             }];
             $names["form.$key"] = strtolower($label);
         }
-        $this->validate($rules, [], $names);
+        $this->validate($rules, ['form.url.regex' => 'Start with https:// or with / for a page of this website.'], $names);
 
         $old = $item->getAttribute('image');
         $keys = array_keys($this->form);

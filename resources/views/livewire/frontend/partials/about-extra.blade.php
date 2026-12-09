@@ -25,8 +25,8 @@
         @if($ceo?->team)
             <section class="ckm-section" aria-label="@txt('ceo_eyebrow')"><div class="ckm-wrap">
                 <header><h2 class="ckm-eyebrow">@txt('ceo_eyebrow')</h2></header>
+                {{-- No photo here: the same person is shown with the team below. --}}
                 <figure class="ckm-card ckm-card-lg ckm-voice">
-                    @if($face = $photo($ceo->team->image))<img src="{{ $face }}" alt="" loading="lazy">@endif
                     <div><blockquote>“{{ trim($ceo->message) }}”</blockquote><figcaption><strong>{{ $ceo->team->name }}</strong><br>{{ $ceo->team->position }}</figcaption></div>
                 </figure>
             </div></section>

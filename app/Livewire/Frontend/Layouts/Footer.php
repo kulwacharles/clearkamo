@@ -7,6 +7,8 @@ use App\Models\About;
 use App\Models\Blog;
 use App\Models\Service;
 use App\Models\Contact;
+use App\Models\RelatedLink;
+use App\Models\SiteContent;
 class Footer extends Component
 {
     public $logo,$blogs,$services,$contact;
@@ -22,6 +24,8 @@ class Footer extends Component
     }
     public function render()
     {
-        return view('livewire.frontend.layouts.footer');
+        return view('livewire.frontend.layouts.footer', [
+            'related' => SiteContent::enabled('show_related') ? RelatedLink::where('status', 'published')->orderBy('sort_order')->orderBy('id')->get()->filter->isSafe() : collect(),
+        ]);
     }
 }

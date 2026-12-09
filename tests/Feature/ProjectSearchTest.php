@@ -28,10 +28,10 @@ class ProjectSearchTest extends TestCase
 
     public function test_the_admin_chooses_how_partner_logos_appear(): void
     {
-        $this->actingAs((new User)->forceFill(['id' => 999999, 'name' => 'Admin', 'email' => 'admin@example.org']));
+        $this->actingAs((new User)->forceFill(['id' => 999999, 'name' => 'Admin', 'email' => 'admin@example.org'])->setRelation('role', \App\Models\Role::administrator()));
         SiteContent::put(['logos_layout' => 'grid']);
         $this->get('/')->assertDontSee('class="ckm-marquee"', false);
-        $screen = Livewire::test(ScreenTexts::class, ['screen' => 'client'])->call('edit', 'Partner logos on the home page')->assertSee('One line, moving like a slide');
+        $screen = Livewire::test(ScreenTexts::class, ['screen' => 'client'])->call('edit', 'Partner logos on the home page')->assertSee('One line, moving slowly from right to left');
         $screen->set('values.logos_layout', 'circle')->call('save')->assertHasErrors('values.logos_layout');
         $screen->set('values.logos_layout', 'slide')->set('values.logos_speed', '25')->call('save')->assertHasNoErrors();
         $this->get('/')->assertSee('class="ckm-marquee"', false)->assertSee('--marquee-time: 25s', false)->assertSee(SiteContent::text('logos_pause'));
@@ -75,7 +75,7 @@ class ProjectSearchTest extends TestCase
         $project = Project::where('status', 'published')->first();
         Project::whereKey($project->id)->update(['status' => 'draft']);
         $this->get(route('project', $project->slug))->assertNotFound();
-        $this->actingAs((new User)->forceFill(['id' => 999999, 'name' => 'Admin', 'email' => 'admin@example.org']));
+        $this->actingAs((new User)->forceFill(['id' => 999999, 'name' => 'Admin', 'email' => 'admin@example.org'])->setRelation('role', \App\Models\Role::administrator()));
         $this->get(route('project.highlight', $slug))->assertOk()->assertSee('A new name');
 
         $twin = HomeItem::create(['type' => 'project', 'title' => 'Same', 'summary' => 'x', 'category' => 'WASH']);

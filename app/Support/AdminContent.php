@@ -11,6 +11,7 @@ use App\Models\GalleryPhoto;
 use App\Models\HomeItem;
 use App\Models\Project;
 use App\Models\Publication;
+use App\Models\RelatedLink;
 use App\Models\Service;
 use App\Models\Slider;
 use App\Models\SiteContent;
@@ -30,7 +31,7 @@ class AdminContent
 
         return [
             'slider' => ['Hero Photos (Sliders)', Slider::class, ['title' => ['Name (only for you)', 'text', true, 255]], true],
-            'client' => ['Clients', Client::class, ['name' => ['Partner name', 'text', true, 255], 'url' => ['Website link (optional)', 'url', false, 255]], true],
+            'client' => ['Clients', Client::class, ['name' => ['Partner name', 'text', true, 255], 'url' => ['Website link (optional)', 'url', false, 255]], false],
             'principle' => ['Principles', HomeItem::class, ['title' => ['Title', 'text', true, 255], 'icon' => ['Icon', 'select', false, 30], 'summary' => ['Text', 'textarea', true, 3000]] + $caption, false],
             'offering' => ['Service Offerings', HomeItem::class, ['title' => ['Service name', 'text', true, 255], 'tag' => ['Small heading', 'text', false, 255], 'summary' => ['Summary', 'textarea', true, 3000], 'bullets' => ['Points (one per line)', 'textarea', false, 3000]] + $caption, false],
             'project' => ['Highlighted Projects', HomeItem::class, [
@@ -65,6 +66,7 @@ class AdminContent
             'core-values' => ['Core Values', CoreValue::class, ['title' => ['Title', 'text', true, 255], 'icon' => ['Icon (Font Awesome name, e.g. fa-users)', 'text', false, 60], 'summary' => ['Summary', 'textarea', true, 3000], 'details' => ['Details', 'textarea', false, 3000]], false],
             'focus-areas' => ['Focus Areas', FocusArea::class, ['title' => ['Title', 'text', true, 255], 'icon' => ['Icon (Font Awesome name, e.g. fa-brain)', 'text', false, 60], 'summary' => ['Summary', 'textarea', true, 3000], 'details' => ['Details', 'textarea', false, 3000]], false],
             'gallery' => ['Gallery', GalleryPhoto::class, ['caption' => ['Caption', 'text', false, 255], 'project_id' => ['Project (optional; also shown on its page)', 'select', false, 20], 'home_item_id' => ['Highlighted project (optional; also shown on its page)', 'select', false, 20]], true],
+            'related-links' => ['Related Links', RelatedLink::class, ['title' => ['Link text', 'text', true, 255], 'url' => ['Address (https://… or a page here, such as /projects)', 'link', true, 2048]], null],
             'ceo-message' => ['CEO Message', CeoMessage::class, ['team_id' => ['Team member', 'select', true, 20], 'message' => ['Message', 'textarea', true, 1000], 'is_active' => ['Show on the website (only one message is shown)', 'check', false, 1]], null],
         ];
     }
@@ -105,6 +107,8 @@ class AdminContent
     /** One line under the title of each admin screen. */
     public const ABOUT = [
         'Dashboard' => 'Visits and searches on the website.',
+        'Users' => 'People who can sign in to this admin, their roles and passwords.',
+        'Roles & Permissions' => 'Roles decide which admin screens a user can open and change.',
         'Hero Photos (Sliders)' => 'Photos and headline at the top of the home page.',
         'Clients' => 'Partner logos and names.',
         'Who We Are' => 'The Who we are section of the home page.',
@@ -126,27 +130,31 @@ class AdminContent
         'Contact us' => 'Address, phone, social links and map.',
         'Business Inquiries' => 'Messages and call requests from visitors.',
         'Live Chat' => 'Conversations with visitors.',
+        'Related Links' => 'Links shown in the website footer.',
         'General Settings' => 'Header, footer, search engines and icons.',
         'Maintenance' => 'Take pages or the whole website offline.',
     ];
 
     /** Side menu: heading => [label => [url, icon]]. */
+    /** The admin menu: heading => [label => [url, icon, permission]]. Every link is one permission. */
     public static function menu(): array
     {
-        $list = fn (string $type) => route('admin.content', $type);
+        $list = fn (string $type, string $icon) => [route('admin.content', $type), $icon, 'content.'.$type];
+        $page = fn (string $name, string $icon) => [route('admin.'.$name), $icon, 'admin.'.$name];
 
         return [
-            '' => ['Dashboard' => [route('admin.dashboard'), 'layout-dashboard']],
+            '' => ['Dashboard' => $page('dashboard', 'layout-dashboard')],
             'Home page' => [
-                'Hero Photos (Sliders)' => [$list('slider'), 'images'], 'Clients' => [$list('client'), 'handshake'], 'Who We Are' => [route('admin.who-we-are'), 'building-2'], 'Principles' => [$list('principle'), 'sparkles'],
-                'Service Offerings' => [$list('offering'), 'briefcase'], 'Highlighted Projects' => [$list('project'), 'star'], 'Gallery' => [$list('gallery'), 'image'], 'Testimony' => [$list('testimony'), 'quote'],
+                'Hero Photos (Sliders)' => $list('slider', 'images'), 'Clients' => $list('client', 'handshake'), 'Who We Are' => $page('who-we-are', 'building-2'), 'Principles' => $list('principle', 'sparkles'),
+                'Service Offerings' => $list('offering', 'briefcase'), 'Highlighted Projects' => $list('project', 'star'), 'Gallery' => $list('gallery', 'image'), 'Testimony' => $list('testimony', 'quote'),
             ],
             'Pages' => [
-                'About Us' => [route('admin.about'), 'users'], 'Core Values' => [$list('core-values'), 'heart'], 'Focus Areas' => [$list('focus-areas'), 'target'], 'CEO Message' => [$list('ceo-message'), 'message-square-quote'], 'Team' => [$list('team'), 'user-round'],
-                'Services' => [$list('services'), 'wrench'], 'Projects' => [$list('projects'), 'folder-kanban'], 'Publications' => [$list('publication'), 'book-open'], 'News & Updates' => [$list('blogs'), 'newspaper'], 'Vacancies' => [$list('vacancies'), 'badge-check'],
+                'About Us' => [route('admin.about'), 'users', 'admin.about'], 'Core Values' => $list('core-values', 'heart'), 'Focus Areas' => $list('focus-areas', 'target'), 'CEO Message' => $list('ceo-message', 'message-square-quote'), 'Team' => $list('team', 'user-round'),
+                'Services' => $list('services', 'wrench'), 'Projects' => $list('projects', 'folder-kanban'), 'Publications' => $list('publication', 'book-open'), 'News & Updates' => $list('blogs', 'newspaper'), 'Vacancies' => $list('vacancies', 'badge-check'),
             ],
-            'Contact' => ['Contact us' => [route('admin.contacts'), 'phone'], 'Business Inquiries' => [route('admin.business-inquiries'), 'inbox'], 'Live Chat' => [route('admin.chat'), 'messages-square']],
-            'System' => ['General Settings' => [route('admin.settings'), 'settings'], 'Maintenance' => [route('admin.maintenance'), 'construction']],
+            'Contact' => ['Contact us' => $page('contacts', 'phone'), 'Business Inquiries' => $page('business-inquiries', 'inbox'), 'Live Chat' => $page('chat', 'messages-square')],
+            'Users & access' => ['Users' => $page('users', 'user-cog'), 'Roles & Permissions' => $page('roles', 'shield-check')],
+            'System' => ['Related Links' => $list('related-links', 'link'), 'General Settings' => $page('settings', 'settings'), 'Maintenance' => $page('maintenance', 'construction')],
         ];
     }
 
@@ -167,7 +175,7 @@ class AdminContent
             'testimonials' => ['Testimony' => $items('testimony')],
             'news' => ['News & Updates' => $items('blogs')],
             'contact' => ['Contact us' => $screen('contacts'), 'Forms' => $screen('business-inquiries')],
-            'footer' => ['Footer' => $screen('settings')],
+            'footer' => ['Footer' => $screen('settings'), 'Related Links' => $items('related-links')],
         };
     }
 }

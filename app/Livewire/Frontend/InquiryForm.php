@@ -42,7 +42,7 @@ class InquiryForm extends Component
             'full_name' => ['required', 'string', 'min:3', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
             'company_name' => ['required', 'string', 'min:2', 'max:255'],
-            'focus' => ['required', Rule::in($this->focusAreas())],
+            'focus' => $this->focusAreas() ? ['required', Rule::in($this->focusAreas())] : ['nullable'],
             'timeframe' => [Rule::requiredIf($this->mode === 'call'), Rule::in(SiteContent::lines('call_timeframes'))],
             'details' => ['nullable', 'string', 'max:5000'],
             'topic' => ['nullable', 'string', 'max:255'],
@@ -74,7 +74,7 @@ class InquiryForm extends Component
 
         $summary = array_filter([
             'Type: '.($this->mode === 'call' ? 'Call request' : 'Program inquiry / RFP'),
-            'Focus: '.$data['focus'],
+            filled($data['focus']) ? 'Focus: '.$data['focus'] : null,
             $this->mode === 'call' ? 'Preferred timeframe: '.$data['timeframe'] : null,
             filled($data['topic']) ? 'Project of interest: '.$data['topic'] : null,
             filled($data['details']) ? 'Details: '.$data['details'] : null,

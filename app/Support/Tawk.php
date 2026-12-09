@@ -10,7 +10,8 @@ class Tawk
     /** Property and widget of a pasted Tawk.to link or script, or null. */
     public static function parse(?string $code): ?array
     {
-        return preg_match('~(?:embed\.tawk\.to|tawk\.to/chat)/([a-f0-9]{24})/([A-Za-z0-9]+)~', (string) $code, $match) ? [$match[1], $match[2]] : null;
+        // A chat link, the widget code, or just "property/widget".
+        return preg_match('~(?:embed\.tawk\.to/|tawk\.to/chat/|^\s*)([a-f0-9]{24})/([A-Za-z0-9]+)~', (string) $code, $match) ? [$match[1], $match[2]] : null;
     }
 
     public static function link(string $code): string

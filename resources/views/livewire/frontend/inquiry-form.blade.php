@@ -26,15 +26,17 @@
                     </div>
                 @endforeach
                 @if($call)
-                    <div class="ckm-field">
+                    <div @class(['ckm-field', 'ckm-full' => ! $focusAreas])>
                         <label for="{{ $mode }}-timeframe">@txt('call_timeframe')</label>
                         <select id="{{ $mode }}-timeframe" wire:model="timeframe">@foreach($timeframes as $option)<option value="{{ $option }}">{{ $option }}</option>@endforeach</select>
                     </div>
                 @endif
+                @if($focusAreas)
                 <div @class(['ckm-field', 'ckm-full' => ! $call])>
                     <label for="{{ $mode }}-focus">{{ $label($call ? 'call_agenda' : 'form_focus') }}</label>
                     <select id="{{ $mode }}-focus" wire:model="focus">@foreach($focusAreas as $option)<option value="{{ $option }}">{{ $option }}</option>@endforeach</select>
                 </div>
+                @endif
                 <div class="ckm-field ckm-full">
                     <label for="{{ $mode }}-details">{{ $label($call ? 'call_details' : 'form_details') }}</label>
                     <textarea id="{{ $mode }}-details" wire:model="details" rows="{{ $call ? 3 : 4 }}" placeholder="@txt('form_details_hint')"></textarea>

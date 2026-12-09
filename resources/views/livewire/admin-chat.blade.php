@@ -544,15 +544,16 @@
                 <p class="text-muted m-0">{{ ['tawk' => 'Reply to visitors in the Tawk.to dashboard or its mobile app.', 'own' => 'Visitors use the ClearKamo chat. Reply in the inbox below.', 'off' => 'There is no chat on the website.'][$mode] ?? '' }}</p>
             </div>
             <div class="adm-buttons">
+                <button type="button" @class(['btn', 'btn-primary' => ! $ids, 'btn-secondary' => $ids]) x-data x-on:click="$dispatch('edit-texts', { group: 'Which chat visitors use' })"><x-admin-icon name="messages-square" size="14" /> {{ $ids ? 'Change chat' : 'Connect Tawk.to' }}</button>
                 @if($ids)<a class="btn btn-secondary" href="https://tawk.to/chat/{{ implode('/', $ids) }}" target="_blank" rel="noopener noreferrer"><x-admin-icon name="messages-square" size="14" /> Test chat</a>@endif
-                <a class="btn btn-primary" href="{{ config('services.tawk.dashboard_url') ?: 'https://dashboard.tawk.to/' }}" target="_blank" rel="noopener noreferrer"><x-admin-icon name="external-link" size="14" /> Open Tawk.to</a>
+                <a class="btn btn-secondary" href="{{ config('services.tawk.dashboard_url') ?: 'https://dashboard.tawk.to/' }}" target="_blank" rel="noopener noreferrer"><x-admin-icon name="external-link" size="14" /> Open Tawk.to</a>
             </div>
         </div>
         @unless($ids)
             <ol class="adm-points">
                 <li>Sign in or create a free account at tawk.to and add clearkamo.com as a property.</li>
                 <li>In Tawk.to open Administration → Channels → Chat Widget and copy the Direct Chat Link.</li>
-                <li>Below, edit “Which chat visitors use”, paste the link and save.</li>
+                <li>Choose Connect Tawk.to above, paste the link and save. Tawk.to is switched on by itself.</li>
             </ol>
         @endunless
     </div>

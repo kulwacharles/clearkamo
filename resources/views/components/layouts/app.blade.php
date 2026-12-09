@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @php
         $usesTawkChat = \App\Support\Tawk::mode() === 'tawk';
+        $canChat = (bool) auth()->user()?->canAccess('admin.chat');
         $initialUnreadChats = $usesTawkChat
             ? 0
             : \App\Models\ChatMessage::where('sender_type', 'user')
@@ -154,11 +155,11 @@
     @livewire('sidebar')
     <div class="adm-overlay" onclick="adminShell.close()"></div>
 
-    <a href="{{ route('admin.chat') }}" id="admin-chat-pop" class="admin-chat-pop">
+    @if($canChat)<a href="{{ route('admin.chat') }}" id="admin-chat-pop" class="admin-chat-pop">
         <p class="title">New chat message</p>
         <p class="meta" id="admin-chat-pop-name">Customer</p>
         <p class="text" id="admin-chat-pop-text">You have a new incoming message.</p>
-    </a>
+    </a>@endif
 
     <div class="adm-main">
         <header class="adm-topbar">
@@ -171,9 +172,9 @@
             <div class="adm-actions">
                 <a class="adm-iconbtn" href="{{ route('home') }}" target="_blank" rel="noopener" title="View website" aria-label="View website"><x-admin-icon name="external-link" size="18" /></a>
                 <button type="button" class="adm-iconbtn" onclick="adminShell.theme()" title="Light or dark" aria-label="Switch between light and dark"><x-admin-icon name="moon" size="18" class="adm-moon" /><x-admin-icon name="sun" size="18" class="adm-sun" /></button>
-                <a class="adm-iconbtn" href="{{ route('admin.chat') }}" title="{{ $usesTawkChat ? 'Open Tawk inbox' : 'Open chat inbox' }}" aria-label="Chat inbox"><x-admin-icon name="messages-square" size="18" />@unless($usesTawkChat)<span id="admin-chat-badge" class="adm-count" data-count="{{ $initialUnreadChats }}">{{ $initialUnreadChats }}</span>@endunless</a>
+                @if($canChat)<a class="adm-iconbtn" href="{{ route('admin.chat') }}" title="{{ $usesTawkChat ? 'Open Tawk inbox' : 'Open chat inbox' }}" aria-label="Chat inbox"><x-admin-icon name="messages-square" size="18" />@unless($usesTawkChat)<span id="admin-chat-badge" class="adm-count" data-count="{{ $initialUnreadChats }}">{{ $initialUnreadChats }}</span>@endunless</a>@endif
                 <details class="adm-profile" x-data x-on:click.outside="$el.open = false">
-                    <summary><span class="adm-avatar">{{ $initials ?: 'A' }}</span><span class="adm-who"><strong>{{ $adminName }}</strong><small>Administrator</small></span><x-admin-icon name="chevron-down" size="14" /></summary>
+                    <summary><span class="adm-avatar">{{ $initials ?: 'A' }}</span><span class="adm-who"><strong>{{ $adminName }}</strong><small>{{ auth()->user()?->role?->name ?? 'No role' }}</small></span><x-admin-icon name="chevron-down" size="14" /></summary>
                     <div>
                         <p>{{ auth()->user()?->email }}</p>
                         <a wire:navigate href="{{ route('admin.change-password') }}"><x-admin-icon name="key-round" /> Change password</a>
@@ -200,7 +201,7 @@
     </div>
     <script>
         (function () {
-            @unless($usesTawkChat)
+            @if(! $usesTawkChat && $canChat)
                     const badgeEl = document.getElementById('admin-chat-badge');
                     const popEl = document.getElementById('admin-chat-pop');
                     const popNameEl = document.getElementById('admin-chat-pop-name');
@@ -251,7 +252,7 @@
                     refreshChatMeta();
                     clearInterval(window.adminChatTimer);
                     window.adminChatTimer = setInterval(refreshChatMeta, 8000);
-                @endunless
+                @endif
         })();
     </script>
     @livewireScripts

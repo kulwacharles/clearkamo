@@ -42,6 +42,11 @@ return [
                 'footer_legal' => ['Copyright text (after the year)', 'text', 'CLEARKAMO. All rights reserved. Registered in Tanzania.'],
                 'footer_policies' => ['Policy links (Name | Link, link optional)', 'lines', "Privacy Notice\nTerms & Advisory Conditions\nAnti-Corruption & Ethics"],
             ],
+            'Policy documents (PDF)' => [
+                'policy_file_1' => ['PDF for the 1st policy link (Privacy Notice)', 'document', ''],
+                'policy_file_2' => ['PDF for the 2nd policy link (Terms & Advisory Conditions)', 'document', ''],
+                'policy_file_3' => ['PDF for the 3rd policy link (Anti-Corruption & Ethics)', 'document', ''],
+            ],
             'All inner pages' => [
                 'page_banner' => ['Photo behind page titles (optional)', 'image', ''],
                 'home_label' => ['“Home” link', 'text', 'Home', true],
@@ -100,7 +105,7 @@ return [
                 'hero_highlight' => ['Headline, highlighted ending', 'text', 'measurable results'],
                 'hero_end' => ['Character after the headline', 'text', '.'],
                 'hero_text' => ['Introduction', 'textarea', 'Strategies are often technically sound and funded, yet stall in delivery. CLEARKAMO is a strategy performance firm that strengthens how policy, systems, and delivery capacity convert into adoption, follow-through, and sustained results across East Africa.'],
-                'hero_primary' => ['Main button', 'text', 'Book an Advisory Call'],
+                'hero_primary' => ['Main button (empty hides it)', 'text', ''],
                 'hero_secondary' => ['Second button', 'text', 'Explore Highlighted Projects'],
             ],
             'Home page top: photos' => [
@@ -113,21 +118,22 @@ return [
         'client' => [
             'Partner logos on the home page' => [
                 'show_logos' => ['Show partner logos (from Clients)', 'bool', '1'],
-                'logos_title' => ['Logos heading', 'text', 'Our Clients & Partners'],
-                'logos_layout' => ['How the logos appear', 'select', 'grid', true, ['grid' => 'All together, in rows', 'slide' => 'One line, moving like a slide']],
-                'logos_speed' => ['Moving line: seconds for one full round', 'number', '40', true],
+                'logos_title' => ['Logos heading', 'text', 'Clients and Partners'],
+                'logos_layout' => ['How the logos appear', 'select', 'slide', true, ['grid' => 'All together, in rows', 'slide' => 'One line, moving slowly from right to left']],
+                'logos_style' => ['Show partners as', 'select', 'logos', true, ['logos' => 'Logos in grey (partners without a logo show their name)', 'names' => 'Names only, no logos']],
+                'logos_speed' => ['Moving line: seconds for one full round (more is slower)', 'number', '70', true],
                 'logos_pause' => ['Moving line: pause button', 'text', 'Pause logos', true],
                 'logos_play' => ['Moving line: play button', 'text', 'Play logos', true],
             ],
             'Partner names under the home page headline' => [
-                'partners_title' => ['Partner line heading', 'text', 'Trusted Delivery Partner for Governments, Development Banks & Multilateral Programs'],
-                'partners' => ['Partner names', 'lines', "Ministry of Health Tanzania\nWorld Bank\nUK FCDO\nUSAID & Tetra Tech\nUNICEF\nNyumba ni Choo\nShahidi wa Maji"],
+                'partners_title' => ['Partner line heading (empty hides it)', 'text', ''],
+                'partners' => ['Partner names (empty hides them)', 'lines', ''],
             ],
         ],
         'about' => [
             'Who We Are page' => [
                 'about_title' => ['Page title', 'text', 'Who We Are', true],
-                'about_eyebrow' => ['Small heading', 'text', 'ABOUT OUR COMPANY'],
+                'about_eyebrow' => ['Small heading (empty hides it)', 'text', ''],
                 'about_alt1' => ['First photo description (screen readers)', 'text', 'ClearKamo team at work'],
                 'about_alt2' => ['Second photo description (screen readers)', 'text', 'ClearKamo field engagement'],
             ],
@@ -135,14 +141,14 @@ return [
                 'approach_eyebrow' => ['Approach small heading', 'text', 'OUR APPROACH'],
                 'approach_title' => ['Who We Are page: approach heading', 'text', 'A Disciplined, Results-Focused Approach'],
                 'approach_text' => ['Who We Are page: approach text', 'textarea', 'Our delivery model is intentionally high-level in public communication. We focus on outcomes, accountability, and sustained value while tailoring execution to each client context.'],
-                'approach_numbers' => ['Number the approach points', 'bool', '1'],
+                'approach_numbers' => ['Number the approach points', 'bool', '0'],
                 'approach_items' => ['Who We Are page: approach points (Title | Text)', 'lines', "Context-Aligned Execution | Every engagement is adapted to client priorities, operating environment, and implementation realities.\nOutcome and Accountability Focus | We prioritize clear targets, measurable progress, and responsible stewardship of resources.\nContinuous Improvement | We refine delivery as programs evolve to maintain quality, reduce risk, and protect long-term impact."],
             ],
         ],
         'who-we-are' => [
             'Home page section' => [
-                'who_number' => ['Who we are section number', 'text', '01 ·'],
-                'who_eyebrow' => ['Small heading', 'text', 'Institutional Foundation'],
+                'who_number' => ['Who we are section number', 'text', ''],
+                'who_eyebrow' => ['Small heading (empty hides it)', 'text', ''],
                 'who_text' => ['Main statement', 'textarea', 'CLEARKAMO is a strategy performance firm that partners with governments, international development banks and organisations, corporates and NGOs to close the gap between strategic intent and execution. We strengthen how policy, systems and delivery capacity converts into adoption, follow-through and results.'],
                 'who_scope_title' => ['Scope heading', 'text', 'Scope of Impact'],
                 'who_scope' => ['Scope text', 'textarea', 'Our work spans health, water, sanitation, climate adaptation, agriculture, governance, and financial inclusion — from national policy architecture to everyday household decisions.'],
@@ -161,10 +167,10 @@ return [
         ],
         'offering' => [
             'Home page section' => [
-                'services_number' => ['Services section number', 'text', '02 ·'],
-                'services_eyebrow' => ['Small heading', 'text', 'Advisory Capabilities'],
+                'services_number' => ['Services section number', 'text', ''],
+                'services_eyebrow' => ['Small heading (empty hides it)', 'text', ''],
                 'services_sub' => ['Line under the title', 'text', 'From Insight to Impact'],
-                'challenge_title' => ['Challenge heading', 'text', 'The Real-World Delivery Challenge'],
+                'challenge_title' => ['Challenge heading', 'text', 'The Delivery Challenge'],
                 'challenge_text' => ['Challenge text', 'textarea', 'Strategies are often technically sound and funded, yet underperform in delivery. Organisations can control inputs and outputs far more easily than outcomes — and outcomes and results are controlled by the choices and daily actions of final customers and end-users, frontline teams, suppliers, regulators and many others.'],
                 'challenge_lead' => ['Second paragraph, bold opening', 'textarea', 'CLEARKAMO was formed to solve this challenge and improve outcomes and results over time.'],
                 'challenge_more' => ['Second paragraph, rest', 'textarea', 'Building on the foundation of Project CLEAR, we help to deliver execution performance — strengthening the decisions and systems that determine results under real-world conditions.'],
@@ -193,11 +199,12 @@ return [
         ],
         'project' => [
             'Home page section' => [
-                'projects_number' => ['Projects section number', 'text', '03 //'],
-                'projects_eyebrow' => ['Small heading', 'text', 'Proven Track Record'],
+                'projects_number' => ['Projects section number', 'text', ''],
+                'projects_eyebrow' => ['Small heading (empty hides it)', 'text', ''],
                 'projects_text' => ['Introduction', 'textarea', 'Verified national campaigns, behavioral initiatives, and embedded advisory across health, WASH, and governance.'],
                 'filter_all' => ['“All” filter button', 'text', 'All', true],
-                'project_filters' => ['Filter categories', 'lines', "WASH\nHealth\nEconomic\nEmbedded", true],
+                'project_filters' => ['Project categories (also used for the filter buttons)', 'lines', "WASH\nHealth\nEconomic\nEmbedded", true],
+                'show_project_filters' => ['Show filter buttons above the projects', 'bool', '0'],
                 'impact_label' => ['Project impact label', 'text', 'Strategic Impact:'],
                 'project_open' => ['Link to the project page', 'text', 'View project', true],
                 'project_cta' => ['Card link', 'text', 'Inquire about this model'],
@@ -246,9 +253,9 @@ return [
         ],
         'publication' => [
             'Home page section' => [
-                'resources_number' => ['Resources section number', 'text', '04 //'],
-                'resources_eyebrow' => ['Small heading', 'text', 'Evidence & Policy Insights'],
-                'resources_text' => ['Introduction', 'textarea', 'Downloadable national sanitation handbooks, emergency pandemic blueprints, and peer-reviewed behavioral research notes.'],
+                'resources_number' => ['Resources section number', 'text', ''],
+                'resources_eyebrow' => ['Small heading (empty hides it)', 'text', ''],
+                'resources_text' => ['Introduction', 'textarea', 'Resources with contributions by CLEARKAMO and associated individuals'],
                 'publications_count' => ['Publications count (:count is the number)', 'text', ':count Official Knowledge Products Available'],
                 'resources_button' => ['Card button', 'text', 'View & Download Document'],
             ],
@@ -273,8 +280,10 @@ return [
         ],
         'blogs' => [
             'Home page section' => [
-                'show_news' => ['Show latest news (from News & Updates)', 'bool', '1'],
+                'show_news' => ['Show the news section', 'bool', '1'],
+                'news_mode' => ['What the section shows', 'select', 'social', true, ['social' => 'Links to our social media pages (set in Contact us)', 'posts' => 'Latest posts from News & Updates']],
                 'news_title' => ['News heading', 'text', 'News & Updates'],
+                'news_social_text' => ['Text above the social media links', 'text', 'Follow our latest news and updates on social media.'],
                 'news_all' => ['News link', 'text', 'View all', true],
                 'news_count' => ['Home news posts', 'number', '3', true],
                 'news_words' => ['Words shown of each home news post', 'number', '24', true],
@@ -331,7 +340,7 @@ return [
         'team' => [
             'Who We Are page' => [
                 'show_team' => ['Show the team on the Who We Are page', 'bool', '1'],
-                'team_eyebrow' => ['Heading', 'text', 'OUR TEAM'],
+                'team_eyebrow' => ['Heading', 'text', 'Key People'],
                 'team_button' => ['Profile link', 'text', 'View Profile', true],
             ],
             'Team details page' => [
@@ -346,12 +355,17 @@ return [
                 'show_testimonials' => ['Show testimonials (from Testimony)', 'bool', '1'],
                 'testimonials_title' => ['Testimonials heading', 'text', 'What partners say'],
                 'testimonial_words' => ['Words shown of each testimonial', 'number', '90', true],
+                'testimonials_layout' => ['How the quotes appear', 'select', 'slide', true, ['slide' => 'One line, moving slowly from right to left', 'grid' => 'All together']],
+                'testimonials_speed' => ['Moving line: seconds for one full round (more is slower)', 'number', '90', true],
+                'testimonials_photos' => ['Show photos of the people quoted (only with their permission)', 'bool', '0'],
+                'testimonials_pause' => ['Moving line: pause button', 'text', 'Pause quotes', true],
+                'testimonials_play' => ['Moving line: play button', 'text', 'Play quotes', true],
             ],
         ],
         'contacts' => [
             'Contact section' => [
-                'contacts_number' => ['Contacts section number', 'text', '05 //'],
-                'contacts_eyebrow' => ['Small heading', 'text', 'Direct Engagement'],
+                'contacts_number' => ['Contacts section number', 'text', ''],
+                'contacts_eyebrow' => ['Small heading (empty hides it)', 'text', ''],
                 'contacts_text' => ['Introduction', 'textarea', 'Connect with our advisory leadership in Dar es Salaam for program scoping, technical assistance, or RFP submissions.'],
                 'office_title' => ['Office heading', 'text', 'Dar es Salaam Headquarters'],
                 'office_button' => ['Office button', 'text', 'Book a Scoping Call Today'],
@@ -390,13 +404,13 @@ return [
                 'call_title' => ['Call form heading', 'text', 'Book a Strategic Scoping Call'],
                 'call_text' => ['Call form introduction', 'text', 'Direct 30-min conversation with ClearKamo partners'],
                 'call_note' => ['Call form note', 'text', 'We accommodate East Africa Time (EAT), GMT, and EST timezones.'],
-                'call_focus' => ['Call agenda options', 'lines', "WASH System Delivery\nPublic Health Adoption\nStrategy Redesign\nRequest Quotation / ToR", true],
+                'call_focus' => ['Call agenda options (empty hides the agenda field)', 'lines', ''],
                 'call_timeframes' => ['Call timeframes', 'lines', "This Week (Urgent)\nNext Week\nWithin 2–3 Weeks", true],
-                'call_name' => ['Call: name field', 'text', 'Your Full Name & Title *', true],
+                'call_name' => ['Call: name field', 'text', 'Full Name *', true],
                 'call_email' => ['Call: email field', 'text', 'Work Email *', true],
                 'call_timeframe' => ['Call: timeframe field', 'text', 'Preferred Timeframe', true],
-                'call_agenda' => ['Call: agenda field', 'text', 'Call Agenda Focus', true],
-                'call_details' => ['Call: details field', 'text', 'Specific Context or Challenge', true],
+                'call_agenda' => ['Call: agenda field', 'text', 'Call Agenda Focus'],
+                'call_details' => ['Call: details field', 'text', 'Message', true],
                 'call_submit' => ['Call: send button', 'text', 'Confirm Scoping Call Request', true],
                 'call_done' => ['Call: sent heading', 'text', 'Call requested'],
                 'call_about' => ['Label before the chosen project', 'text', 'About:'],
@@ -469,7 +483,7 @@ return [
                 'show_values' => ['Show core values on the Who We Are page', 'bool', '1'],
                 'values_eyebrow' => ['Core values heading', 'text', 'OUR CORE VALUES'],
                 'values_empty' => ['When there are no core values', 'text', 'No core values published yet.'],
-                'values_numbers' => ['Number the core values', 'bool', '1'],
+                'values_numbers' => ['Number the core values', 'bool', '0'],
             ],
         ],
         'gallery' => [
@@ -486,9 +500,15 @@ return [
                 'ceo_eyebrow' => ['Heading', 'text', 'MESSAGE FROM OUR LEADERSHIP'],
             ],
         ],
+        'related-links' => [
+            'Footer column' => [
+                'show_related' => ['Show related links in the footer', 'bool', '1'],
+                'related_title' => ['Heading', 'text', 'Related Links'],
+            ],
+        ],
         'chat' => [
             'Which chat visitors use' => [
-                'chat_mode' => ['Chat on the website', 'select', 'tawk', true, ['tawk' => 'Tawk.to', 'own' => 'ClearKamo chat (replies on this page)', 'off' => 'No chat']],
+                'chat_mode' => ['Chat on the website', 'select', 'off', true, ['tawk' => 'Tawk.to', 'own' => 'ClearKamo chat (replies on this page)', 'off' => 'No chat']],
                 'tawk_code' => ['Tawk.to Direct Chat Link (or the widget code)', 'textarea', ''],
                 'chat_button' => ['Chat button in the contact section (empty hides it)', 'text', 'Chat with us'],
             ],
