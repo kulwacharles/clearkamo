@@ -6,19 +6,18 @@
     <div class="container">
         <div class="row align-items-center">
             <div class="col-xl-5 mb-50 mb-xl-0">
-                <div class="img-box2">
-                    <div class="shape1"><img src="{{ url('/storage/'.$about1) }}" alt="" aria-hidden="true"></div>
-                    <div class="img1"><img src="{{ url('/storage/'.$about1) }}" alt="@txt('about_alt1')">
-                        @if((int) $years_of_experience > 0)
-                        <div class="year-counter bg-title" data-bg-src="{{asset('assets/img/normal/about_shape2_2.png')}}">
-                            <div class="year-counter_number"><span class="counter-number">{{$years_of_experience}}</span></div>
-                            <p class="year-counter_text">@txt('years_label')</p>
-                        </div>
-                        @endif
-                    </div>
-                    <div class="img2"><img src="{{ url('/storage/'.$about2) }}" alt="@txt('about_alt2')">
-                    </div>
-                </div>
+                {{-- One picture only (client request): the first About photo. --}}
+                @php
+                    $aboutPhoto = \App\Support\Photo::url($about1, 1600) ?? \App\Support\Photo::url($about2, 1600);
+                @endphp
+                @if($aboutPhoto)
+                <figure class="ckm-about-photo">
+                    <img src="{{ $aboutPhoto }}" alt="@txt('about_alt1')">
+                    @if((int) $years_of_experience > 0)
+                    <figcaption class="ckm-about-years"><span>{{ $years_of_experience }}</span> @txt('years_label')</figcaption>
+                    @endif
+                </figure>
+                @endif
             </div>
     <div class="col-xl-7">
         <div class="title-area mb-0">

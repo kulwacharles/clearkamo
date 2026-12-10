@@ -211,3 +211,9 @@ html[data-admin-theme="dark"] .adm-notice svg { color: #fcd34d; }
 .adm-social-name { display: inline-flex; align-items: center; gap: 10px; }
 .adm-social-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--adm-soft); color: var(--adm-text); flex: none; }
 .adm-link-cut { word-break: break-all; }
+
+/* File upload progress */
+[x-cloak] { display: none !important; }
+.adm-upload { display: grid; gap: 4px; margin-top: 6px; }
+.adm-upload-bar { height: 6px; border-radius: 99px; background: rgba(100, 116, 139, .2); overflow: hidden; }
+.adm-upload-bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: #06b6d4; transition: width .2s; }

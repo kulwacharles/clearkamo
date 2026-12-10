@@ -29,8 +29,7 @@
                                 $current = \App\Models\SiteContent::text($key);
                             @endphp
                             <label class="form-label" for="f-{{ $key }}">{{ $label }}</label>
-                            <input class="form-control" type="file" accept="application/pdf,.pdf" id="f-{{ $key }}" wire:model="uploads.{{ $key }}">
-                            <small class="text-muted d-block" wire:loading wire:target="uploads.{{ $key }}">Uploading…</small>
+                            <div x-data="admUpload(@js('uploads.'.$key), false)"><input class="form-control" type="file" accept="application/pdf,.pdf" id="f-{{ $key }}" x-on:change="pick($event)" x-bind:disabled="busy">@include('livewire.admin.partials.upload-progress')</div>
                             @if($current)<small class="d-block mt-1">Now: <a href="{{ asset('storage/'.$current) }}" target="_blank" rel="noopener">{{ basename($current) }}</a></small><div class="form-check"><input class="form-check-input" type="checkbox" id="r-{{ $key }}" wire:model="removed.{{ $key }}"><label class="form-check-label" for="r-{{ $key }}">Remove this PDF</label></div>@else<small class="text-muted d-block">PDF, up to 20 MB. Without a PDF the name is shown as plain text.</small>@endif
                             @error('uploads.'.$key)<small class="text-danger d-block">{{ $message }}</small>@enderror
                         @elseif($type === 'image')

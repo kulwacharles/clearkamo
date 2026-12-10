@@ -56,6 +56,60 @@
         };
         adminShell.apply();
         document.addEventListener('alpine:init', () => {
+            // File fields. Photos upload as the original. Only a photo larger than the
+            // server accepts is reduced, at high quality and just enough to fit.
+            // Shows progress and a clear error.
+            const admUploadLimit = {{ \App\Support\UploadLimit::bytes() }};
+            Alpine.data('admUpload', (model, shrink) => ({
+                busy: false, progress: 0, status: '', error: '',
+                async pick(event) {
+                    const input = event.target, picked = input.files[0];
+                    this.error = '';
+                    if (!picked) return;
+                    this.busy = true; this.progress = 0;
+                    let file = picked;
+                    if (shrink) {
+                        this.status = 'Preparing photo…';
+                        try { file = await this.smaller(picked); } catch (e) { file = picked; }
+                    }
+                    if (file.size > admUploadLimit) {
+                        this.busy = false; input.value = '';
+                        this.error = 'This file is ' + this.mb(file.size) + '. The server accepts files up to ' + this.mb(admUploadLimit) + '.';
+                        return;
+                    }
+                    this.status = 'Uploading ' + this.mb(file.size) + '…';
+                    this.$wire.upload(model, file,
+                        () => { this.busy = false; this.status = ''; },
+                        () => { this.busy = false; input.value = ''; this.error = 'The upload did not finish. Check your internet connection and try again.'; },
+                        e => { this.progress = e.detail.progress; this.status = 'Uploading ' + this.mb(file.size) + '… ' + e.detail.progress + '%'; },
+                    );
+                },
+                mb(bytes) { return bytes < 1048576 ? Math.max(1, Math.round(bytes / 1024)) + ' KB' : (bytes / 1048576).toFixed(1) + ' MB'; },
+                async smaller(file) {
+                    const target = Math.min(admUploadLimit, 10 * 1048576) * 0.95;
+                    if (file.size <= target || !/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
+                    const bitmap = await createImageBitmap(file);
+                    const long = Math.max(bitmap.width, bitmap.height);
+                    const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+                    const blob = (type, quality) => new Promise(done => canvas.toBlob(done, type, quality));
+                    // JPEG photos stay JPEG; PNG/WebP may be see-through, so they become WebP (PNG if the browser can't).
+                    const type = file.type === 'image/jpeg' ? 'image/jpeg' : 'image/webp';
+                    let out = null;
+                    for (const [edge, quality] of [[long, 0.95], [long, 0.92], [4000, 0.92], [3200, 0.92], [2560, 0.9], [2048, 0.88], [1600, 0.85]]) {
+                        const scale = Math.min(1, edge / long);
+                        canvas.width = Math.round(bitmap.width * scale); canvas.height = Math.round(bitmap.height * scale);
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+                        out = await blob(type, quality);
+                        if (out && out.type !== type) out = await blob('image/png');
+                        if (out && out.size <= target) break;
+                    }
+                    bitmap.close?.();
+                    if (!out || out.size >= file.size) return file;
+                    const ext = { 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/png': 'png' }[out.type];
+                    return new File([out], file.name.replace(/\.[^.]+$/, '') + '.' + ext, { type: out.type });
+                },
+            }));
             Alpine.data('admDialog', close => ({
                 dirty: false, from: null,
                 init() {

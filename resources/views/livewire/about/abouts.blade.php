@@ -8,8 +8,8 @@
             <div class="is-wide"><dt>Search keywords</dt><dd>{{ $keywords ?: '—' }}</dd></div>
         </dl>
         <div class="adm-photos">
-            <figure><figcaption>First photo</figcaption>@if($url = \App\Support\Photo::url($about1))<img src="{{ $url }}" alt="" loading="lazy">@else<span class="text-muted">None</span>@endif</figure>
-            <figure><figcaption>Second photo</figcaption>@if($url = \App\Support\Photo::url($about2))<img src="{{ $url }}" alt="" loading="lazy">@else<span class="text-muted">None</span>@endif</figure>
+            <figure><figcaption>About page photo</figcaption>@if($url = \App\Support\Photo::url($about1))<img src="{{ $url }}" alt="" loading="lazy">@else<span class="text-muted">None</span>@endif</figure>
+            <figure><figcaption>Spare photo (not shown)</figcaption>@if($url = \App\Support\Photo::url($about2))<img src="{{ $url }}" alt="" loading="lazy">@else<span class="text-muted">None</span>@endif</figure>
             <figure><figcaption>Website logo</figcaption>@if($url = \App\Support\Photo::url($about4))<img src="{{ $url }}" alt="" loading="lazy">@else<span class="text-muted">None</span>@endif</figure>
         </div>
     </div>
@@ -23,8 +23,8 @@
             <div class="col-md-6 adm-field"><label class="form-label" for="i-years_of_experience">Years of experience *</label><input class="form-control" type="number" id="i-years_of_experience" wire:model="years_of_experience">@error('years_of_experience')<small class="text-danger">{{ $message }}</small>@enderror</div>
             <div class="col-12 adm-field"><label class="form-label" for="i-description">Description *</label><x-admin-rich model="description" id="i-description" />@error('description')<small class="text-danger">{{ $message }}</small>@enderror</div>
             <div class="col-12 adm-field"><label class="form-label" for="i-keywords">Search keywords</label><textarea class="form-control" rows="2" id="i-keywords" wire:model="keywords"></textarea>@error('keywords')<small class="text-danger">{{ $message }}</small>@enderror</div>
-            <div class="col-md-4"><x-admin-photo label="First photo" model="image" :file="$image" :current="\App\Support\Photo::url($about1)" /></div>
-            <div class="col-md-4"><x-admin-photo label="Second photo" model="image2" :file="$image2" :current="\App\Support\Photo::url($about2)" /></div>
+            <div class="col-md-4"><x-admin-photo label="About page photo (the only picture shown)" model="image" :file="$image" :current="\App\Support\Photo::url($about1)" /></div>
+            <div class="col-md-4"><x-admin-photo label="Spare photo (used only if the About page photo is missing)" model="image2" :file="$image2" :current="\App\Support\Photo::url($about2)" /></div>
             <div class="col-md-4"><x-admin-photo label="Website logo" model="logo" :file="$logo" :current="\App\Support\Photo::url($about4)" /></div>
             </div>
         </x-admin-dialog>

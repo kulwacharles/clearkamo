@@ -58,7 +58,7 @@ class Photo
                     imagesavealpha($image, true);
                 }
                 ob_start();
-                $ok = imagewebp($image, null, 80);
+                $ok = imagewebp($image, null, 90);
                 $bytes = ob_get_clean();
                 if ($ok && $bytes !== '') {
                     $disk->put(self::copyPath($path, $width), $bytes);

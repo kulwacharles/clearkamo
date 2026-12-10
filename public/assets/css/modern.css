@@ -453,13 +453,32 @@ body.ckm-body { background: var(--ck-950); color: var(--ck-300); font-family: va
 @media (max-width: 575px) { .ckm .ckm-team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
 
 /* Social media icons */
-.ckm-social-icons { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ckm-social-icons { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .ckm .ckm-social-icons li { list-style: none; margin: 0; }
-.ckm-social-icons a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--ck-800); border-radius: 50%; background: rgba(255, 255, 255, .04); color: var(--ck-200); transition: color .2s, background .2s, border-color .2s, transform .2s; }
-.ckm-social-icons a:hover, .ckm-social-icons a:focus-visible { color: var(--ck-950, #020618); background: var(--ck-cyan); border-color: var(--ck-cyan); transform: translateY(-2px); }
+/* Each platform in its own brand colour, with a white logo. */
+.ckm-social-icons a { --brand: #334155; --logo: #fff; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--brand); color: var(--logo); box-shadow: 0 0 0 2px rgba(255, 255, 255, .14), 0 6px 16px rgba(0, 0, 0, .35); transition: transform .2s, box-shadow .2s, filter .2s; }
+.ckm-social-icons a:hover, .ckm-social-icons a:focus-visible { transform: translateY(-3px) scale(1.06); filter: brightness(1.08); box-shadow: 0 0 0 2px rgba(255, 255, 255, .55), 0 10px 24px rgba(0, 0, 0, .45); }
 .ckm-social-icons a:focus-visible { outline: 2px solid var(--ck-cyan); outline-offset: 3px; }
-.ckm-social-icons.is-large { gap: 12px; }
-.ckm-social-icons.is-large a { width: 52px; height: 52px; }
-.ckm-footer .ckm-social-icons { margin-top: 16px; }
-.ckm.ckm-footer .ckm-social-icons li a { display: grid; padding: 0; color: var(--ck-200); }
-.ckm.ckm-footer .ckm-social-icons li a:hover, .ckm.ckm-footer .ckm-social-icons li a:focus-visible { color: var(--ck-950, #020618); }
+.ckm-social-icons .is-facebook { --brand: #1877f2; }
+.ckm-social-icons .is-instagram { --brand: #e4405f; background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.ckm-social-icons .is-linkedin { --brand: #0a66c2; }
+.ckm-social-icons .is-x { --brand: #000; }
+.ckm-social-icons .is-youtube { --brand: #ff0000; }
+.ckm-social-icons .is-tiktok { --brand: #000; }
+.ckm-social-icons .is-tiktok svg { filter: drop-shadow(1.5px 1.5px 0 #fe2c55) drop-shadow(-1.5px -1.5px 0 #25f4ee); }
+.ckm-social-icons .is-whatsapp { --brand: #25d366; }
+.ckm-social-icons .is-threads { --brand: #000; }
+.ckm-social-icons .is-telegram { --brand: #26a5e4; }
+.ckm-social-icons .is-pinterest { --brand: #e60023; }
+.ckm-social-icons .is-snapchat { --brand: #fffc00; --logo: #000; }
+.ckm-social-icons.is-large { gap: 16px; }
+.ckm-social-icons.is-large a { width: 60px; height: 60px; }
+.ckm-footer .ckm-social-icons { margin-top: 18px; gap: 10px; }
+.ckm.ckm-footer .ckm-social-icons li a { display: grid; padding: 0; color: var(--logo); }
+.ckm.ckm-footer .ckm-social-icons li a:hover, .ckm.ckm-footer .ckm-social-icons li a:focus-visible { color: var(--logo); }
+
+/* About Us: a single photo */
+.ckm-about-photo { position: relative; margin: 0; border-radius: 20px; overflow: hidden; border: 1px solid var(--ck-800); box-shadow: 0 20px 50px rgba(0, 0, 0, .35); }
+.ckm-about-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.ckm-about-years { position: absolute; left: 16px; bottom: 16px; display: flex; align-items: baseline; gap: 6px; padding: 10px 16px; border-radius: 12px; background: rgba(2, 6, 24, .82); color: #fff; font-size: 14px; }
+.ckm-about-years span { font-size: 28px; font-weight: 700; color: var(--ck-cyan); }

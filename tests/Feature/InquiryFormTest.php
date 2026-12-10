@@ -47,7 +47,13 @@ class InquiryFormTest extends TestCase
 
     public function test_required_fields_and_options_are_validated(): void
     {
-        Livewire::test(InquiryForm::class)->set('focus', 'Not an option')->call('submit')
+        // The focus field is hidden by default (client request) and so not required.
+        Livewire::test(InquiryForm::class)->assertDontSee('Program Focus Area')->call('submit')
+            ->assertHasErrors(['full_name', 'email', 'company_name'])->assertHasNoErrors('focus');
+
+        // When the admin lists focus areas again, the field is shown and checked.
+        \App\Models\SiteContent::put(['inquiry_focus' => "WASH\nPublic Health"]);
+        Livewire::test(InquiryForm::class)->assertSee('Program Focus Area')->set('focus', 'Not an option')->call('submit')
             ->assertHasErrors(['full_name', 'email', 'company_name', 'focus']);
     }
 

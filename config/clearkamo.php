@@ -134,8 +134,7 @@ return [
             'Who We Are page' => [
                 'about_title' => ['Page title', 'text', 'Who We Are', true],
                 'about_eyebrow' => ['Small heading (empty hides it)', 'text', ''],
-                'about_alt1' => ['First photo description (screen readers)', 'text', 'ClearKamo team at work'],
-                'about_alt2' => ['Second photo description (screen readers)', 'text', 'ClearKamo field engagement'],
+                'about_alt1' => ['About page photo description (screen readers)', 'text', 'ClearKamo team at work'],
             ],
             'Our approach' => [
                 'approach_eyebrow' => ['Approach small heading', 'text', 'OUR APPROACH'],
@@ -412,7 +411,7 @@ return [
                 'inquiry_title' => ['Inquiry form heading', 'text', 'Submit a Program Inquiry or RFP'],
                 'inquiry_text' => ['Inquiry form introduction', 'textarea', 'Our partners review and respond to institutional inquiries within 24 business hours.'],
                 'inquiry_note' => ['Inquiry form note', 'text', 'Confidentiality guaranteed. Direct oversight by Dar es Salaam leadership.'],
-                'inquiry_focus' => ['Inquiry focus areas', 'lines', "Water, Sanitation & Hygiene (WASH)\nPublic Health & Pandemic Risk Communication\nClimate Adaptation & Agriculture\nFinancial Inclusion & Governance\nEmbedded Secretariat & Staff Augmentation", true],
+                'inquiry_focus' => ['Inquiry focus areas (empty hides the focus field)', 'lines', ''],
                 'form_name' => ['Inquiry: name field', 'text', 'Your Name & Title *', true],
                 'form_email' => ['Inquiry: email field', 'text', 'Institutional Email *', true],
                 'form_org' => ['Organisation field', 'text', 'Organisation / Ministry *', true],
