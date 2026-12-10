@@ -68,6 +68,22 @@ class ClientFeedbackTest extends TestCase
         $screen->call('toggle', 'threads');
         $this->get('/')->assertSee('href="https://www.threads.net/@example-ck"', false);
 
+        // By default the logos sit beside the heading; the admin can switch to photo cards instead:
+        // a photo (its own, or one of the website's) behind the logo, with its text.
+        $this->get('/')->assertSee('ckm-social is-inline', false)->assertDontSee('ckm-social-card ', false);
+        SiteContent::put(['news_social_style' => 'cards']);
+        \Illuminate\Support\Facades\Storage::fake('public');
+        $screen->call('edit', 'threads')->set('post', 'Our field visit this week')
+            ->set('photo', \Illuminate\Http\UploadedFile::fake()->image('post.jpg', 800, 600))->call('save')->assertHasNoErrors();
+        $photo = SiteContent::text('social_threads_photo');
+        $this->assertStringStartsWith('social/', $photo);
+        \Illuminate\Support\Facades\Storage::disk('public')->assertExists($photo);
+        $this->get('/')->assertSee('ckm-social-card is-threads', false)->assertSee('Our field visit this week')->assertSee($photo, false);
+
+        $screen->call('edit', 'threads')->set('removePhoto', true)->call('save');
+        $this->assertSame('', SiteContent::text('social_threads_photo'));
+        \Illuminate\Support\Facades\Storage::disk('public')->assertMissing($photo);
+
         // A role without the screen cannot open it.
         $this->actingAs(User::factory()->create(['role_id' => Role::create(['name' => 'Only news '.uniqid(), 'permissions' => ['content.blogs']])->id]));
         $this->get(route('admin.social-media'))->assertForbidden();

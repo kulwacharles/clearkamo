@@ -26,7 +26,7 @@ class Home extends Component
         $hasPhoto = fn ($record) => Photo::url($record->image) !== null;
         $contact = Contact::first();
         // News on the home page can show the social media icons instead of posts.
-        $socials = SiteContent::enabled('show_news') && SiteContent::text('news_mode') === 'social' ? \App\Support\Social::links() : [];
+        $socials = SiteContent::enabled('show_news') && SiteContent::text('news_mode') === 'social' ? (SiteContent::text('news_social_style') === 'cards' ? \App\Support\Social::cards() : \App\Support\Social::links()) : [];
 
         return view('livewire.frontend.home', [
             'heroPhotos' => Slider::where('status', 'published')->orderBy('sort_order')->orderBy('id')->get()->map(fn ($slide) => Photo::url($slide->image, 1600))->filter()->take(SiteContent::number('hero_count'))->values(),

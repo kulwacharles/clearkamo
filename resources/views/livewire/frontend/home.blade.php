@@ -206,10 +206,18 @@
                 @endif
                 @if($socials)
                     @include('livewire.frontend.partials.edit-section', ['section' => 'news'])
-                    <div @class(['ckm-card ckm-card-lg ckm-social', 'ckm-gap' => $testimonials->isNotEmpty()])>
-                        <div><h2>{{ $text('news_title') }}</h2>@if($text('news_social_text'))<p class="ckm-sub">{{ $text('news_social_text') }}</p>@endif</div>
-                        @include('livewire.frontend.partials.social-icons', ['links' => $socials, 'class' => 'is-large'])
+                    @if($text('news_social_style') === 'cards')
+                    <div @class(['ckm-social', 'ckm-gap' => $testimonials->isNotEmpty()])>
+                        <header><h2>{{ $text('news_title') }}</h2>@if($text('news_social_text'))<p class="ckm-sub">{{ $text('news_social_text') }}</p>@endif</header>
+                        @include('livewire.frontend.partials.social-cards', ['cards' => $socials])
                     </div>
+                    @else
+                    {{-- Logos right beside the heading. --}}
+                    <div @class(['ckm-card ckm-card-lg ckm-social is-inline', 'ckm-gap' => $testimonials->isNotEmpty()])>
+                        <div class="ckm-social-head"><h2>{{ $text('news_title') }}</h2>@include('livewire.frontend.partials.social-icons', ['links' => $socials, 'class' => 'is-large'])</div>
+                        @if($text('news_social_text'))<p class="ckm-sub">{{ $text('news_social_text') }}</p>@endif
+                    </div>
+                    @endif
                 @elseif($news->isNotEmpty())
                     @include('livewire.frontend.partials.edit-section', ['section' => 'news'])
             <div @class(['ckm-split', 'ckm-gap' => $testimonials->isNotEmpty()])><header><h2>{{ $text('news_title') }}</h2></header><a href="{{ route('news-and-update') }}">@txt('news_all') <x-ck-icon name="arrow" size="14" /></a></div>
